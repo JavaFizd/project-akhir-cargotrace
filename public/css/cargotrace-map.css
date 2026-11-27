@@ -1,0 +1,619 @@
+/* ==========================================================================
+   CargoTrace - Premium Maritime & Multimodal Map Engine Styles
+   ========================================================================== */
+
+/* 1. Neutralize aggressive invert filter & create crisp, luminous map canvas */
+.cargotrace-map {
+    background: #09152b !important;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.cargotrace-map .leaflet-tile-pane {
+    filter: none !important;
+    transition: filter 0.35s ease;
+}
+
+/* 2. Glow Animations for Laser Corridors & Radar Pulses */
+@keyframes ctPulseRadar {
+    0% {
+        transform: translate(-50%, -50%) scale(0.75);
+        opacity: 0.95;
+    }
+    70% {
+        transform: translate(-50%, -50%) scale(1.85);
+        opacity: 0.25;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(2.4);
+        opacity: 0;
+    }
+}
+
+@keyframes ctWarningAura {
+    0%, 100% {
+        filter: drop-shadow(0 0 6px rgba(244, 63, 94, 0.7)) drop-shadow(0 0 14px rgba(244, 63, 94, 0.4));
+    }
+    50% {
+        filter: drop-shadow(0 0 12px rgba(244, 63, 94, 1)) drop-shadow(0 0 24px rgba(244, 63, 94, 0.7));
+    }
+}
+
+@keyframes ctDeliveryGlow {
+    0%, 100% {
+        filter: drop-shadow(0 0 5px rgba(16, 185, 129, 0.6));
+    }
+    50% {
+        filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.9));
+    }
+}
+
+.cargotrace-glow-delayed {
+    animation: ctWarningAura 2.2s infinite ease-in-out;
+}
+
+.cargotrace-glow-delivered {
+    animation: ctDeliveryGlow 3s infinite ease-in-out;
+}
+
+.cargotrace-glow-line {
+    filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.5));
+}
+
+/* 3. Professional Tactical Multimodal Marker & Telemetry HUD Styles */
+.cargo-premium-marker {
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cargo-premium-marker:hover {
+    transform: scale(1.12) translateY(-3px);
+    z-index: 99999 !important;
+}
+
+.cargo-marker-container {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    transform: translate(-50%, -50%);
+    position: relative;
+    pointer-events: auto;
+}
+
+/* Tactical Sonar Radar Pulse */
+.cargo-radar-pulse {
+    position: absolute;
+    left: 19px;
+    top: 19px;
+    width: 38px;
+    height: 38px;
+    border-radius: 9999px;
+    border: 2px solid currentColor;
+    pointer-events: none;
+    animation: ctPulseRadar 2.4s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.cargo-radar-pulse.delayed {
+    border-color: #f43f5e;
+    animation-duration: 1.4s;
+}
+
+.cargo-radar-pulse.delivered {
+    border-color: #10b981;
+    animation-duration: 3s;
+}
+
+/* 3D Dual-Bezel Vehicle Emblem Badge */
+.cargo-icon-badge {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.75), inset 0 1px 2px rgba(255, 255, 255, 0.6), inset 0 -2px 4px rgba(0, 0, 0, 0.4);
+    border: 2px solid #ffffff;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cargo-icon-badge svg {
+    display: block;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.65));
+}
+
+/* Professional Dual-Row Telemetry HUD Pill */
+.cargo-tag-pill {
+    background: rgba(3, 10, 26, 0.95);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 10px;
+    padding: 4px 9px;
+    display: inline-flex;
+    flex-direction: column;
+    gap: 2.5px;
+    box-shadow: 0 10px 30px -4px rgba(0, 0, 0, 0.85), 0 0 16px rgba(2, 132, 199, 0.22);
+    white-space: nowrap;
+    position: relative;
+}
+
+.ct-pill-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ct-pill-body {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Live Telemetry Blinking LED */
+.ct-live-dot {
+    width: 6.5px;
+    height: 6.5px;
+    border-radius: 9999px;
+    display: inline-block;
+    box-shadow: 0 0 8px currentColor;
+    animation: ctBlinkLed 1.4s infinite ease-in-out;
+    flex-shrink: 0;
+}
+
+@keyframes ctBlinkLed {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.35;
+        transform: scale(0.7);
+    }
+}
+
+.cargo-tag-pill .shipment-id {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.35px;
+    color: #ffffff;
+}
+
+.ct-speed-badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 9px;
+    font-weight: 700;
+    color: #94a3b8;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 0.5px 5px;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cargo-tag-pill .vehicle-name {
+    font-size: 10px;
+    font-weight: 700;
+    color: #f1f5f9;
+    max-width: 155px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cargo-tag-pill .status-pill {
+    font-size: 9px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+/* Tactical Strategic Port Anchor Beacon */
+.cargo-port-divicon {
+    background: transparent !important;
+    border: none !important;
+}
+
+.cargo-port-beacon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cargo-port-beacon:hover {
+    transform: translate(-50%, -50%) scale(1.22);
+    z-index: 99999 !important;
+}
+
+.cargo-port-pin {
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #ffffff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+    flex-shrink: 0;
+}
+
+.cargo-port-sonar {
+    position: absolute;
+    inset: -7px;
+    border-radius: 9999px;
+    border: 1.5px solid currentColor;
+    opacity: 0.65;
+    animation: ctPulseRadar 2.6s infinite ease-out;
+    pointer-events: none;
+}
+
+/* 4. Luxury Map Basemap Switcher Control */
+.cargotrace-basemap-control {
+    background: rgba(6, 16, 37, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 12px;
+    padding: 4px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    max-width: calc(100vw - 48px);
+}
+
+.cargotrace-basemap-btn {
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #cbd5e1;
+    background: transparent;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.cargotrace-basemap-btn:hover {
+    color: #ffffff;
+    background: rgba(56, 189, 248, 0.15);
+    border-color: rgba(56, 189, 248, 0.3);
+}
+
+.cargotrace-basemap-btn.active {
+    color: #ffffff;
+    background: #0284c7;
+    border-color: #38bdf8;
+    box-shadow: 0 2px 10px rgba(2, 132, 199, 0.45);
+}
+
+/* 4b. Real-Time Map Detail & Zoom Level Indicator (Bottom-Left) */
+.cargotrace-zoom-hud {
+    background: rgba(4, 12, 30, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 10px;
+    padding: 5px 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+    color: #e2e8f0;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px !important;
+    margin-left: 12px !important;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+}
+
+.cargotrace-zoom-hud .zoom-pill {
+    background: rgba(14, 165, 233, 0.2);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: #38bdf8;
+    padding: 1px 7px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.cargotrace-zoom-hud .zoom-detail-tag {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.cargotrace-zoom-hud.high-detail {
+    border-color: #10b981;
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
+    background: rgba(4, 20, 35, 0.96);
+}
+
+.cargotrace-zoom-hud.high-detail .zoom-pill {
+    background: rgba(16, 185, 129, 0.25);
+    border-color: #34d399;
+    color: #34d399;
+}
+
+.cargotrace-zoom-hud.high-detail .zoom-detail-tag {
+    color: #6ee7b7;
+    font-weight: 700;
+}
+
+.cargotrace-quick-focus-btn {
+    background: rgba(14, 165, 233, 0.15);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #38bdf8;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.cargotrace-quick-focus-btn:hover {
+    background: #0284c7;
+    border-color: #38bdf8;
+    color: #ffffff;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+}
+
+/* 5. Interactive Map Explanatory Legend Bar */
+.cargotrace-legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: rgba(4, 11, 26, 0.94);
+    border-top: 1px solid rgba(56, 189, 248, 0.2);
+    padding: 8px 14px;
+    font-size: 11px;
+    color: #cbd5e1;
+}
+
+.cargotrace-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: background 0.15s ease;
+}
+
+.cargotrace-legend-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.cargotrace-legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 9999px;
+    display: inline-block;
+    box-shadow: 0 0 8px currentColor;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   6. Ultra-Modern 3D Interactive World Globe (Globe.gl & Canvas Fallback)
+   ========================================================================== */
+.cargotrace-globe-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 50%, #061938 0%, #030a1c 65%, #01040d 100%);
+}
+
+.cargotrace-globe {
+    width: 100%;
+    cursor: grab;
+    transition: opacity 0.3s ease;
+}
+
+.cargotrace-globe:active {
+    cursor: grabbing;
+}
+
+/* 3D Globe Tactical Vehicle Marker (HTML Overlay on 3D Sphere) */
+.cargotrace-globe-marker {
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 10;
+}
+
+.cargotrace-globe-marker:hover {
+    transform: translate(-50%, -50%) scale(1.28);
+    z-index: 99999 !important;
+}
+
+.globe-marker-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border: 2px solid #ffffff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.8), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+}
+
+.globe-marker-badge svg {
+    display: block;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.7));
+}
+
+.globe-marker-sonar {
+    position: absolute;
+    inset: -8px;
+    border-radius: 9999px;
+    border: 1.5px solid currentColor;
+    opacity: 0.7;
+    animation: ctPulseRadar 2.2s infinite ease-out;
+    pointer-events: none;
+}
+
+.globe-marker-hud {
+    position: absolute;
+    left: 36px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(3, 10, 26, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 8px;
+    padding: 3px 8px;
+    white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85), 0 0 12px rgba(2, 132, 199, 0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5px;
+    pointer-events: auto;
+}
+
+.globe-hud-top {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.globe-hud-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    display: inline-block;
+    box-shadow: 0 0 6px currentColor;
+    animation: ctBlinkLed 1.4s infinite ease-in-out;
+}
+
+.globe-hud-id {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 10px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.3px;
+}
+
+.globe-hud-speed {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 8.5px;
+    font-weight: 700;
+    color: #94a3b8;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 0 4px;
+    border-radius: 2px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.globe-hud-name {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #cbd5e1;
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Floating 3D Globe HUD Status Strip (Top-Left) */
+.cargotrace-globe-hud-pill {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 30;
+    background: rgba(4, 12, 30, 0.94);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 12px;
+    padding: 6px 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+    font-size: 11px;
+    color: #e2e8f0;
+}
+
+.globe-hud-live-tag {
+    color: #38bdf8;
+    font-weight: 800;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.globe-hud-stat {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.globe-hud-stat b {
+    color: #ffffff;
+}
+
+/* Floating 3D Globe Interactive Toolbar (Top-Right) */
+.cargotrace-globe-toolbar {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(4, 12, 30, 0.92);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 12px;
+    padding: 4px 6px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75);
+}
+
+.globe-tool-btn {
+    padding: 4px 9px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #cbd5e1;
+    background: transparent;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.globe-tool-btn:hover {
+    color: #ffffff;
+    background: rgba(56, 189, 248, 0.15);
+    border-color: rgba(56, 189, 248, 0.35);
+}
+
+.globe-tool-btn.active {
+    color: #ffffff;
+    background: #0284c7;
+    border-color: #38bdf8;
+}

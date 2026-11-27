@@ -1,0 +1,14 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct web access to sensitive dotfiles, helper scripts, and project internals on shared hosting
+    RewriteRule ^(\.env|\.git|composer\.|package\.|phpunit\.|vite\.config|tailwind\.config|start-cargotrace\.bat|storage/|database/|app/|bootstrap/|routes/|tests/) - [F,L]
+
+    # Route all shared-hosting htdocs requests safely to Laravel's public/ directory
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

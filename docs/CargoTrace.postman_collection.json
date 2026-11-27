@@ -1,0 +1,490 @@
+{
+  "info": {
+    "name": "CargoTrace Global Visibility & Risk Intelligence API",
+    "description": "Complete Postman v2.1 collection covering all 40 Sanctum REST API endpoints for CargoTrace (Shipments Lifecycle, Append-Only Tracking, Exceptions, Master Data, Audit Logs, and Global Supply Chain Risk Intelligence).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "shipment_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "exception_id",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "1. Authentication (Sanctum)",
+      "item": [
+        {
+          "name": "Register Customer Account",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"PT Logistik Nusantara\",\n  \"email\": \"importer.new@cargotrace.id\",\n  \"password\": \"CustomerCargo2026!\",\n  \"password_confirmation\": \"CustomerCargo2026!\",\n  \"company_name\": \"PT Logistik Nusantara\",\n  \"country_code\": \"ID\"\n}"
+            },
+            "url": "{{base_url}}/register"
+          }
+        },
+        {
+          "name": "Login (Admin / Staff / Customer)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json && json.data && json.data.token) {",
+                  "    pm.collectionVariables.set('token', json.data.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@cargotrace.id\",\n  \"password\": \"AdminCargo2026!\",\n  \"device_name\": \"postman-client\"\n}"
+            },
+            "url": "{{base_url}}/login"
+          }
+        },
+        {
+          "name": "Get Authenticated User Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/user"
+          }
+        },
+        {
+          "name": "Logout (Revoke Token)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Dashboard & Shipments Lifecycle",
+      "item": [
+        {
+          "name": "Dashboard KPI Summary",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/dashboard/summary"
+          }
+        },
+        {
+          "name": "Live Telemetry Feed & Running Wire",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/live-feed?sync=1"
+          }
+        },
+        {
+          "name": "List Shipments (Filter & Pagination)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/shipments?page=1&per_page=10&sort_by=created_at&sort_dir=desc"
+          }
+        },
+        {
+          "name": "Create Shipment",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": 4,\n  \"carrier_id\": 1,\n  \"origin_location_id\": 1,\n  \"destination_location_id\": 10,\n  \"cargo_type\": \"Automotive Precision Components\",\n  \"incoterms\": \"CIF\",\n  \"weight_kg\": 6800,\n  \"volume_cbm\": 24.5,\n  \"declared_value_usd\": 95000,\n  \"expected_departure\": \"2026-11-12T08:00:00Z\",\n  \"expected_arrival\": \"2026-11-28T16:00:00Z\",\n  \"estimated_arrival\": \"2026-11-28T16:00:00Z\",\n  \"items\": [\n    {\n      \"name\": \"Turbocharger Assembly\",\n      \"sku\": \"AUTO-TRB-88\",\n      \"hs_code\": \"8414.80\",\n      \"quantity\": 40,\n      \"unit\": \"CRATES\",\n      \"unit_value_usd\": 1250\n    }\n  ]\n}"
+            },
+            "url": "{{base_url}}/shipments"
+          }
+        },
+        {
+          "name": "Get Shipment Details + ETA Evaluation + Maritime Waypoints",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/shipments/{{shipment_id}}"
+          }
+        },
+        {
+          "name": "Update Shipment ETA / Details",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estimated_arrival\": \"2026-11-29T10:00:00Z\",\n  \"delay_threshold_hours\": 12\n}"
+            },
+            "url": "{{base_url}}/shipments/{{shipment_id}}"
+          }
+        },
+        {
+          "name": "Transition Shipment Lifecycle Status (FSM)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"BOOKED\",\n  \"transport_mode\": \"LAND\",\n  \"vehicle_info\": \"Truck B-9421-UYZ\",\n  \"description\": \"Booking confirmed and pickup dispatched.\"\n}"
+            },
+            "url": "{{base_url}}/shipments/{{shipment_id}}/status"
+          }
+        },
+        {
+          "name": "Soft-Delete Shipment",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/shipments/{{shipment_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Tracking Timeline & Exceptions",
+      "item": [
+        {
+          "name": "Get Shipment Chronological Tracking Timeline",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/shipments/{{shipment_id}}/tracking"
+          }
+        },
+        {
+          "name": "Append Tracking Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"location_id\": 9,\n  \"transport_mode\": \"SEA\",\n  \"vehicle_info\": \"MV Ever Ace V.120E\",\n  \"description\": \"Container loaded on main ocean vessel at Port of Singapore.\",\n  \"event_time\": \"2026-11-15T14:30:00Z\"\n}"
+            },
+            "url": "{{base_url}}/shipments/{{shipment_id}}/tracking"
+          }
+        },
+        {
+          "name": "List Shipment Exceptions",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/shipments/{{shipment_id}}/exceptions"
+          }
+        },
+        {
+          "name": "Report Supply Chain Exception",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"exception_type\": \"PORT_CONGESTION\",\n  \"severity\": \"HIGH\",\n  \"title\": \"Transshipment Berth Congestion\",\n  \"description\": \"Berth waiting queue adds 14 hours to vessel schedule.\",\n  \"transport_mode\": \"SEA\",\n  \"revised_estimated_arrival\": \"2026-11-29T18:00:00Z\"\n}"
+            },
+            "url": "{{base_url}}/shipments/{{shipment_id}}/exceptions"
+          }
+        },
+        {
+          "name": "Update Exception Workflow Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"RESOLVED\",\n  \"resolution_notes\": \"Cargo berthed cleanly on feeder vessel.\"\n}"
+            },
+            "url": "{{base_url}}/exceptions/{{exception_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Master Data, Notifications & Audit",
+      "item": [
+        {
+          "name": "List Carriers",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/carriers"
+          }
+        },
+        {
+          "name": "Create Carrier (Admin Only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"COSCO\",\n  \"name\": \"COSCO Shipping Lines\",\n  \"mode\": \"SEA\",\n  \"service_level\": \"Ocean Direct\",\n  \"country_name\": \"China\",\n  \"contact_email\": \"ops@cosco.example\"\n}"
+            },
+            "url": "{{base_url}}/carriers"
+          }
+        },
+        {
+          "name": "List Multimodal Locations",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/locations"
+          }
+        },
+        {
+          "name": "Create Location (Admin Only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"IDCKG\",\n  \"name\": \"Cikarang Dry Port\",\n  \"type\": \"SORTING_HUB\",\n  \"city\": \"Bekasi\",\n  \"country_code\": \"ID\",\n  \"country_name\": \"Indonesia\",\n  \"latitude\": -6.2856,\n  \"longitude\": 107.145,\n  \"timezone\": \"Asia/Jakarta\"\n}"
+            },
+            "url": "{{base_url}}/locations"
+          }
+        },
+        {
+          "name": "List Notifications",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/notifications"
+          }
+        },
+        {
+          "name": "Mark Notification Read",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/notifications/1/read"
+          }
+        },
+        {
+          "name": "List Audit Logs (Admin Only)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/admin/audit-logs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Global Supply Chain Risk Intelligence",
+      "item": [
+        {
+          "name": "List Countries & Latest Risk Scores",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/countries"
+          }
+        },
+        {
+          "name": "Compare Two Countries (Germany vs Australia)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/countries/compare?first=DE&second=AU"
+          }
+        },
+        {
+          "name": "Country Detail & Live API Sync",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/countries/DE"
+          }
+        },
+        {
+          "name": "Global Weighted Risk Index",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/risk"
+          }
+        },
+        {
+          "name": "Recalculate Risk Score (Admin/Operator)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/risk/recalculate/DE"
+          }
+        },
+        {
+          "name": "List World Port Index Hubs",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/ports?all=1"
+          }
+        },
+        {
+          "name": "Create Port Terminal (Admin Only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unlocode\": \"IDSRG\",\n  \"name\": \"Port of Semarang (Tanjung Emas)\",\n  \"country_code\": \"ID\",\n  \"country_name\": \"Indonesia\",\n  \"region\": \"Southeast Asia\",\n  \"harbor_size\": \"MEDIUM\",\n  \"harbor_type\": \"Coastal Natural\",\n  \"latitude\": -6.9447,\n  \"longitude\": 110.4222,\n  \"timezone\": \"Asia/Jakarta\",\n  \"max_draft_m\": 11.5,\n  \"congestion_level\": \"LOW\"\n}"
+            },
+            "url": "{{base_url}}/ports"
+          }
+        },
+        {
+          "name": "Global Open-Meteo Weather Snapshots",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/weather"
+          }
+        },
+        {
+          "name": "FX Currency Rates & 30d History",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/currency"
+          }
+        },
+        {
+          "name": "Supply Chain News + Lexicon Sentiment",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/news"
+          }
+        },
+        {
+          "name": "Analyze Arbitrary Text (Pure-PHP Lexicon)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Inflation increases while exports decrease due to war.\"\n}"
+            },
+            "url": "{{base_url}}/news/analyze"
+          }
+        },
+        {
+          "name": "List My Watchlists",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/watchlists"
+          }
+        },
+        {
+          "name": "Add Country to Watchlist",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"country_id\": 15,\n  \"alert_threshold\": 55,\n  \"notes\": \"Critical Industrial Import Corridor\"\n}"
+            },
+            "url": "{{base_url}}/watchlists"
+          }
+        },
+        {
+          "name": "List Analyst Articles",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/articles"
+          }
+        },
+        {
+          "name": "Publish Analyst Article (Admin Only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"country_id\": 1,\n  \"title\": \"Tanjung Priok Q4 Dwell-Time Optimization Advisory\",\n  \"category\": \"LOGISTICS\",\n  \"risk_outlook\": \"LOW\",\n  \"summary\": \"Pre-arrival e-DO clearance cuts container dwell time by 18 hours.\",\n  \"content\": \"Full engineering guidance for Indonesian automotive & pharma importers.\"\n}"
+            },
+            "url": "{{base_url}}/articles"
+          }
+        }
+      ]
+    }
+  ]
+}

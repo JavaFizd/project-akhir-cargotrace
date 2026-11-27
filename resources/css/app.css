@@ -1,0 +1,283 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html,
+    body {
+        background-color: #040b17;
+        color: #e2e8f0;
+        font-family: 'Inter', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+        top: 0 !important;
+    }
+
+    select option {
+        background-color: #08152b;
+        color: #e2e8f0;
+    }
+}
+
+@layer components {
+    .ocean-backdrop {
+        background:
+            radial-gradient(circle at 12% 15%, rgba(56, 189, 248, 0.14) 0%, transparent 42%),
+            radial-gradient(circle at 86% 18%, rgba(37, 99, 235, 0.18) 0%, transparent 45%),
+            radial-gradient(circle at 75% 88%, rgba(14, 165, 233, 0.10) 0%, transparent 40%),
+            linear-gradient(160deg, #040b17 0%, #071226 48%, #091834 100%);
+    }
+
+    .glass-panel {
+        background: linear-gradient(155deg, rgba(13, 30, 58, 0.80) 0%, rgba(7, 18, 38, 0.88) 100%);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        box-shadow: 0 20px 45px -18px rgba(2, 8, 20, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .glass-card {
+        background: linear-gradient(160deg, rgba(16, 36, 70, 0.62) 0%, rgba(9, 22, 46, 0.74) 100%);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(148, 163, 184, 0.17);
+        box-shadow: 0 12px 30px -14px rgba(2, 8, 20, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .login-glass-panel {
+        background: linear-gradient(165deg, rgba(16, 40, 82, 0.50) 0%, rgba(10, 25, 56, 0.62) 100%);
+        backdrop-filter: blur(22px) saturate(135%);
+        -webkit-backdrop-filter: blur(22px) saturate(135%);
+        border: 1px solid rgba(255, 255, 255, 0.19);
+        box-shadow: 0 28px 60px -15px rgba(2, 8, 24, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .login-feature-tile {
+        background: linear-gradient(160deg, rgba(255, 255, 255, 0.09) 0%, rgba(16, 38, 78, 0.30) 100%);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        box-shadow: 0 10px 24px -10px rgba(2, 8, 22, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .login-feature-tile:hover {
+        background: linear-gradient(160deg, rgba(255, 255, 255, 0.15) 0%, rgba(20, 50, 96, 0.38) 100%);
+        border-color: rgba(56, 189, 248, 0.6);
+        transform: translateY(-2px);
+    }
+
+    .login-glass-input {
+        @apply w-full rounded-lg border border-white/20 bg-white/[0.11] px-3.5 py-2.5 text-sm text-white placeholder-slate-300/80 outline-none transition;
+    }
+
+    .login-glass-input:focus {
+        background-color: rgba(255, 255, 255, 0.16);
+        border-color: rgba(56, 189, 248, 0.85);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+    }
+
+    .login-glass-input:-webkit-autofill,
+    .login-glass-input:-webkit-autofill:hover,
+    .login-glass-input:-webkit-autofill:focus {
+        -webkit-text-fill-color: #ffffff;
+        -webkit-box-shadow: 0 0 0px 1000px rgba(20, 42, 82, 0.88) inset;
+        transition: background-color 5000s ease-in-out 0s;
+    }
+
+    .login-checkbox {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 15px;
+        height: 15px;
+        border-radius: 4px;
+        border: 1.5px solid rgba(59, 130, 246, 0.75);
+        background-color: rgba(37, 99, 235, 0.22);
+        display: inline-grid;
+        place-content: center;
+        cursor: pointer;
+        transition: all 0.15s ease;
+    }
+
+    .login-checkbox:checked {
+        background-color: #2563eb;
+        border-color: #3b82f6;
+    }
+
+    .login-checkbox:checked::before {
+        content: '';
+        width: 8px;
+        height: 5px;
+        border-left: 2px solid #ffffff;
+        border-bottom: 2px solid #ffffff;
+        transform: rotate(-45deg) translate(0.5px, -0.5px);
+    }
+
+    #login-submit-btn::after {
+        content: '';
+        display: inline-block;
+        width: 1.15rem;
+        height: 1.15rem;
+        margin-left: 0.5rem;
+        vertical-align: -0.2em;
+        background-color: currentColor;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='currentColor' stroke-width='2.2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1' /%3E%3C/svg%3E") no-repeat center / contain;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='currentColor' stroke-width='2.2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1' /%3E%3C/svg%3E") no-repeat center / contain;
+    }
+
+    .glass-card-hover:hover {
+        border-color: rgba(56, 189, 248, 0.42);
+        box-shadow: 0 18px 36px -14px rgba(14, 165, 233, 0.22);
+    }
+
+    .navy-input {
+        @apply w-full rounded-xl border border-slate-400/20 bg-ocean-950/65 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-400 shadow-inner outline-none transition;
+    }
+
+    .navy-input:focus {
+        border-color: rgba(56, 189, 248, 0.7);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22);
+    }
+
+    .navy-label {
+        @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-300/90;
+    }
+
+    .btn-electric {
+        background: linear-gradient(95deg, #1d6ff2 0%, #2563eb 52%, #0ea5e9 100%);
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/30 transition duration-200 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-sky-400/60;
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-400/20 bg-ocean-850/75 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-sky-400/45 hover:bg-ocean-800/90 hover:text-white;
+    }
+
+    .btn-danger {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl border border-rose-500/35 bg-rose-500/15 px-4 py-2 text-sm font-medium text-rose-200 transition hover:bg-rose-500/25 hover:text-white;
+    }
+
+    .table-ocean th {
+        @apply border-b border-slate-400/15 px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-slate-400;
+    }
+
+    .table-ocean td {
+        @apply border-b border-slate-400/10 px-4 py-3.5 text-sm text-slate-200;
+    }
+
+    .table-ocean tbody tr:hover {
+        background-color: rgba(30, 64, 120, 0.22);
+    }
+}
+
+/* Custom Deep Ocean Scrollbar */
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: #050d1c;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(71, 108, 168, 0.55);
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(56, 189, 248, 0.75);
+}
+
+/* Leaflet Deep Ocean Navy Styling */
+.cargotrace-map {
+    background: #09152b !important;
+}
+
+.cargotrace-map .leaflet-tile-pane {
+    filter: none !important;
+}
+
+.cargotrace-map.map-light-tiles .leaflet-tile-pane {
+    filter: none;
+}
+
+.cargotrace-map .leaflet-popup-content-wrapper,
+.cargotrace-map .leaflet-popup-tip {
+    background: rgba(8, 22, 46, 0.96);
+    color: #e2e8f0;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(14px);
+}
+
+.cargotrace-map .leaflet-popup-close-button {
+    color: #94a3b8 !important;
+}
+
+.cargotrace-map .leaflet-popup-close-button:hover {
+    color: #38bdf8 !important;
+}
+
+.cargotrace-map .leaflet-control-zoom a {
+    background-color: rgba(8, 21, 43, 0.92) !important;
+    color: #e2e8f0 !important;
+    border-color: rgba(148, 163, 184, 0.22) !important;
+}
+
+.cargotrace-map .leaflet-control-zoom a:hover {
+    background-color: rgba(37, 99, 235, 0.85) !important;
+    color: #ffffff !important;
+}
+
+.cargotrace-map .leaflet-control-attribution {
+    background: rgba(4, 11, 23, 0.82) !important;
+    color: #94a3b8 !important;
+    font-size: 10px !important;
+    padding: 2px 8px !important;
+}
+
+.cargotrace-map .leaflet-control-attribution a {
+    color: #38bdf8 !important;
+}
+
+/* Prevent Google Translate banner artifact from shifting fixed layout */
+.goog-te-banner-frame.skiptranslate,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf {
+    display: none !important;
+}
+
+/* Deep Ocean Glassmorphism Running LIVE Intelligence Ticker */
+.cargo-ticker-viewport {
+    position: relative;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+}
+
+.cargo-ticker-track {
+    display: flex;
+    width: max-content;
+    gap: 1.5rem;
+    animation: cargo-ticker-scroll 52s linear infinite;
+}
+
+.cargo-ticker-viewport:hover .cargo-ticker-track {
+    animation-play-state: paused;
+}
+
+@keyframes cargo-ticker-scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cargo-ticker-track {
+        animation: none;
+    }
+}
