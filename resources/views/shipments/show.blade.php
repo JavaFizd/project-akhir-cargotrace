@@ -460,9 +460,9 @@
     const trackingMarkers = @json($trackingMarkerPayload);
 
     document.addEventListener('DOMContentLoaded', () => {
-        // Initialize Map with Crystal-Clear Esri Ocean Basemap
+        // Initialize Map with High-Definition Satellite + Street/House Overlay
         const mapInit = window.initCargoTraceMap('shipment-detail-map', {
-            defaultBasemap: 'esriOcean',
+            defaultBasemap: 'satelliteHybrid',
         });
         const map = mapInit.map;
 

@@ -44,7 +44,7 @@
                         .bumpImageUrl(TEXTURES.topology)
                         .backgroundImageUrl(TEXTURES.space)
                         .atmosphereColor('#38bdf8')
-                        .atmosphereAltitude(0.2)
+                        .atmosphereAltitude(0.24)
                         .showAtmosphere(true);
 
                     // Configure Retina High-DPI & Film-Grade Tone Mapping
@@ -52,6 +52,22 @@
                     if (renderer) {
                         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.5));
                         renderer.antialias = true;
+                        if (window.THREE) {
+                            renderer.toneMapping = window.THREE.ACESFilmicToneMapping;
+                            renderer.toneMappingExposure = 1.35;
+                        }
+                    }
+
+                    // Enhance Celestial & Horizon Rim Lighting
+                    const scene = globeInstance.scene();
+                    if (scene && window.THREE) {
+                        const rimLight = new window.THREE.DirectionalLight(0x38bdf8, 0.85);
+                        rimLight.position.set(-1.5, 0.8, -1.2);
+                        scene.add(rimLight);
+
+                        const sunLight = new window.THREE.DirectionalLight(0xfff8ee, 1.4);
+                        sunLight.position.set(1.6, 0.6, 1.2);
+                        scene.add(sunLight);
                     }
 
                     // Initial Camera View: Centered over Indian Ocean / Maritime Corridor
@@ -100,6 +116,7 @@
 
                     const arcs = [];
                     const htmlMarkers = [];
+                    const routeBeacons = [];
                     let seaCount = 0;
                     let airCount = 0;
                     let landCount = 0;
@@ -113,32 +130,46 @@
                         else if (mode === 'LAND' || mode === 'TRUCK') landCount++;
                         else seaCount++;
 
-                        // HD Theme Color Palettes
-                        let arcColors = ['#0ea5e9', '#38bdf8'];
+                        // Hyper-Luminescent Futuristic Gradient Arc Palettes
+                        let arcColors = ['#00f2fe', '#38bdf8', '#0284c7'];
                         let themeColor = '#0ea5e9';
                         let gradientStyle = 'background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);';
                         let speedText = '19.4 kn';
+                        let altitude = 0.15;
+                        let stroke = 1.9;
+                        let animTime = 2600;
 
                         if (mode === 'AIR') {
-                            arcColors = ['#a855f7', '#c084fc'];
+                            arcColors = ['#c084fc', '#818cf8', '#38bdf8'];
                             themeColor = '#a855f7';
                             gradientStyle = 'background: linear-gradient(135deg, #c084fc 0%, #7e22ce 100%);';
                             speedText = isDelayed ? '410 kts' : (status === 'DELIVERED' ? '0 kts' : '485 kts');
+                            altitude = 0.32;
+                            stroke = 2.2;
+                            animTime = 1500;
                         } else if (mode === 'LAND' || mode === 'TRUCK') {
-                            arcColors = ['#f59e0b', '#fbbf24'];
+                            arcColors = ['#fde047', '#fbbf24', '#f97316'];
                             themeColor = '#f59e0b';
                             gradientStyle = 'background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);';
                             speedText = isDelayed ? '45 km/h' : (status === 'DELIVERED' ? '0 km/h' : '72 km/h');
+                            altitude = 0.08;
+                            stroke = 1.7;
+                            animTime = 2000;
                         } else {
                             speedText = isDelayed ? '14.2 kn' : (status === 'DELIVERED' ? '0.0 kn' : '19.4 kn');
+                            altitude = 0.15;
+                            stroke = 1.9;
+                            animTime = 2600;
                         }
 
                         if (isDelayed) {
-                            arcColors = ['#f43f5e', '#fb7185'];
+                            arcColors = ['#ff0844', '#ff758c', '#ff0844'];
                             themeColor = '#f43f5e';
                             gradientStyle = 'background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);';
+                            stroke = 2.5;
+                            animTime = 1200;
                         } else if (status === 'DELIVERED') {
-                            arcColors = ['#10b981', '#34d399'];
+                            arcColors = ['#10b981', '#34d399', '#059669'];
                             themeColor = '#10b981';
                             gradientStyle = 'background: linear-gradient(135deg, #34d399 0%, #059669 100%);';
                         }
@@ -156,9 +187,32 @@
                                 endLat: destLat,
                                 endLng: destLng,
                                 color: arcColors,
-                                altitude: mode === 'AIR' ? 0.24 : (mode === 'LAND' ? 0.09 : 0.15),
-                                stroke: isDelayed ? 1.8 : 1.4,
+                                altitude: altitude,
+                                stroke: stroke,
+                                animTime: animTime,
+                                mode: mode,
+                                isDelayed: isDelayed,
                                 shipment: s,
+                            });
+
+                            // Origin Departure Pulsing Beacon Ring
+                            routeBeacons.push({
+                                lat: originLat,
+                                lng: originLng,
+                                color: '#10b981',
+                                maxR: 1.1,
+                                propSpeed: 1.0,
+                                repeatPeriod: 2000,
+                            });
+
+                            // Destination Target Pulsing Beacon Ring
+                            routeBeacons.push({
+                                lat: destLat,
+                                lng: destLng,
+                                color: mode === 'AIR' ? '#c084fc' : '#38bdf8',
+                                maxR: 1.3,
+                                propSpeed: 1.2,
+                                repeatPeriod: 2200,
                             });
                         }
 
@@ -225,6 +279,8 @@
                         }
                     });
 
+                    this.routeBeacons = routeBeacons;
+
                     // Update 3D Laser Corridors
                     this.rawGlobe
                         .arcsData(arcs)
@@ -235,9 +291,12 @@
                         .arcColor((d) => d.color)
                         .arcAltitude((d) => d.altitude)
                         .arcStroke((d) => d.stroke)
-                        .arcDashLength(0.42)
-                        .arcDashGap(0.18)
-                        .arcDashAnimateTime(2200);
+                        .arcDashLength(0.52)
+                        .arcDashGap(0.15)
+                        .arcDashAnimateTime((d) => d.animTime || 2200);
+
+                    // Refresh Combined Rings (Strategic Hubs + Corridor Beacons)
+                    this.refreshRings();
 
                     // Update 3D Multimodal Fleet Markers
                     this.rawGlobe
@@ -348,22 +407,31 @@
                         .pointRadius((d) => d.radius)
                         .pointLabel((d) => d.label);
 
-                    // 2. Animated Strategic Sonar Rings
-                    if (typeof this.rawGlobe.ringsData === 'function') {
-                        this.rawGlobe
-                            .ringsData(hubRings)
-                            .ringLat((d) => d.lat)
-                            .ringLng((d) => d.lng)
-                            .ringColor((d) => (t) => {
-                                const alpha = Math.max(0, 1 - Math.pow(t, 0.65));
-                                if (d.color === '#f43f5e') return `rgba(244, 63, 94, ${alpha})`;
-                                if (d.color === '#10b981') return `rgba(16, 185, 129, ${alpha})`;
-                                return `rgba(56, 189, 248, ${alpha})`;
-                            })
-                            .ringMaxRadius((d) => d.maxR)
-                            .ringPropagationSpeed((d) => d.propSpeed)
-                            .ringRepeatPeriod((d) => d.repeatPeriod);
-                    }
+                    // 2. Animated Strategic Sonar Rings & Corridor Beacons
+                    this.hubRings = hubRings;
+                    this.refreshRings();
+                },
+
+                /**
+                 * Combined Radar Rings (Strategic Hubs + Corridor Beacons)
+                 */
+                refreshRings: function () {
+                    if (!this.rawGlobe || typeof this.rawGlobe.ringsData !== 'function') return;
+                    const combined = [...(this.hubRings || []), ...(this.routeBeacons || [])];
+                    this.rawGlobe
+                        .ringsData(combined)
+                        .ringLat((d) => d.lat)
+                        .ringLng((d) => d.lng)
+                        .ringColor((d) => (t) => {
+                            const alpha = Math.max(0, 1 - Math.pow(t, 0.65));
+                            if (d.color === '#f43f5e' || d.color === '#ff0844') return `rgba(244, 63, 94, ${alpha})`;
+                            if (d.color === '#10b981') return `rgba(16, 185, 129, ${alpha})`;
+                            if (d.color === '#c084fc' || d.color === '#a855f7') return `rgba(192, 132, 252, ${alpha})`;
+                            return `rgba(56, 189, 248, ${alpha})`;
+                        })
+                        .ringMaxRadius((d) => d.maxR || 1.6)
+                        .ringPropagationSpeed((d) => d.propSpeed || 1.2)
+                        .ringRepeatPeriod((d) => d.repeatPeriod || 2200);
                 },
 
                 /**

@@ -9,55 +9,58 @@
     // 1. Available High-Quality Tile Basemaps (100% Free & Open, Zero Watermark, No API Key Required)
     window.CargoTraceBasemaps = {
         satelliteHybrid: {
-            name: '🛰️ Satelit Nyata + Jalan & Rumah (Esri HD + Overlay Nama Jalan/Gedung)',
+            name: '🛰️ Satelit Nyata + Jalan & Rumah (Esri High-Definition)',
             shortName: '🛰️ Satelit & Rumah',
             url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
             options: {
-                maxZoom: 21,
+                maxZoom: 19,
                 maxNativeZoom: 19,
+                errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=',
                 attribution: '&copy; Esri, Maxar, Earthstar Geographics, USDA, USGS, AeroGRID, IGN, and the GIS User Community',
             },
             overlays: [
                 {
                     url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',
-                    options: { maxZoom: 21, maxNativeZoom: 19, opacity: 0.95 },
+                    options: { maxZoom: 19, maxNativeZoom: 19, opacity: 0.95, errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=' },
                 },
                 {
                     url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
-                    options: { maxZoom: 21, maxNativeZoom: 19, opacity: 0.95 },
+                    options: { maxZoom: 19, maxNativeZoom: 19, opacity: 0.95, errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=' },
                 },
             ],
         },
         osm: {
-            name: '🏘️ Peta Jalan & Bangunan Nyata (OpenStreetMap Detail Rumah, Gedung, Gang)',
-            shortName: '🏘️ Jalan & Rumah (OSM)',
+            name: '🏘️ Peta Jalan & Bangunan Nyata (OpenStreetMap Kadastral)',
+            shortName: '🏘️ Jalan & Bangunan',
             url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
             options: {
-                maxZoom: 21,
+                maxZoom: 19,
                 maxNativeZoom: 19,
                 subdomains: ['a', 'b', 'c'],
+                errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=',
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (Data Nyata Kadastral Jalan & Rumah)',
             },
         },
-        osmHot: {
-            name: '🏡 Detail Pemukiman & Rumah (Humanitarian OpenStreetMap)',
-            shortName: '🏡 Detail Pemukiman',
-            url: 'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png',
-            options: {
-                maxZoom: 21,
-                maxNativeZoom: 19,
-                subdomains: ['a', 'b', 'c'],
-                attribution: '&copy; OpenStreetMap contributors, Humanitarian OpenStreetMap Team',
-            },
-        },
         esriStreet: {
-            name: '🏙️ Peta Tata Kota & Jalan Raya (Esri World Street Map)',
+            name: '🏙️ Peta Tata Kota & Jalan Raya (Esri Street Map)',
             shortName: '🏙️ Peta Kota',
             url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
             options: {
-                maxZoom: 21,
+                maxZoom: 19,
                 maxNativeZoom: 19,
-                attribution: '&copy; Esri, HERE, Garmin, USGS, Intermap, INCREMENT P, NRCan, Esri Japan, METI, Esri China (Hong Kong), Esri Korea, Esri (Thailand), NGCC, (c) OpenStreetMap contributors, and the GIS User Community',
+                errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=',
+                attribution: '&copy; Esri, HERE, Garmin, USGS, Intermap, INCREMENT P, NRCan, Esri Japan, METI, Esri China (Hong Kong), (c) OpenStreetMap contributors, and the GIS User Community',
+            },
+        },
+        esriTopo: {
+            name: '⛰️ Kontur Topografi & Pemukiman (Esri Topo Map)',
+            shortName: '⛰️ Topografi',
+            url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+            options: {
+                maxZoom: 19,
+                maxNativeZoom: 19,
+                errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=',
+                attribution: '&copy; Esri, HERE, Garmin, Intermap, INCREMENT P, GEBCO, USGS, FAO, NPS, NRCAN, GeoBase, IGN, Kadaster NL, Ordnance Survey, Esri Japan, (c) OpenStreetMap contributors',
             },
         },
         esriOcean: {
@@ -65,8 +68,9 @@
             shortName: '🌊 Samudera',
             url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean/MapServer/tile/{z}/{y}/{x}',
             options: {
-                maxZoom: 20,
+                maxZoom: 13,
                 maxNativeZoom: 13,
+                errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=',
                 attribution: '&copy; Esri, GEBCO, NOAA, National Geographic, Garmin, HERE, Geonames.org',
             },
         },
@@ -75,8 +79,9 @@
             shortName: '🌑 Gelap',
             url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
             options: {
-                maxZoom: 20,
+                maxZoom: 19,
                 maxNativeZoom: 16,
+                errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=',
                 attribution: '&copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',
             },
         },
@@ -398,7 +403,7 @@
         const center = options.center || [18, 52];
         const zoom = options.zoom || 2;
         const minZoom = options.minZoom || 2;
-        const maxZoom = options.maxZoom || 21;
+        const maxZoom = options.maxZoom || 19;
         const defaultBasemapKey = options.defaultBasemap || 'esriOcean';
 
         const map = L.map(containerId, {
@@ -410,8 +415,31 @@
             zoomControl: true,
         });
 
-        // Add default crystal-clear tile layer
+        let activeBasemapKey = defaultBasemapKey;
         let currentTileLayer = createBasemapLayer(defaultBasemapKey).addTo(map);
+
+        function switchBasemap(key) {
+            if (!window.CargoTraceBasemaps[key]) return;
+            activeBasemapKey = key;
+            if (currentTileLayer) {
+                map.removeLayer(currentTileLayer);
+            }
+            currentTileLayer = createBasemapLayer(key).addTo(map);
+
+            const container = map.getContainer().querySelector('.cargotrace-basemap-control');
+            if (container) {
+                container.querySelectorAll('.cargotrace-basemap-btn').forEach((b) => {
+                    b.classList.toggle('active', b.getAttribute('data-key') === key);
+                });
+            }
+        }
+
+        // Automatic seamless transition: If user zooms past level 13 on Ocean, switch to Satellite Hybrid
+        map.on('zoomend', () => {
+            if (activeBasemapKey === 'esriOcean' && map.getZoom() > 13) {
+                switchBasemap('satelliteHybrid');
+            }
+        });
 
         // Optional Basemap Switcher Control in top-right
         const BasemapControl = L.Control.extend({
@@ -426,16 +454,13 @@
                     const bm = window.CargoTraceBasemaps[key];
                     const btn = document.createElement('button');
                     btn.type = 'button';
+                    btn.setAttribute('data-key', key);
                     btn.className = 'cargotrace-basemap-btn' + (key === defaultBasemapKey ? ' active' : '');
                     btn.textContent = bm.shortName || bm.name;
                     btn.title = bm.name;
 
                     btn.addEventListener('click', () => {
-                        container.querySelectorAll('.cargotrace-basemap-btn').forEach((b) => b.classList.remove('active'));
-                        btn.classList.add('active');
-
-                        map.removeLayer(currentTileLayer);
-                        currentTileLayer = createBasemapLayer(key).addTo(map);
+                        switchBasemap(key);
                     });
 
                     container.appendChild(btn);
@@ -482,7 +507,12 @@
 
                     const btn = container.querySelector('.cargotrace-quick-focus-btn');
                     if (btn) {
-                        btn.addEventListener('click', () => {
+                        btn.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            if (activeBasemapKey === 'esriOcean') {
+                                switchBasemap('satelliteHybrid');
+                            }
                             map.flyTo([-6.1018, 106.8833], 18, { duration: 1.5 });
                         });
                     }
@@ -499,8 +529,9 @@
         return {
             map: map,
             getTileLayer: () => currentTileLayer,
-            setBasemap: (key) => {
-                map.removeLayer(currentTileLayer);
+            setBasemap: switchBasemap,
+        };
+    };
                 currentTileLayer = createBasemapLayer(key).addTo(map);
             },
         };
