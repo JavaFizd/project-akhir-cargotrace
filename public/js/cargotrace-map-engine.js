@@ -532,8 +532,4 @@
             setBasemap: switchBasemap,
         };
     };
-                currentTileLayer = createBasemapLayer(key).addTo(map);
-            },
-        };
-    };
 })();

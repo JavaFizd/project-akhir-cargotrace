@@ -13,8 +13,8 @@
     <link rel="stylesheet" href="{{ asset('css/cargotrace-map.css') }}?v=3.1">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/globe.gl"></script>
-    <script src="{{ asset('js/cargotrace-map-engine.js') }}?v=3.1"></script>
-    <script src="{{ asset('js/cargotrace-globe-engine.js') }}?v=2.0"></script>
+    <script src="{{ asset('js/cargotrace-map-engine.js') }}?v=3.2"></script>
+    <script src="{{ asset('js/cargotrace-globe-engine.js') }}?v=2.1"></script>
     <style>
         /* Force override any lingering dark muddy filter on Leaflet tiles */
         .cargotrace-map .leaflet-tile-pane {
