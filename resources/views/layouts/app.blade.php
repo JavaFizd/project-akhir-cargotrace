@@ -358,6 +358,9 @@
     }
 </script>
 
+{{-- CargoTrace AI Logistics Copilot Floating Assistant --}}
+<x-chatbot-widget />
+
 @stack('scripts')
 </body>
 </html>

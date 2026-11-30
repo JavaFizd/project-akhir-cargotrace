@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\WebAuthController;
+use App\Http\Controllers\Web\ChatbotController;
 use App\Http\Controllers\Web\DashboardController;
 use App\Http\Controllers\Web\ResourceAdminController;
 use App\Http\Controllers\Web\RiskIntelligenceController;
@@ -18,6 +19,7 @@ Route::get('/locale/{lang}', [WebAuthController::class, 'switchLocale'])->name('
 Route::middleware('auth')->group(function (): void {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/dashboard/live-pulse', [DashboardController::class, 'livePulse'])->name('dashboard.live-pulse');
+    Route::post('/api/chatbot/message', [ChatbotController::class, 'sendMessage'])->name('chatbot.message');
 
     // Shipments & Tracking
     Route::get('/shipments', [ShipmentWebController::class, 'index'])->name('shipments.index');
