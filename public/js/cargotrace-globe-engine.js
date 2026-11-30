@@ -445,6 +445,20 @@
                 },
 
                 /**
+                 * Explicitly set Day or Night mode
+                 */
+                setDayMode: function (isDay) {
+                    if (!this.rawGlobe) return false;
+                    this.isDayMode = Boolean(isDay);
+                    this.rawGlobe.globeImageUrl(this.isDayMode ? TEXTURES.earthDay : TEXTURES.earthNight);
+                    const label = document.getElementById('globe-daynight-label');
+                    if (label) {
+                        label.textContent = this.isDayMode ? 'Siang' : 'Malam';
+                    }
+                    return this.isDayMode;
+                },
+
+                /**
                  * Toggle Auto-Rotation
                  */
                 toggleAutoRotate: function () {

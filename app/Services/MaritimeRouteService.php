@@ -13,11 +13,16 @@ class MaritimeRouteService
      */
     private const SEA_NODES = [
         'MALACCA_WEST' => ['lat' => 5.55, 'lng' => 97.50, 'label' => 'North Malacca Strait'],
+        'MALACCA_CENTRAL' => ['lat' => 2.80, 'lng' => 101.30, 'label' => 'Central Malacca Passage'],
         'SINGAPORE_STRAIT' => ['lat' => 1.18, 'lng' => 103.85, 'label' => 'Singapore Strait'],
         'KARIMATA_STRAIT' => ['lat' => -2.20, 'lng' => 107.80, 'label' => 'Karimata Strait'],
         'JAVA_SEA_WEST' => ['lat' => -5.40, 'lng' => 106.85, 'label' => 'Java Sea Approach'],
         'SUNDA_STRAIT' => ['lat' => -6.05, 'lng' => 105.75, 'label' => 'Sunda Strait'],
         'JAVA_SEA_EAST' => ['lat' => -6.40, 'lng' => 112.75, 'label' => 'Madura Strait Approach'],
+        'MADURA_STRAIT' => ['lat' => -7.18, 'lng' => 112.72, 'label' => 'Selat Madura Tanjung Perak'],
+        'SELAT_MAKASSAR' => ['lat' => -1.25, 'lng' => 118.40, 'label' => 'Selat Makassar'],
+        'LAUT_FLORES' => ['lat' => -6.75, 'lng' => 118.80, 'label' => 'Laut Flores'],
+        'SELAT_BANGKA' => ['lat' => -2.85, 'lng' => 105.75, 'label' => 'Selat Bangka'],
         'SOUTH_CHINA_SEA' => ['lat' => 14.50, 'lng' => 114.20, 'label' => 'South China Sea Lane'],
         'TAIWAN_STRAIT' => ['lat' => 24.10, 'lng' => 119.50, 'label' => 'Taiwan Strait'],
         'EAST_CHINA_SEA' => ['lat' => 29.80, 'lng' => 124.40, 'label' => 'East China Sea'],
@@ -42,14 +47,16 @@ class MaritimeRouteService
     ];
 
     /**
-     * Build a realistic sea-lane polyline array of [lat, lng, label] waypoints
-     * so Leaflet shipment routes traverse maritime straits and canals rather than overland.
+     * Build realistic polyline waypoints based on transport mode:
+     * - AIR: Smooth great-circle aerial curvature between airports
+     * - LAND: Direct road / dry-port corridor
+     * - SEA: Realistic maritime routing traversing actual sea-lanes
      *
      * @return list<array{lat: float, lng: float, label: string}>
      */
     public function buildRouteWaypoints(Shipment $shipment): array
     {
-        $shipment->loadMissing(['originLocation', 'destinationLocation', 'trackingEvents']);
+        $shipment->loadMissing(['originLocation', 'destinationLocation', 'carrier']);
 
         $origin = $shipment->originLocation;
         $destination = $shipment->destinationLocation;
@@ -58,6 +65,92 @@ class MaritimeRouteService
             return [];
         }
 
+        $mode = strtoupper($shipment->carrier?->mode ?? 'SEA');
+
+        if ($mode === 'AIR') {
+            return $this->buildFlightWaypoints($origin, $destination);
+        }
+
+        if ($mode === 'LAND' || $mode === 'TRUCK') {
+            return $this->buildLandWaypoints($origin, $destination);
+        }
+
+        return $this->buildSeaWaypoints($origin, $destination);
+    }
+
+    /**
+     * Generate elegant great-circle aerial flight waypoints for air cargo
+     *
+     * @return list<array{lat: float, lng: float, label: string}>
+     */
+    private function buildFlightWaypoints(object $origin, object $destination): array
+    {
+        $lat1 = deg2rad((float) $origin->latitude);
+        $lon1 = deg2rad((float) $origin->longitude);
+        $lat2 = deg2rad((float) $destination->latitude);
+        $lon2 = deg2rad((float) $destination->longitude);
+
+        $d = 2 * asin(sqrt(sin(($lat2 - $lat1) / 2) ** 2 + cos($lat1) * cos($lat2) * sin(($lon2 - $lon1) / 2) ** 2));
+
+        $points = [];
+        $steps = 8;
+
+        for ($i = 0; $i <= $steps; $i++) {
+            $f = $i / $steps;
+            if ($d == 0) {
+                $lat = rad2deg($lat1);
+                $lon = rad2deg($lon1);
+            } else {
+                $a = sin((1 - $f) * $d) / sin($d);
+                $b = sin($f * $d) / sin($d);
+                $x = $a * cos($lat1) * cos($lon1) + $b * cos($lat2) * cos($lon2);
+                $y = $a * cos($lat1) * sin($lon1) + $b * cos($lat2) * sin($lon2);
+                $z = $a * sin($lat1) + $b * sin($lat2);
+                $lat = rad2deg(atan2($z, sqrt($x ** 2 + $y ** 2)));
+                $lon = rad2deg(atan2($y, $x));
+            }
+
+            $label = $i === 0 ? $origin->name : ($i === $steps ? $destination->name : "Flight Waypoint {$i}");
+            $points[] = [
+                'lat' => round($lat, 4),
+                'lng' => round($lon, 4),
+                'label' => $label,
+            ];
+        }
+
+        return $points;
+    }
+
+    /**
+     * Generate land / intermodal trucking waypoints
+     *
+     * @return list<array{lat: float, lng: float, label: string}>
+     */
+    private function buildLandWaypoints(object $origin, object $destination): array
+    {
+        $lat1 = (float) $origin->latitude;
+        $lng1 = (float) $origin->longitude;
+        $lat2 = (float) $destination->latitude;
+        $lng2 = (float) $destination->longitude;
+
+        // Intermediate highway checkpoint
+        $midLat = ($lat1 + $lat2) / 2 + 0.04;
+        $midLng = ($lng1 + $lng2) / 2 - 0.03;
+
+        return [
+            ['lat' => $lat1, 'lng' => $lng1, 'label' => $origin->name],
+            ['lat' => round($midLat, 4), 'lng' => round($midLng, 4), 'label' => 'Toll Highway Corridor'],
+            ['lat' => $lat2, 'lng' => $lng2, 'label' => $destination->name],
+        ];
+    }
+
+    /**
+     * Generate realistic maritime sea lane waypoints
+     *
+     * @return list<array{lat: float, lng: float, label: string}>
+     */
+    private function buildSeaWaypoints(object $origin, object $destination): array
+    {
         $originCountry = strtoupper($origin->country_code);
         $destCountry = strtoupper($destination->country_code);
 
@@ -65,9 +158,9 @@ class MaritimeRouteService
             ['lat' => (float) $origin->latitude, 'lng' => (float) $origin->longitude, 'label' => $origin->name],
         ];
 
-        $seaCorridor = $this->resolveCorridorKeys($originCountry, $destCountry, $destination->code);
+        $corridorKeys = $this->resolveCorridorKeys($originCountry, $destCountry, $destination->code, $origin->code);
 
-        foreach ($seaCorridor as $nodeKey) {
+        foreach ($corridorKeys as $nodeKey) {
             if (isset(self::SEA_NODES[$nodeKey])) {
                 $waypoints[] = self::SEA_NODES[$nodeKey];
             }
@@ -81,11 +174,25 @@ class MaritimeRouteService
     /**
      * @return list<string>
      */
-    private function resolveCorridorKeys(string $originCountry, string $destCountry, string $destCode): array
+    private function resolveCorridorKeys(string $originCountry, string $destCountry, string $destCode, string $originCode = ''): array
     {
         $isJavaDest = in_array($destCountry, ['ID', 'SG', 'MY'], true);
         $isEastJava = str_contains(strtoupper($destCode), 'SUB') || str_contains(strtoupper($destCode), 'PERAK');
         $isBelawan = str_contains(strtoupper($destCode), 'BLW');
+
+        // Domestic Indonesia Tol Laut (e.g. Jakarta <-> Surabaya, Jakarta <-> Belawan Medan, Surabaya <-> Balikpapan)
+        if ($originCountry === 'ID' && $destCountry === 'ID') {
+            if (str_contains($destCode, 'SUB') || str_contains($originCode, 'SUB')) {
+                return ['JAVA_SEA_WEST', 'JAVA_SEA_EAST', 'MADURA_STRAIT'];
+            }
+            if (str_contains($destCode, 'BLW') || str_contains($originCode, 'BLW')) {
+                return ['JAVA_SEA_WEST', 'KARIMATA_STRAIT', 'SINGAPORE_STRAIT', 'MALACCA_CENTRAL', 'MALACCA_WEST'];
+            }
+            if (str_contains($destCode, 'BPN') || str_contains($destCode, 'MAKASSAR')) {
+                return ['JAVA_SEA_WEST', 'SELAT_MAKASSAR'];
+            }
+            return ['JAVA_SEA_WEST'];
+        }
 
         // Europe -> Southeast Asia (e.g. Germany / Netherlands -> Indonesia)
         if (in_array($originCountry, ['DE', 'NL', 'GB', 'FR', 'BE', 'IT', 'ES'], true) && $isJavaDest) {
@@ -102,6 +209,7 @@ class MaritimeRouteService
                 'ARABIAN_SEA',
                 'SRI_LANKA_SOUTH',
                 'MALACCA_WEST',
+                'MALACCA_CENTRAL',
             ];
 
             if (! $isBelawan) {
@@ -118,6 +226,7 @@ class MaritimeRouteService
             $nodes = ['EAST_CHINA_SEA', 'TAIWAN_STRAIT', 'SOUTH_CHINA_SEA', 'SINGAPORE_STRAIT'];
 
             if ($isBelawan) {
+                $nodes[] = 'MALACCA_CENTRAL';
                 $nodes[] = 'MALACCA_WEST';
             } else {
                 $nodes[] = 'KARIMATA_STRAIT';
@@ -129,7 +238,7 @@ class MaritimeRouteService
 
         // India / Middle East -> Southeast Asia
         if (in_array($originCountry, ['IN', 'AE', 'SA'], true) && $isJavaDest) {
-            $nodes = ['SRI_LANKA_SOUTH', 'MALACCA_WEST'];
+            $nodes = ['ARABIAN_SEA', 'SRI_LANKA_SOUTH', 'MALACCA_WEST', 'MALACCA_CENTRAL'];
 
             if (! $isBelawan) {
                 $nodes[] = 'SINGAPORE_STRAIT';
@@ -151,6 +260,7 @@ class MaritimeRouteService
                 'JAVA_SEA_WEST',
                 'KARIMATA_STRAIT',
                 'SINGAPORE_STRAIT',
+                'MALACCA_CENTRAL',
                 'MALACCA_WEST',
                 'SRI_LANKA_SOUTH',
                 'ARABIAN_SEA',
@@ -166,11 +276,7 @@ class MaritimeRouteService
             ];
         }
 
-        // North America -> Asia/ID via Panama or Pacific
-        if ($originCountry === 'US' && $isJavaDest) {
-            return ['PANAMA_ATLANTIC', 'PANAMA_PACIFIC', 'SOUTH_CHINA_SEA', 'SINGAPORE_STRAIT', 'KARIMATA_STRAIT', 'JAVA_SEA_WEST'];
-        }
-
-        return ['SINGAPORE_STRAIT', 'SOUTH_CHINA_SEA'];
+        // North America / Other
+        return ['SINGAPORE_STRAIT', 'SOUTH_CHINA_SEA', 'KARIMATA_STRAIT', 'JAVA_SEA_WEST'];
     }
 }

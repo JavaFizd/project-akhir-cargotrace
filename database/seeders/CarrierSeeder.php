@@ -19,6 +19,8 @@ class CarrierSeeder extends Seeder
             ['code' => 'ONEY', 'name' => 'Ocean Network Express (ONE)', 'mode' => 'SEA', 'service_level' => 'Trans-Asia Container Service', 'contact_email' => 'service@one-line.com', 'contact_phone' => '+65-6950-5500', 'website' => 'https://www.one-line.com', 'country_name' => 'Singapore'],
             ['code' => 'NGF-LAND', 'name' => 'Nusantara Inland Trucking Fleet', 'mode' => 'LAND', 'service_level' => 'Dedicated Container Haulage', 'contact_email' => 'dispatch@nusantarafreight.id', 'contact_phone' => '+62-21-8910-4400', 'website' => 'https://nusantarafreight.id', 'country_name' => 'Indonesia'],
             ['code' => 'DHL-GF', 'name' => 'DHL Global Forwarding Air/Pharma', 'mode' => 'AIR', 'service_level' => 'Cold-Chain Air Express', 'contact_email' => 'pharma@dhl.com', 'contact_phone' => '+49-228-182-0', 'website' => 'https://www.dhl.com', 'country_name' => 'Germany'],
+            ['code' => 'EK-SKY', 'name' => 'Emirates SkyCargo Priority', 'mode' => 'AIR', 'service_level' => 'Heavy Aviation Air Cargo', 'contact_email' => 'skycargo@emirates.com', 'contact_phone' => '+971-4-214-4444', 'website' => 'https://www.skycargo.com', 'country_name' => 'United Arab Emirates'],
+            ['code' => 'GA-CARGO', 'name' => 'Garuda Indonesia Cargo Express', 'mode' => 'AIR', 'service_level' => 'Domestic & Regional Air Freight', 'contact_email' => 'cargo@garuda-indonesia.com', 'contact_phone' => '+62-21-2560-1234', 'website' => 'https://cargo.garuda-indonesia.com', 'country_name' => 'Indonesia'],
         ];
 
         foreach ($carriers as $carrier) {

@@ -5,20 +5,127 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'CargoTrace') — Global Logistics & Risk Intelligence</title>
+    
+    {{-- Instant Dark/Light Theme Initialization to prevent white flash --}}
+    <script>
+        (function() {
+            var savedTheme = localStorage.getItem('cargotrace_theme');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+                document.documentElement.classList.add('light');
+            } else {
+                document.documentElement.classList.add('dark');
+                document.documentElement.classList.remove('light');
+            }
+        })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    {{-- Synchronous Leaflet 1.9.4 Core (Never fails regardless of Vite bundling) --}}
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="{{ asset('build/assets/app-BhuO937d.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/cargotrace-map.css') }}?v=3.1">
+    <link rel="stylesheet" href="{{ asset('css/cargotrace-map.css') }}?v=3.4">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/globe.gl"></script>
-    <script src="{{ asset('js/cargotrace-map-engine.js') }}?v=3.2"></script>
-    <script src="{{ asset('js/cargotrace-globe-engine.js') }}?v=2.1"></script>
+    <script src="{{ asset('js/cargotrace-map-engine.js') }}?v=3.4"></script>
+    <script src="{{ asset('js/cargotrace-globe-engine.js') }}?v=2.2"></script>
     <style>
         /* Force override any lingering dark muddy filter on Leaflet tiles */
         .cargotrace-map .leaflet-tile-pane {
             filter: none !important;
+        }
+
+        /* ==========================================================================
+           CargoTrace Comprehensive Light / Dark Mode Theming System
+           ========================================================================== */
+        html.light body {
+            background-color: #f1f5f9 !important;
+            color: #0f172a !important;
+        }
+        html.light .ocean-backdrop {
+            background:
+                radial-gradient(circle at 12% 15%, rgba(186, 230, 253, 0.45) 0%, transparent 45%),
+                radial-gradient(circle at 86% 18%, rgba(191, 219, 254, 0.40) 0%, transparent 45%),
+                linear-gradient(160deg, #f8fafc 0%, #f1f5f9 50%, #e2e8f0 100%) !important;
+        }
+        html.light .glass-panel {
+            background: rgba(255, 255, 255, 0.88) !important;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-color: rgba(203, 213, 225, 0.8) !important;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.04) !important;
+        }
+        html.light .glass-card {
+            background: rgba(255, 255, 255, 0.92) !important;
+            border-color: rgba(226, 232, 240, 0.9) !important;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+        }
+        html.light aside#app-sidebar {
+            background: #ffffff !important;
+            border-right-color: #e2e8f0 !important;
+        }
+        html.light header {
+            background: rgba(255, 255, 255, 0.9) !important;
+            border-bottom-color: #e2e8f0 !important;
+        }
+        html.light .navy-input {
+            background-color: #ffffff !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+        html.light .navy-input::placeholder {
+            color: #94a3b8 !important;
+        }
+        html.light .text-slate-100,
+        html.light .text-white {
+            color: #0f172a !important;
+        }
+        html.light .text-slate-200 {
+            color: #1e293b !important;
+        }
+        html.light .text-slate-300 {
+            color: #334155 !important;
+        }
+        html.light .text-slate-400 {
+            color: #64748b !important;
+        }
+        html.light .bg-ocean-950\/65,
+        html.light .bg-ocean-950\/50,
+        html.light .bg-ocean-850\/75 {
+            background-color: rgba(241, 245, 249, 0.9) !important;
+            border-color: #cbd5e1 !important;
+        }
+        html.light .cargotrace-map {
+            background: #e2e8f0 !important;
+        }
+        html.light .cargotrace-zoom-hud,
+        html.light .cargotrace-nav-toolbar,
+        html.light .cargotrace-basemap-control {
+            background: rgba(255, 255, 255, 0.92) !important;
+            border-color: rgba(203, 213, 225, 0.8) !important;
+            color: #0f172a !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+        }
+        html.light .cargotrace-nav-btn {
+            background: #f1f5f9 !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+        }
+        html.light .cargotrace-nav-btn:hover {
+            background: #e2e8f0 !important;
+        }
+        html.light .cargotrace-basemap-btn {
+            color: #475569 !important;
+        }
+        html.light .cargotrace-basemap-btn.active {
+            background: #0284c7 !important;
+            color: #ffffff !important;
         }
     </style>
     <script>
@@ -233,6 +340,18 @@
                 {{-- Globe Hybrid Language Switcher --}}
                 <x-globe-language-menu idPrefix="topbar" align="right" />
 
+                {{-- Dark / Light Theme Mode Toggle Button --}}
+                <button
+                    type="button"
+                    id="theme-toggle-btn"
+                    onclick="toggleThemeMode()"
+                    class="flex items-center gap-1.5 rounded-xl border border-slate-400/20 bg-ocean-850/75 px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-sky-400/45 hover:text-white"
+                    title="Ganti Mode Tampilan (Gelap / Terang)"
+                >
+                    <span id="theme-toggle-icon">🌙</span>
+                    <span id="theme-toggle-label" class="hidden sm:inline">Gelap</span>
+                </button>
+
                 {{-- Notifications Dropdown --}}
                 <div class="relative">
                     <button
@@ -356,6 +475,51 @@
             backdrop.classList.add('hidden');
         }
     }
+
+    function updateThemeToggleUI(theme) {
+        const icon = document.getElementById('theme-toggle-icon');
+        const label = document.getElementById('theme-toggle-label');
+        if (theme === 'light') {
+            if (icon) icon.textContent = '☀️';
+            if (label) label.textContent = 'Terang';
+        } else {
+            if (icon) icon.textContent = '🌙';
+            if (label) label.textContent = 'Gelap';
+        }
+    }
+
+    function toggleThemeMode() {
+        const isLight = document.documentElement.classList.contains('light');
+        const newTheme = isLight ? 'dark' : 'light';
+        if (newTheme === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
+        } else {
+            document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('light');
+        }
+        localStorage.setItem('cargotrace_theme', newTheme);
+        updateThemeToggleUI(newTheme);
+
+        // Switch all active 2D Leaflet maps basemaps
+        if (typeof window.switchAllMapsTheme === 'function') {
+            window.switchAllMapsTheme(newTheme);
+        }
+
+        // Switch 3D globe texture (Day Blue Marble in Light vs Night City Lights in Dark)
+        if (window.CargoTraceGlobeEngine && window.CargoTraceGlobeEngine.instances) {
+            Object.values(window.CargoTraceGlobeEngine.instances).forEach(function(mgr) {
+                if (mgr && typeof mgr.setDayMode === 'function') {
+                    mgr.setDayMode(newTheme === 'light');
+                }
+            });
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const currentTheme = document.documentElement.classList.contains('light') ? 'light' : 'dark';
+        updateThemeToggleUI(currentTheme);
+    });
 </script>
 
 {{-- CargoTrace AI Logistics Copilot Floating Assistant --}}

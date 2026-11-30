@@ -404,15 +404,32 @@
         const zoom = options.zoom || 2;
         const minZoom = options.minZoom || 2;
         const maxZoom = options.maxZoom || 19;
-        const defaultBasemapKey = options.defaultBasemap || 'esriOcean';
+        let defaultBasemapKey = options.defaultBasemap || 'esriOcean';
+        if (defaultBasemapKey === 'esriOcean' && document.documentElement.classList.contains('light')) {
+            defaultBasemapKey = 'osm';
+        }
+
+        window.CargoTraceActiveMaps = window.CargoTraceActiveMaps || [];
 
         const map = L.map(containerId, {
             center: center,
             zoom: zoom,
             minZoom: minZoom,
             maxZoom: maxZoom,
-            worldCopyJump: true,
-            zoomControl: true,
+            worldCopyJump: false,
+            zoomControl: false,
+            scrollWheelZoom: true,
+            wheelPxPerZoomLevel: 100,
+            zoomDelta: 0.5,
+            zoomSnap: 0.5,
+            doubleClickZoom: true,
+            boxZoom: true,
+            dragging: true,
+            touchZoom: true,
+            inertia: true,
+            inertiaDeceleration: 3000,
+            inertiaMaxSpeed: 1600,
+            easeLinearity: 0.2,
         });
 
         let activeBasemapKey = defaultBasemapKey;
@@ -434,12 +451,50 @@
             }
         }
 
-        // Automatic seamless transition: If user zooms past level 13 on Ocean, switch to Satellite Hybrid
+        // Automatic seamless transition: If user zooms past level 12 on Ocean, switch to Satellite Hybrid or OSM
         map.on('zoomend', () => {
-            if (activeBasemapKey === 'esriOcean' && map.getZoom() > 13) {
-                switchBasemap('satelliteHybrid');
+            if (activeBasemapKey === 'esriOcean' && map.getZoom() > 12) {
+                const preferred = document.documentElement.classList.contains('light') ? 'osm' : 'satelliteHybrid';
+                switchBasemap(preferred);
             }
         });
+
+        // Sleek Navigation Toolbar (Top-Left: Zoom In, Zoom Out, Global Reset, Focus Indonesia)
+        const NavToolbarControl = L.Control.extend({
+            options: { position: 'topleft' },
+            onAdd: function () {
+                const container = L.DomUtil.create('div', 'cargotrace-nav-toolbar notranslate');
+                L.DomEvent.disableClickPropagation(container);
+                L.DomEvent.disableScrollPropagation(container);
+
+                container.innerHTML = `
+                    <button type="button" class="cargotrace-nav-btn" data-nav="in" title="Perbesar Peta (Zoom In)">➕</button>
+                    <button type="button" class="cargotrace-nav-btn" data-nav="out" title="Perkecil Peta (Zoom Out)">➖</button>
+                    <button type="button" class="cargotrace-nav-btn" data-nav="reset" title="Tampilan Global Seluruh Bumi">🌐</button>
+                    <button type="button" class="cargotrace-nav-btn" data-nav="id" title="Fokuskan ke Kepulauan Indonesia (Selat Malaka & Jawa)">🇮🇩</button>
+                `;
+
+                container.querySelector('[data-nav="in"]').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    map.zoomIn(0.5);
+                });
+                container.querySelector('[data-nav="out"]').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    map.zoomOut(0.5);
+                });
+                container.querySelector('[data-nav="reset"]').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    map.flyTo(center, zoom, { duration: 1.0 });
+                });
+                container.querySelector('[data-nav="id"]').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    map.flyTo([-2.5, 118], 5, { duration: 1.2 });
+                });
+
+                return container;
+            },
+        });
+        new NavToolbarControl().addTo(map);
 
         // Optional Basemap Switcher Control in top-right
         const BasemapControl = L.Control.extend({
@@ -498,7 +553,7 @@
 
                     container.className = 'cargotrace-zoom-hud notranslate' + (isHighDetail ? ' high-detail' : '');
                     container.innerHTML = `
-                        <span class="zoom-pill">Zoom ${z}x</span>
+                        <span class="zoom-pill">Zoom ${z.toFixed ? z.toFixed(1) : z}x</span>
                         <span class="zoom-detail-tag">${desc}</span>
                         <button type="button" class="cargotrace-quick-focus-btn" title="Klik untuk terbang ke Pelabuhan Tanjung Priok & lihat detail dermaga serta jalan nyata (Zoom 18x)">
                             📍 Uji Zoom 18x (Priok)
@@ -526,10 +581,29 @@
 
         new ZoomDetailControl().addTo(map);
 
-        return {
+        const mapApi = {
             map: map,
             getTileLayer: () => currentTileLayer,
             setBasemap: switchBasemap,
+            getActiveBasemap: () => activeBasemapKey,
         };
+
+        window.CargoTraceActiveMaps.push(mapApi);
+
+        return mapApi;
+    };
+
+    /**
+     * Switch all active map instances to match Dark/Light theme
+     */
+    window.switchAllMapsTheme = function (theme) {
+        if (!Array.isArray(window.CargoTraceActiveMaps)) return;
+        window.CargoTraceActiveMaps.forEach((instance) => {
+            if (theme === 'light') {
+                instance.setBasemap('osm');
+            } else {
+                instance.setBasemap('esriOcean');
+            }
+        });
     };
 })();
