@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Sign In — CargoTrace | {{ __('cargotrace.app_tagline') }}</title>
+    <title>Sign In — FizdTrace | {{ __('cargotrace.app_tagline') }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@
     <div class="fixed inset-0 z-0 overflow-hidden bg-[#040B1A]">
         <img
             src="{{ asset('images/hero-port.jpg') }}?v={{ @filemtime(public_path('images/hero-port.jpg')) ?: 1 }}"
-            alt="CargoTrace Global Maritime Terminal"
+            alt="FizdTrace Global Maritime Terminal"
             class="h-full w-full object-cover object-center opacity-100"
         >
         {{-- Very gentle top-left text-readability gradient ONLY; leave ship, cranes, truck, sunset, and sky fully luminous --}}
@@ -320,7 +320,7 @@
 
         {{-- Bottom Copyright Footer --}}
         <footer class="flex flex-wrap items-center justify-between gap-3 pt-2 text-[11px] text-slate-300/80">
-            <p>© {{ date('Y') }} CargoTrace. All rights reserved.</p>
+            <p>© {{ date('Y') }} FizdTrace. All rights reserved.</p>
             <p class="notranslate text-[11px] text-slate-300/80">UTC <span data-live-tz="UTC">--:--:--</span> • WIB <span data-live-tz="Asia/Jakarta">--:--:--</span></p>
         </footer>
     </div>

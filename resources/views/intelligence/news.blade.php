@@ -164,7 +164,7 @@
                         <h3 class="mt-1.5 text-sm font-bold text-white">{{ $art->title }}</h3>
                         <p class="mt-1 text-xs font-medium text-slate-300">{{ $art->summary }}</p>
                         <p class="mt-2 text-xs leading-relaxed text-slate-400">{{ $art->content }}</p>
-                        <p class="mt-2.5 text-[10px] text-slate-500">By {{ $art->author?->name ?? 'CargoTrace Research' }} • {{ $art->published_at?->format('d M Y') }}</p>
+                        <p class="mt-2.5 text-[10px] text-slate-500">By {{ $art->author?->name ?? 'FizdTrace Research' }} • {{ $art->published_at?->format('d M Y') }}</p>
                     </article>
                 @endforeach
             </div>

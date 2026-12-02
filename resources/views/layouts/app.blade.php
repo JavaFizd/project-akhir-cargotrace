@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'CargoTrace') — Global Logistics & Risk Intelligence</title>
+    <title>@yield('title', 'FizdTrace') — Global Logistics & Risk Intelligence</title>
     
     {{-- Instant Dark/Light Theme Initialization to prevent white flash --}}
     <script>
@@ -42,7 +42,7 @@
         }
 
         /* ==========================================================================
-           CargoTrace Comprehensive Light / Dark Mode Theming System
+           FizdTrace Comprehensive Light / Dark Mode Theming System
            ========================================================================== */
         html.light body {
             background-color: #f1f5f9 !important;
@@ -457,7 +457,7 @@
 
         {{-- Global Attribution Footer --}}
         <footer class="border-t border-slate-400/10 px-6 py-4 text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-2">
-            <span>CargoTrace Global Visibility & Supply Chain Risk Intelligence — Nusantara Global Freight</span>
+            <span>FizdTrace Global Visibility & Supply Chain Risk Intelligence — Fizd Company</span>
             <span class="notranslate">Data Sources: OpenStreetMap • Open-Meteo • World Bank • REST Countries • ExchangeRate/Frankfurter • GNews • World Port Index</span>
         </footer>
     </div>
@@ -522,7 +522,7 @@
     });
 </script>
 
-{{-- CargoTrace AI Logistics Copilot Floating Assistant --}}
+{{-- FizdTrace AI Logistics Copilot Floating Assistant --}}
 <x-chatbot-widget />
 
 @stack('scripts')

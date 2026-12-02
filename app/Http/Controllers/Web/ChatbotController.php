@@ -431,7 +431,7 @@ class ChatbotController extends Controller
         $name = $user ? $user->name : 'Rekan Logistik';
         return [
             'type' => 'text',
-            'text' => "👋 Halo **{$name}**! Saya **CargoTrace AI Copilot**, asisten intelijen logistik & pelacakan kargo Anda. Ada yang bisa saya bantu pantau hari ini?",
+            'text' => "👋 Halo **{$name}**! Saya **FizdTrace AI Copilot**, asisten intelijen logistik & pelacakan kargo Anda. Ada yang bisa saya bantu pantau hari ini?",
             'suggestions' => ['Cek Kargo Terkendala', 'Daftar Kargo Saya', 'Cuaca Tanjung Priok', 'Risiko Negara'],
         ];
     }

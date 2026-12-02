@@ -154,7 +154,7 @@
                                 </div>
                             </td>
                             <td class="text-xs">
-                                <p class="font-semibold text-slate-200">{{ $u->company_name ?: 'Internal CargoTrace' }}</p>
+                                <p class="font-semibold text-slate-200">{{ $u->company_name ?: 'Internal FizdTrace' }}</p>
                                 <span class="text-[10px] text-slate-400 font-mono">Negara: {{ $u->country_code ?: 'ID' }}</span>
                             </td>
                             <td>

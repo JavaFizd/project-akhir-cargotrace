@@ -33,7 +33,7 @@
     </svg>
     <div class="text-left leading-tight">
         <div class="notranslate {{ $titleClass }} font-extrabold tracking-tight text-white">
-            Cargo<span class="text-sky-400">Trace</span>
+            Fizd<span class="text-sky-400">Trace</span>
         </div>
         @if ($showTagline && $subText)
             <p class="text-[10.5px] font-medium tracking-wide text-slate-300/85">{{ $subText }}</p>

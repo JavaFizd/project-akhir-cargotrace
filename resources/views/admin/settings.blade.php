@@ -56,13 +56,13 @@
                         <span>⏱️</span> Parameter Evaluasi Keterlambatan Deterministik (SLA Delay Rule)
                     </h2>
                     <p class="text-xs text-slate-400 mt-1">
-                        Sistem CargoTrace menghitung keterlambatan secara matematis (perbandingan waktu tiba aktual/estimasi terhadap SLA).
+                        Sistem FizdTrace menghitung keterlambatan secara matematis (perbandingan waktu tiba aktual/estimasi terhadap SLA).
                     </p>
                 </div>
 
                 <div>
                     <label class="navy-label">Nama Organisasi / Freight Forwarder</label>
-                    <input type="text" name="company_name" value="{{ $companyName }}" required class="navy-input text-xs" placeholder="Contoh: Nusantara Global Freight">
+                    <input type="text" name="company_name" value="{{ $companyName }}" required class="navy-input text-xs" placeholder="Contoh: Fizd Company">
                     <p class="mt-1 text-[11px] text-slate-400">Nama ini ditampilkan pada manifest pengiriman dan header laporan customer.</p>
                 </div>
 

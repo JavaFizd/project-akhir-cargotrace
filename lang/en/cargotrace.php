@@ -65,7 +65,7 @@ return [
     'global_avg_risk' => 'Global Avg Risk',
     'map_title' => 'Interactive Global Visibility Map',
     'map_subtitle' => 'Real-time cargo monitoring across maritime sea-lanes, port hubs, and Open-Meteo marine conditions',
-    'mode_monitor' => 'CargoTrace Monitor',
+    'mode_monitor' => 'FizdTrace Monitor',
     'mode_weather' => 'Live Weather',
     'mode_ports' => 'Port Distribution',
     'search_country' => 'Search Country...',
