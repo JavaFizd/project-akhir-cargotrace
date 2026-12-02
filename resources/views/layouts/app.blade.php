@@ -30,11 +30,11 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="{{ asset('build/assets/app-BhuO937d.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/cargotrace-map.css') }}?v=3.6">
+    <link rel="stylesheet" href="{{ asset('css/cargotrace-map.css') }}?v={{ @filemtime(public_path('css/cargotrace-map.css')) ?: time() }}">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/globe.gl"></script>
-    <script src="{{ asset('js/cargotrace-map-engine.js') }}?v=3.6"></script>
-    <script src="{{ asset('js/cargotrace-globe-engine.js') }}?v=2.2"></script>
+    <script src="{{ asset('js/cargotrace-map-engine.js') }}?v={{ @filemtime(public_path('js/cargotrace-map-engine.js')) ?: time() }}"></script>
+    <script src="{{ asset('js/cargotrace-globe-engine.js') }}?v={{ @filemtime(public_path('js/cargotrace-globe-engine.js')) ?: time() }}"></script>
     <style>
         /* Force override any lingering dark muddy filter on Leaflet tiles */
         .cargotrace-map .leaflet-tile-pane {
