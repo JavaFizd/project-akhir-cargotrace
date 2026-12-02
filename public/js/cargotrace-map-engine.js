@@ -8,30 +8,34 @@
 
     const EMPTY_TILE = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=';
 
-    // 1. High-Reliability Global Tile Basemaps (Zoom 2-19, Fast CDN, Zero API Key)
+    // 1. High-Reliability Global Tile Basemaps (100% Free, Zero Watermark, Zero API Key)
     window.CargoTraceBasemaps = {
-        cartoDark: {
-            name: 'Dark Tactical (CartoDB Dark Matter)',
+        esriDark: {
+            name: 'Dark Tactical (Esri Dark Canvas)',
             shortName: '🌑 Gelap',
-            url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+            url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
             options: {
-                subdomains: 'abcd',
                 maxZoom: 19,
-                maxNativeZoom: 19,
+                maxNativeZoom: 16,
                 errorTileUrl: EMPTY_TILE,
-                attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+                attribution: '&copy; Esri, HERE, Garmin, &copy; OpenStreetMap',
             },
+            overlays: [
+                {
+                    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
+                    options: { maxZoom: 19, maxNativeZoom: 16, opacity: 0.9, errorTileUrl: EMPTY_TILE },
+                },
+            ],
         },
-        cartoVoyager: {
-            name: 'Modern Light Map (CartoDB Voyager)',
+        esriStreet: {
+            name: 'Peta Tata Kota & Jalan Raya (Esri Street)',
             shortName: '🗺️ Terang',
-            url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+            url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
             options: {
-                subdomains: 'abcd',
                 maxZoom: 19,
                 maxNativeZoom: 19,
                 errorTileUrl: EMPTY_TILE,
-                attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+                attribution: '&copy; Esri, HERE, Garmin, OpenStreetMap',
             },
         },
         satelliteHybrid: {
@@ -55,16 +59,22 @@
                 },
             ],
         },
-        esriStreet: {
-            name: 'Peta Tata Kota & Jalan Raya (Esri Street)',
-            shortName: '🏙️ Kota',
-            url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+        esriOcean: {
+            name: 'Samudera & Jalur Laut (Esri World Ocean)',
+            shortName: '🌊 Laut',
+            url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}',
             options: {
                 maxZoom: 19,
-                maxNativeZoom: 19,
+                maxNativeZoom: 13,
                 errorTileUrl: EMPTY_TILE,
-                attribution: '&copy; Esri, HERE, Garmin, OpenStreetMap',
+                attribution: '&copy; Esri, GEBCO, NOAA, National Geographic',
             },
+            overlays: [
+                {
+                    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Reference/MapServer/tile/{z}/{y}/{x}',
+                    options: { maxZoom: 19, maxNativeZoom: 13, opacity: 0.85, errorTileUrl: EMPTY_TILE },
+                },
+            ],
         },
         osm: {
             name: 'Peta Jalan & Bangunan (OpenStreetMap)',
@@ -218,7 +228,7 @@
     };
 
     function createBasemapLayer(key) {
-        const bm = window.CargoTraceBasemaps[key] || window.CargoTraceBasemaps.cartoDark;
+        const bm = window.CargoTraceBasemaps[key] || window.CargoTraceBasemaps.esriDark;
         const baseLayer = L.tileLayer(bm.url, bm.options);
         if (Array.isArray(bm.overlays) && bm.overlays.length > 0) {
             const layers = [baseLayer];
@@ -244,9 +254,9 @@
         const maxZoom = options.maxZoom || 19;
 
         const isLightTheme = document.documentElement.classList.contains('light');
-        let defaultBasemapKey = options.defaultBasemap || (isLightTheme ? 'cartoVoyager' : 'cartoDark');
-        if (defaultBasemapKey === 'esriOcean' || defaultBasemapKey === 'cartoDark' || defaultBasemapKey === 'cartoVoyager') {
-            defaultBasemapKey = isLightTheme ? 'cartoVoyager' : 'cartoDark';
+        let defaultBasemapKey = options.defaultBasemap || (isLightTheme ? 'esriStreet' : 'esriDark');
+        if (defaultBasemapKey === 'esriOcean' || defaultBasemapKey === 'cartoDark' || defaultBasemapKey === 'cartoVoyager' || defaultBasemapKey === 'esriDark' || defaultBasemapKey === 'esriStreet') {
+            defaultBasemapKey = isLightTheme ? 'esriStreet' : 'esriDark';
         }
 
         window.CargoTraceActiveMaps = window.CargoTraceActiveMaps || [];
@@ -486,9 +496,9 @@
         if (!Array.isArray(window.CargoTraceActiveMaps)) return;
         window.CargoTraceActiveMaps.forEach((instance) => {
             if (theme === 'light') {
-                instance.setBasemap('cartoVoyager');
+                instance.setBasemap('esriStreet');
             } else {
-                instance.setBasemap('cartoDark');
+                instance.setBasemap('esriDark');
             }
         });
     };

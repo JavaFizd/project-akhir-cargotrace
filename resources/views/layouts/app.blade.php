@@ -30,10 +30,10 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="{{ asset('build/assets/app-BhuO937d.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/cargotrace-map.css') }}?v=3.5">
+    <link rel="stylesheet" href="{{ asset('css/cargotrace-map.css') }}?v=3.6">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/globe.gl"></script>
-    <script src="{{ asset('js/cargotrace-map-engine.js') }}?v=3.5"></script>
+    <script src="{{ asset('js/cargotrace-map-engine.js') }}?v=3.6"></script>
     <script src="{{ asset('js/cargotrace-globe-engine.js') }}?v=2.2"></script>
     <style>
         /* Force override any lingering dark muddy filter on Leaflet tiles */
@@ -511,6 +511,18 @@
                         </form>
                     </div>
                 </div>
+                {{-- Direct 1-Click Logout / Switch Account Button --}}
+                <form method="POST" action="{{ route('logout') }}" class="inline-flex">
+                    @csrf
+                    <button
+                        type="submit"
+                        class="flex items-center gap-1.5 rounded-xl border border-rose-500/35 bg-rose-500/15 px-2.5 py-1.5 text-xs font-bold text-rose-200 transition hover:bg-rose-500/30 hover:text-white"
+                        title="Keluar dan pindah ke akun Admin / Staff / Customer lain"
+                    >
+                        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+                        <span class="hidden md:inline">Keluar</span>
+                    </button>
+                </form>
             </div>
         </header>
 
