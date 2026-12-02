@@ -153,7 +153,7 @@
                 <div class="glass-panel rounded-3xl p-5">
                     <h3 class="text-sm font-bold text-white">ℹ️ Informasi Layanan Pelanggan</h3>
                     <p class="mt-1.5 text-xs leading-relaxed text-slate-300">
-                        Akun pelanggan hanya menampilkan pengiriman milik perusahaan Anda. Untuk pembaruan jadwal atau perubahan data barang, silakan hubungi staf logistik <strong>ND.Fizd</strong>.
+                        Akun pelanggan hanya menampilkan pengiriman milik perusahaan Anda. Untuk pembaruan jadwal atau perubahan data barang, silakan hubungi staf logistik <strong>Fizd Company</strong>.
                     </p>
                 </div>
             </div>

@@ -62,7 +62,7 @@
 
                 <div>
                     <label class="navy-label">Nama Organisasi / Freight Forwarder</label>
-                    <input type="text" name="company_name" value="{{ $companyName }}" required class="navy-input text-xs" placeholder="Contoh: ND.Fizd">
+                    <input type="text" name="company_name" value="{{ $companyName }}" required class="navy-input text-xs" placeholder="Contoh: Fizd Company">
                     <p class="mt-1 text-[11px] text-slate-400">Nama ini ditampilkan pada manifest pengiriman dan header laporan customer.</p>
                 </div>
 

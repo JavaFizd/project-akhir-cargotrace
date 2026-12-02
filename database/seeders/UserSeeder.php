@@ -12,11 +12,11 @@ class UserSeeder extends Seeder
     {
         $users = [
             [
-                'name' => 'Dr. Hendra Wijaya (Admin)',
+                'name' => 'ND. Fizd',
                 'email' => 'admin@cargotrace.id',
                 'password' => Hash::make('AdminCargo2026!'),
                 'role' => User::ROLE_ADMIN,
-                'company_name' => 'ND.Fizd',
+                'company_name' => 'Fizd Company',
                 'phone' => '+62-21-5550-1001',
                 'country_code' => 'ID',
                 'is_active' => true,
@@ -27,7 +27,7 @@ class UserSeeder extends Seeder
                 'email' => 'operator@cargotrace.id',
                 'password' => Hash::make('OperatorCargo2026!'),
                 'role' => User::ROLE_OPERATOR,
-                'company_name' => 'ND.Fizd Ops',
+                'company_name' => 'Fizd Company Ops',
                 'phone' => '+62-21-5550-2001',
                 'country_code' => 'ID',
                 'is_active' => true,
@@ -38,7 +38,7 @@ class UserSeeder extends Seeder
                 'email' => 'siti.ops@cargotrace.id',
                 'password' => Hash::make('OperatorCargo2026!'),
                 'role' => User::ROLE_OPERATOR,
-                'company_name' => 'ND.Fizd Ops',
+                'company_name' => 'Fizd Company Ops',
                 'phone' => '+62-31-5550-2002',
                 'country_code' => 'ID',
                 'is_active' => true,
