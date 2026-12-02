@@ -30,7 +30,7 @@
                 <select name="customer_id" required class="navy-input">
                     <option value="">-- Select Customer --</option>
                     @foreach ($customers as $cust)
-                        <option value="{{ $cust->id }}" @selected((string) old('customer_id') === (string) $cust->id)>
+                        <option value="{{ $cust->id }}" @selected((string) old('customer_id', request('customer_id')) === (string) $cust->id)>
                             {{ $cust->company_name ?? $cust->name }} ({{ $cust->email }})
                         </option>
                     @endforeach
@@ -54,7 +54,7 @@
                 <select name="origin_location_id" required class="navy-input">
                     <option value="">-- Select Origin --</option>
                     @foreach ($locations as $loc)
-                        <option value="{{ $loc->id }}" @selected((string) old('origin_location_id') === (string) $loc->id)>
+                        <option value="{{ $loc->id }}" @selected((string) old('origin_location_id', request('origin_location_id')) === (string) $loc->id)>
                             [{{ $loc->code }}] {{ $loc->name }} ({{ $loc->country_name }})
                         </option>
                     @endforeach
@@ -66,7 +66,7 @@
                 <select name="destination_location_id" required class="navy-input">
                     <option value="">-- Select Destination --</option>
                     @foreach ($locations as $loc)
-                        <option value="{{ $loc->id }}" @selected((string) old('destination_location_id') === (string) $loc->id)>
+                        <option value="{{ $loc->id }}" @selected((string) old('destination_location_id', request('destination_location_id')) === (string) $loc->id)>
                             [{{ $loc->code }}] {{ $loc->name }} ({{ $loc->country_name }})
                         </option>
                     @endforeach
@@ -75,7 +75,7 @@
 
             <div>
                 <label class="navy-label">Cargo Type *</label>
-                <input type="text" name="cargo_type" value="{{ old('cargo_type', 'Industrial Electronics & Sensors') }}" required class="navy-input">
+                <input type="text" name="cargo_type" value="{{ old('cargo_type', request('cargo_type', 'Industrial Electronics & Sensors')) }}" required class="navy-input">
             </div>
 
             <div>
@@ -94,7 +94,7 @@
 
             <div>
                 <label class="navy-label">Weight (kg) *</label>
-                <input type="number" step="0.01" min="0.1" name="weight_kg" value="{{ old('weight_kg', 4500) }}" required class="navy-input notranslate">
+                <input type="number" step="0.01" min="0.1" name="weight_kg" value="{{ old('weight_kg', request('weight_kg', 4500)) }}" required class="navy-input notranslate">
             </div>
 
             <div>
