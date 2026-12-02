@@ -16,9 +16,9 @@ class WebAuthController extends Controller
         private readonly AuditLogService $auditLogService,
     ) {}
 
-    public function showLogin(): View|RedirectResponse
+    public function showLogin(Request $request): View|RedirectResponse
     {
-        if (Auth::check()) {
+        if (Auth::check() && $request->is('/')) {
             return redirect()->route('dashboard');
         }
 
