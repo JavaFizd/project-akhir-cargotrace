@@ -200,16 +200,18 @@
                     <div class="space-y-1">
                         <a href="{{ route('shipments.index') }}" class="flex items-center gap-2.5 rounded-xl px-3 py-2 font-medium transition {{ request()->routeIs('shipments.index', 'shipments.show', 'shipments.create') ? 'bg-sky-500/20 text-sky-300 border border-sky-400/30' : 'text-slate-300 hover:bg-ocean-800/60 hover:text-white' }}">
                             <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10" /></svg>
-                            <span>{{ __('cargotrace.menu_shipments') }}</span>
+                            <span>{{ $authUser?->isCustomer() ? 'Pengiriman Saya' : __('cargotrace.menu_shipments') }}</span>
                         </a>
                         <a href="{{ route('tracking.history') }}" class="flex items-center gap-2.5 rounded-xl px-3 py-2 font-medium transition {{ request()->routeIs('tracking.history') ? 'bg-sky-500/20 text-sky-300 border border-sky-400/30' : 'text-slate-300 hover:bg-ocean-800/60 hover:text-white' }}">
                             <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                             <span>{{ __('cargotrace.menu_tracking') }}</span>
                         </a>
-                        <a href="{{ route('shipments.map') }}" class="flex items-center gap-2.5 rounded-xl px-3 py-2 font-medium transition {{ request()->routeIs('shipments.map') ? 'bg-sky-500/20 text-sky-300 border border-sky-400/30' : 'text-slate-300 hover:bg-ocean-800/60 hover:text-white' }}">
-                            <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
-                            <span>{{ __('cargotrace.menu_map') }}</span>
-                        </a>
+                        @if (! $authUser?->isCustomer())
+                            <a href="{{ route('shipments.map') }}" class="flex items-center gap-2.5 rounded-xl px-3 py-2 font-medium transition {{ request()->routeIs('shipments.map') ? 'bg-sky-500/20 text-sky-300 border border-sky-400/30' : 'text-slate-300 hover:bg-ocean-800/60 hover:text-white' }}">
+                                <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
+                                <span>{{ __('cargotrace.menu_map') }}</span>
+                            </a>
+                        @endif
                         <a href="{{ route('exceptions.index') }}" class="flex items-center justify-between rounded-xl px-3 py-2 font-medium transition {{ request()->routeIs('exceptions.index') ? 'bg-sky-500/20 text-sky-300 border border-sky-400/30' : 'text-slate-300 hover:bg-ocean-800/60 hover:text-white' }}">
                             <span class="flex items-center gap-2.5">
                                 <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" /></svg>
@@ -221,9 +223,16 @@
                                 <span id="sidebar-exc-badge" class="notranslate hidden rounded-full bg-rose-500/25 px-2 py-0.5 text-[10px] font-bold text-rose-300">0</span>
                             @endif
                         </a>
+                        @if ($authUser?->isCustomer())
+                            <a href="{{ route('notifications.index') }}" class="flex items-center gap-2.5 rounded-xl px-3 py-2 font-medium transition {{ request()->routeIs('notifications.index') ? 'bg-sky-500/20 text-sky-300 border border-sky-400/30' : 'text-slate-300 hover:bg-ocean-800/60 hover:text-white' }}">
+                                <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
+                                <span>{{ __('cargotrace.notifications') }}</span>
+                            </a>
+                        @endif
                     </div>
                 </div>
 
+                @if (! $authUser?->isCustomer())
                 <div>
                     <p class="mb-1.5 px-2.5 text-[10px] font-bold uppercase tracking-widest text-slate-400/80">{{ __('cargotrace.section_intelligence') }}</p>
                     <div class="space-y-1">
@@ -267,6 +276,7 @@
                         </a>
                     </div>
                 </div>
+                @endif
 
                 {{-- Dedicated Administrator Control Console --}}
                 @if ($authUser?->isAdmin())

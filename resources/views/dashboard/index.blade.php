@@ -3,6 +3,144 @@
 @section('title', __('cargotrace.menu_dashboard'))
 
 @section('content')
+@if (auth()->user()?->isCustomer())
+    {{-- =====================================================================
+         DEDICATED CUSTOMER PORTAL VIEW (Strictly Scoped to Customer's Own Cargo)
+         ===================================================================== --}}
+    <div class="space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <div class="mb-1 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-1 text-[11px] font-bold text-emerald-300">
+                    <span>🏢 PORTAL PELANGGAN</span>
+                    <span>•</span>
+                    <span>{{ auth()->user()->company_name ?? auth()->user()->name }}</span>
+                </div>
+                <h1 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Ringkasan Pengiriman Saya</h1>
+                <p class="mt-1 text-sm text-slate-300">
+                    Pantau status terbaru, estimasi tiba (ETA), serta peta rute khusus untuk pengiriman milik perusahaan Anda.
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+                <a href="{{ route('shipments.index') }}" class="btn-electric text-xs">
+                    📦 Semua Pengiriman Saya →
+                </a>
+                <a href="{{ route('tracking.history') }}" class="btn-secondary text-xs">
+                    ⏱️ Riwayat Perjalanan
+                </a>
+            </div>
+        </div>
+
+        {{-- Customer KPI Summary --}}
+        <div class="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
+            <div class="glass-card rounded-2xl p-4">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Pengiriman Saya</p>
+                <p class="notranslate mt-1.5 text-2xl font-extrabold text-white">{{ $metrics['total_shipments'] }}</p>
+            </div>
+            <div class="glass-card rounded-2xl border-sky-400/20 p-4">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-sky-300">Dalam Perjalanan</p>
+                <p class="notranslate mt-1.5 text-2xl font-extrabold text-sky-400">{{ $metrics['in_transit_count'] }}</p>
+            </div>
+            <div class="glass-card rounded-2xl border-emerald-400/20 p-4">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">Sudah Sampai</p>
+                <p class="notranslate mt-1.5 text-2xl font-extrabold text-emerald-400">{{ $metrics['delivered_count'] }}</p>
+            </div>
+            <div class="glass-card rounded-2xl border-rose-400/20 p-4">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-rose-300">Terlambat / Kendala</p>
+                <p class="notranslate mt-1.5 text-2xl font-extrabold text-rose-400">{{ $metrics['delayed_count'] }}</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            {{-- Customer Own Shipments List --}}
+            <div class="glass-panel rounded-3xl p-5 lg:col-span-8">
+                <div class="mb-4 flex items-center justify-between">
+                    <div>
+                        <h2 class="text-base font-bold text-white">Daftar Pengiriman Perusahaan Anda</h2>
+                        <p class="text-xs text-slate-400">Klik "Lacak & Peta" untuk melihat rute dan timeline lengkap tiap paket.</p>
+                    </div>
+                    <a href="{{ route('shipments.index') }}" class="text-xs font-semibold text-sky-400 hover:underline">Lihat Semua →</a>
+                </div>
+
+                <div class="space-y-3">
+                    @forelse ($recentShipments as $ship)
+                        <div class="glass-card flex flex-wrap items-center justify-between gap-4 rounded-2xl p-4">
+                            <div class="min-w-0 flex-1 space-y-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="notranslate font-mono text-sm font-bold text-sky-300">{{ $ship->shipment_number }}</span>
+                                    <span class="rounded-full border border-slate-400/20 bg-slate-800/70 px-2.5 py-0.5 text-[10px] font-bold text-slate-200">
+                                        {{ $ship->status }}
+                                    </span>
+                                    @if ($ship->is_delayed)
+                                        <span class="rounded-full border border-rose-400/35 bg-rose-500/20 px-2.5 py-0.5 text-[10px] font-bold text-rose-300">
+                                            ⚠ Terlambat {{ $ship->delay_hours }}j
+                                        </span>
+                                    @else
+                                        <span class="rounded-full border border-emerald-400/35 bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300">
+                                            ● Tepat Waktu
+                                        </span>
+                                    @endif
+                                </div>
+                                <p class="text-xs font-medium text-white">{{ $ship->cargo_type }}</p>
+                                <p class="text-[11px] text-slate-400">
+                                    {{ $ship->originLocation?->name ?? '-' }} → {{ $ship->destinationLocation?->name ?? '-' }}
+                                </p>
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <div class="text-right">
+                                    <p class="text-[10px] uppercase tracking-wider text-slate-400">Estimasi Tiba (ETA)</p>
+                                    <p class="notranslate text-xs font-semibold text-slate-200">
+                                        {{ $ship->estimated_arrival?->format('d M Y, H:i') ?? 'Menunggu Update' }}
+                                    </p>
+                                </div>
+                                <a href="{{ route('shipments.show', $ship) }}" class="btn-electric shrink-0 px-3 py-2 text-xs">
+                                    Lacak & Peta →
+                                </a>
+                            </div>
+                        </div>
+                    @empty
+                        <div class="rounded-2xl border border-slate-400/15 bg-ocean-950/50 p-8 text-center text-sm text-slate-400">
+                            Belum ada pengiriman terdaftar untuk akun Anda.
+                        </div>
+                    @endforelse
+                </div>
+            </div>
+
+            {{-- Customer Exceptions & Help --}}
+            <div class="space-y-4 lg:col-span-4">
+                <div class="glass-panel rounded-3xl p-5">
+                    <div class="mb-3 flex items-center justify-between">
+                        <h2 class="text-base font-bold text-white">Kendala Pengiriman Aktif</h2>
+                        <a href="{{ route('exceptions.index') }}" class="text-xs font-semibold text-sky-400 hover:underline">Semua →</a>
+                    </div>
+                    <div class="space-y-2.5">
+                        @forelse ($openExceptions as $exc)
+                            <div class="rounded-xl border border-rose-400/25 bg-rose-500/10 p-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="notranslate text-xs font-bold text-rose-300">{{ $exc->shipment?->shipment_number }}</span>
+                                    <span class="rounded bg-rose-500/20 px-2 py-0.5 text-[10px] font-bold text-rose-200">{{ $exc->severity }}</span>
+                                </div>
+                                <p class="mt-1 text-xs font-semibold text-white">{{ $exc->type }}</p>
+                                <p class="mt-0.5 text-[11px] text-slate-300">{{ \Illuminate\Support\Str::limit($exc->description, 90) }}</p>
+                            </div>
+                        @empty
+                            <div class="rounded-xl border border-emerald-400/20 bg-emerald-500/10 p-4 text-center text-xs text-emerald-300">
+                                ✓ Semua pengiriman Anda berjalan lancar tanpa kendala terbuka.
+                            </div>
+                        @endforelse
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-3xl p-5">
+                    <h3 class="text-sm font-bold text-white">ℹ️ Informasi Layanan Pelanggan</h3>
+                    <p class="mt-1.5 text-xs leading-relaxed text-slate-300">
+                        Akun pelanggan hanya menampilkan pengiriman milik perusahaan Anda. Untuk pembaruan jadwal atau perubahan data barang, silakan hubungi staf logistik <strong>Fizd Company</strong>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+@else
     {{-- LIVE Running Intelligence Ticker (Deep Ocean Glassmorphism) --}}
     <div class="glass-panel flex items-center gap-3 rounded-2xl border-sky-400/20 px-3.5 py-2.5">
         <div class="notranslate flex shrink-0 items-center gap-2 rounded-xl border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-extrabold tracking-wider text-emerald-300">
@@ -461,8 +599,10 @@
             </div>
         </div>
     </div>
+@endif
 @endsection
 
+@if (! auth()->user()?->isCustomer())
 @push('scripts')
 <script>
     let mapShipments = @json($mapShipments);
@@ -974,3 +1114,4 @@
     }
 </script>
 @endpush
+@endif
