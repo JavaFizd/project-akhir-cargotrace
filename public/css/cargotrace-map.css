@@ -663,3 +663,300 @@
     transform: scale(1.08);
 }
 
+/* ==========================================================================
+   8. Clean Vector Pins, External Footer Bar & Fullscreen Side Panel
+   ========================================================================== */
+.cargo-clean-marker {
+    background: transparent !important;
+    border: none !important;
+}
+
+.ct-clean-pin {
+    width: 28px;
+    height: 28px;
+    border-radius: 9999px;
+    border: 2px solid #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+    position: relative;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    cursor: pointer;
+}
+
+.ct-clean-pin:hover {
+    transform: scale(1.18);
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.6);
+    z-index: 9999;
+}
+
+.ct-pin-alert-dot {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 9px;
+    height: 9px;
+    border-radius: 9999px;
+    background: #fbbf24;
+    border: 1.5px solid #ffffff;
+}
+
+.ct-port-dot {
+    border-radius: 9999px;
+    border: 2px solid #0f172a;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Minimal Top-Left Map Corner Controls (+, -, Fullscreen) */
+.ct-minimal-corner-ctrl {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 10px;
+    padding: 3px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.ct-corner-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    border: none;
+    background: transparent;
+    color: #e2e8f0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ct-corner-btn:hover {
+    background: #0284c7;
+    color: #ffffff;
+}
+
+html.light .ct-minimal-corner-ctrl {
+    background: rgba(255, 255, 255, 0.94);
+    border-color: rgba(203, 213, 225, 0.9);
+}
+
+html.light .ct-corner-btn {
+    color: #0f172a;
+}
+
+html.light .ct-corner-btn:hover {
+    background: #0284c7;
+    color: #ffffff;
+}
+
+/* External Control Bar BELOW the Map */
+.cargotrace-map-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.ct-map-footer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    background: rgba(7, 18, 38, 0.92);
+    border-top: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+html.light .ct-map-footer-bar {
+    background: #f8fafc;
+    border-top-color: #cbd5e1;
+}
+
+.ct-footer-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.ct-footer-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-right: 2px;
+}
+
+html.light .ct-footer-label {
+    color: #475569;
+}
+
+.ct-bar-btn {
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: rgba(15, 23, 42, 0.65);
+    color: #cbd5e1;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.ct-bar-btn:hover {
+    border-color: rgba(56, 189, 248, 0.55);
+    color: #ffffff;
+    background: rgba(14, 165, 233, 0.18);
+}
+
+.ct-bar-btn.active {
+    background: #0284c7;
+    border-color: #38bdf8;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(2, 132, 199, 0.4);
+}
+
+.ct-bar-btn-accent {
+    border-color: rgba(56, 189, 248, 0.4);
+    color: #38bdf8;
+}
+
+html.light .ct-bar-btn {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: #334155;
+}
+
+html.light .ct-bar-btn:hover {
+    background: #e0f2fe;
+    border-color: #0284c7;
+    color: #0369a1;
+}
+
+html.light .ct-bar-btn.active {
+    background: #0284c7;
+    border-color: #0284c7;
+    color: #ffffff;
+}
+
+.ct-zoom-pill {
+    font-size: 11px;
+    color: #94a3b8;
+    padding: 4px 9px;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+html.light .ct-zoom-pill {
+    background: #e2e8f0;
+    color: #334155;
+    border-color: #cbd5e1;
+}
+
+/* Fullscreen Map Stage & Side Control Panel */
+.cargotrace-map-stage.ct-is-fullscreen {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 99999 !important;
+    background: #040b17 !important;
+}
+
+.cargotrace-map-stage.ct-is-fullscreen .cargotrace-map {
+    height: 100vh !important;
+    width: 100vw !important;
+    flex: 1 1 auto !important;
+}
+
+.ct-fs-side-panel {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 100001;
+    width: 240px;
+    background: rgba(7, 18, 38, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    color: #e2e8f0;
+}
+
+html.light .ct-fs-side-panel {
+    background: rgba(255, 255, 255, 0.96);
+    border-color: #cbd5e1;
+    color: #0f172a;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+}
+
+.ct-fs-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.ct-fs-close-btn {
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: rgba(244, 63, 94, 0.18);
+    border: 1px solid rgba(244, 63, 94, 0.4);
+    color: #fda4af;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+html.light .ct-fs-close-btn {
+    background: #fee2e2;
+    color: #b91c1c;
+    border-color: #fca5a5;
+}
+
+.ct-fs-section-title {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+    margin: 8px 0 6px;
+}
+
+.ct-fs-btn-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.ct-fs-btn-grid .ct-bar-btn {
+    width: 100%;
+    text-align: left;
+    padding: 7px 10px;
+}
+
+.ct-fs-zoom-readout {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    font-size: 11px;
+    color: #94a3b8;
+    text-align: center;
+}
+
+
