@@ -42,6 +42,62 @@
         }
 
         /* ==========================================================================
+           Option B: Maritime Charcoal Slate & Industrial Amber (Default Dark Theme)
+           Distinct from generic blue-black AI glassmorphism
+           ========================================================================== */
+        html.dark body {
+            background-color: #111315 !important;
+            color: #f4f4f5 !important;
+        }
+        html.dark .ocean-backdrop {
+            background:
+                radial-gradient(circle at 12% 15%, rgba(245, 158, 11, 0.08) 0%, transparent 42%),
+                radial-gradient(circle at 86% 18%, rgba(217, 119, 6, 0.06) 0%, transparent 45%),
+                linear-gradient(165deg, #111315 0%, #171a1e 50%, #1d2126 100%) !important;
+        }
+        html.dark .glass-panel {
+            background: rgba(24, 27, 32, 0.92) !important;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(161, 161, 170, 0.16) !important;
+            box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+        }
+        html.dark .glass-card {
+            background: rgba(30, 34, 40, 0.88) !important;
+            border: 1px solid rgba(161, 161, 170, 0.14) !important;
+            box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.6) !important;
+        }
+        html.dark aside#app-sidebar {
+            background: #14171a !important;
+            border-right: 1px solid rgba(161, 161, 170, 0.15) !important;
+        }
+        html.dark header {
+            background: rgba(20, 23, 26, 0.92) !important;
+            border-bottom: 1px solid rgba(161, 161, 170, 0.15) !important;
+        }
+        html.dark .navy-input {
+            background-color: #1c2026 !important;
+            border-color: rgba(161, 161, 170, 0.22) !important;
+            color: #f4f4f5 !important;
+        }
+        html.dark .btn-electric {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+            color: #111315 !important;
+            font-weight: 700 !important;
+            box-shadow: 0 6px 18px rgba(245, 158, 11, 0.28) !important;
+        }
+        html.dark .btn-electric:hover {
+            filter: brightness(1.08);
+        }
+        html.dark .bg-ocean-950\/65,
+        html.dark .bg-ocean-950\/60,
+        html.dark .bg-ocean-950\/50,
+        html.dark .bg-ocean-850\/75 {
+            background-color: rgba(28, 32, 38, 0.9) !important;
+            border-color: rgba(161, 161, 170, 0.18) !important;
+        }
+
+        /* ==========================================================================
            FizdTrace Comprehensive Light / Dark Mode Theming System
            ========================================================================== */
         html.light body {
@@ -189,7 +245,7 @@
             <nav class="flex-1 space-y-5 text-[13px]">
                 <div>
                     <p class="mb-1.5 px-2.5 text-[10px] font-bold uppercase tracking-widest text-slate-400/80">{{ __('cargotrace.section_main') }}</p>
-                    <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 font-medium transition {{ request()->routeIs('dashboard') ? 'bg-gradient-to-r from-blue-600/85 to-sky-500/55 text-white shadow-lg shadow-blue-600/25' : 'text-slate-300 hover:bg-ocean-800/60 hover:text-white' }}">
+                    <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 font-medium transition {{ request()->routeIs('dashboard') ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-zinc-950 font-bold shadow-lg shadow-amber-500/20' : 'text-slate-300 hover:bg-zinc-800/70 hover:text-white' }}">
                         <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0v-6a1 1 0 011-1h2a1 1 0 011 1v6" /></svg>
                         <span>{{ __('cargotrace.menu_dashboard') }}</span>
                     </a>

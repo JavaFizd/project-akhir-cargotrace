@@ -24,18 +24,19 @@
         };
     </script>
 </head>
-<body class="relative min-h-screen overflow-x-hidden bg-[#040B1A] text-slate-100 antialiased">
-    {{-- Full-Bleed Maritime Deep Ocean Twilight Backdrop --}}
-    <div class="fixed inset-0 z-0 overflow-hidden bg-[#040B1A]">
+<body class="relative min-h-screen overflow-x-hidden bg-[#111315] text-zinc-100 antialiased">
+    {{-- Full-Bleed Maritime Charcoal & Warm Sunset Backdrop --}}
+    <div class="fixed inset-0 z-0 overflow-hidden bg-[#111315]">
         <img
             src="{{ asset('images/hero-port.jpg') }}?v={{ @filemtime(public_path('images/hero-port.jpg')) ?: 1 }}"
             alt="FizdTrace Global Maritime Terminal"
-            class="h-full w-full object-cover object-center opacity-100"
+            class="h-full w-full object-cover object-center opacity-95"
+            style="filter: sepia(0.28) saturate(1.22) contrast(1.06) brightness(0.92);"
         >
-        {{-- Very gentle top-left text-readability gradient ONLY; leave ship, cranes, truck, sunset, and sky fully luminous --}}
-        <div class="absolute inset-0 bg-gradient-to-r from-[#030A18]/50 via-[#06152E]/10 to-transparent"></div>
-        <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#020816]/65 to-transparent"></div>
-        <div class="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#030A18]/50 to-transparent"></div>
+        {{-- Warm Charcoal & Sunset Amber readability overlay (removes cold blue cast) --}}
+        <div class="absolute inset-0 bg-gradient-to-r from-[#111315]/75 via-[#1c1917]/30 to-amber-950/20"></div>
+        <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#111315]/85 to-transparent"></div>
+        <div class="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#111315]/65 to-transparent"></div>
     </div>
 
     <div class="relative z-10 mx-auto flex min-h-screen max-w-[1360px] flex-col justify-between px-5 py-4 sm:px-8 lg:px-12">
@@ -114,14 +115,14 @@
                 </div>
             </section>
 
-            {{-- Right Frosted Glassmorphism Login Panel --}}
+            {{-- Right Frosted Charcoal & Amber Login Panel --}}
             <section class="lg:col-span-5">
-                <div class="login-glass-panel mx-auto w-full max-w-[425px] rounded-[20px] px-7 py-8 sm:px-9 sm:py-9 lg:ml-auto lg:mr-0">
+                <div class="login-glass-panel mx-auto w-full max-w-[425px] rounded-[20px] px-7 py-8 sm:px-9 sm:py-9 lg:ml-auto lg:mr-0" style="background: rgba(20, 22, 26, 0.84) !important; border: 1px solid rgba(245, 158, 11, 0.24) !important; box-shadow: 0 24px 50px rgba(0,0,0,0.75) !important;">
                     <div class="mb-6 flex flex-col items-center text-center">
                         <x-brand-logo size="lg" :subtitle="__('cargotrace.app_system')" />
 
                         <h2 class="mt-5 text-[26px] font-bold tracking-tight text-white">{{ __('cargotrace.welcome_back') }}</h2>
-                        <p class="mt-1 text-[13px] text-slate-300/90">{{ __('cargotrace.sign_in_prompt') }}</p>
+                        <p class="mt-1 text-[13px] text-zinc-300/90">{{ __('cargotrace.sign_in_prompt') }}</p>
                     </div>
 
                     @if ($errors->any())
@@ -145,9 +146,9 @@
                             data-demo-pass="AdminCargo2026!"
                             onclick="selectLoginRole('ADMIN', true)"
                             title="Company Administrator Portal"
-                            class="role-card relative flex min-h-[76px] flex-col items-center justify-center rounded-xl border border-sky-400 bg-sky-500/20 px-2 py-2.5 text-center shadow-[0_0_20px_rgba(37,99,235,0.22)] transition"
+                            class="role-card relative flex min-h-[76px] flex-col items-center justify-center rounded-xl border border-amber-400 bg-amber-500/20 px-2 py-2.5 text-center shadow-[0_0_20px_rgba(245,158,11,0.22)] transition"
                         >
-                            <span class="role-check absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-blue-500 text-white shadow-md">
+                            <span class="role-check absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-amber-500 text-zinc-950 shadow-md">
                                 <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                                 </svg>
@@ -168,7 +169,7 @@
                             title="Logistics Operator (Staff)"
                             class="role-card relative flex min-h-[76px] flex-col items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-2 py-2.5 text-center transition hover:border-sky-400/50 hover:bg-white/[0.08]"
                         >
-                            <span class="role-check hidden absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-blue-500 text-white shadow-md">
+                            <span class="role-check hidden absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-amber-500 text-zinc-950 shadow-md">
                                 <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                                 </svg>
@@ -188,7 +189,7 @@
                             title="Customer (Importer Portal)"
                             class="role-card relative flex min-h-[76px] flex-col items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-2 py-2.5 text-center transition hover:border-sky-400/50 hover:bg-white/[0.08]"
                         >
-                            <span class="role-check hidden absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-blue-500 text-white shadow-md">
+                            <span class="role-check hidden absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-amber-500 text-zinc-950 shadow-md">
                                 <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                                 </svg>
@@ -272,8 +273,8 @@
                             </button>
                         </div>
 
-                        {{-- Clean Sign In Button (No icon next to text per design spec) --}}
-                        <button type="submit" id="login-submit-btn" class="mt-2 w-full rounded-lg bg-gradient-to-r from-[#2678FF] via-[#2563EB] to-[#1D4ED8] py-2.5 text-[15px] font-semibold tracking-wide text-white shadow-[0_8px_22px_rgba(37,99,235,0.45)] transition duration-200 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-sky-400/60">
+                        {{-- Clean Sign In Button (Industrial Amber-Gold) --}}
+                        <button type="submit" id="login-submit-btn" class="mt-2 w-full rounded-lg bg-gradient-to-r from-amber-500 via-amber-500 to-orange-500 py-2.5 text-[15px] font-bold tracking-wide text-zinc-950 shadow-[0_8px_22px_rgba(245,158,11,0.38)] transition duration-200 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400/60">
                             Sign In
                         </button>
                     </form>
@@ -353,11 +354,11 @@
 
                 if (isTarget) {
                     targetCard = card;
-                    card.classList.add('border-sky-400', 'bg-sky-500/20', 'shadow-[0_0_20px_rgba(37,99,235,0.22)]');
+                    card.classList.add('border-amber-400', 'bg-amber-500/20', 'shadow-[0_0_20px_rgba(245,158,11,0.22)]');
                     card.classList.remove('border-white/15', 'bg-white/[0.04]');
                     if (check) check.classList.remove('hidden');
                 } else {
-                    card.classList.remove('border-sky-400', 'bg-sky-500/20', 'shadow-[0_0_20px_rgba(37,99,235,0.22)]');
+                    card.classList.remove('border-amber-400', 'bg-amber-500/20', 'shadow-[0_0_20px_rgba(245,158,11,0.22)]');
                     card.classList.add('border-white/15', 'bg-white/[0.04]');
                     if (check) check.classList.add('hidden');
                 }
