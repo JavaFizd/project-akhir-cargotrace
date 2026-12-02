@@ -673,6 +673,7 @@
                         status: status,
                         isDelayed: isDelayed,
                         shipmentNumber: ship.shipment_number,
+                        progressPct: ship.progress_pct,
                     }),
                 }).addTo(custLayerGroup);
 
@@ -682,7 +683,7 @@
                         <div class="text-white font-semibold">${ship.current.name || '-'}</div>
                         <div class="text-slate-300">${ship.origin?.code || ''} → ${ship.destination?.code || ''}</div>
                         <div class="text-[11px] ${isDelayed ? 'text-rose-400 font-bold' : 'text-emerald-400 font-semibold'}">
-                            ${isDelayed ? '⚠ Terlambat ' + (ship.delay_hours || 0) + ' jam' : '● ' + status}
+                            ${isDelayed ? '⚠ Terlambat ' + (ship.delay_hours || 0) + ' jam' : '● ' + status} (${ship.progress_pct ?? 0}%)
                         </div>
                         <a href="${SHIPMENT_BASE_URL}/${ship.id}" class="inline-block pt-1 text-amber-400 font-bold hover:underline">Lihat Detail & Timeline →</a>
                     </div>
@@ -694,6 +695,7 @@
                         mode: mode,
                         isDelayed: isDelayed,
                         seed: ship.id,
+                        progressPct: ship.progress_pct,
                     });
                 }
             }
@@ -1132,6 +1134,7 @@
                         shipmentNumber: ship.shipment_number,
                         vehicleName: ship.current.vehicle || ship.carrier,
                         isBenchmark: Boolean(ship.is_demo_benchmark),
+                        progressPct: ship.progress_pct,
                     }),
                 }).addTo(activeLayerGroup);
 
@@ -1141,6 +1144,7 @@
                         mode: mode,
                         isDelayed: isDelayed,
                         seed: ship.id,
+                        progressPct: ship.progress_pct,
                     });
                 }
 

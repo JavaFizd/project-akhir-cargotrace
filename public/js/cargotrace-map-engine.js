@@ -110,6 +110,7 @@
         const status = (options.status || 'IN_TRANSIT').toUpperCase();
         const isDelayed = Boolean(options.isDelayed || options.is_delayed);
         const shipmentNumber = options.shipmentNumber || options.shipment_number || '';
+        const progressPct = options.progressPct !== undefined && options.progressPct !== null ? Math.round(Number(options.progressPct)) : null;
 
         let bgColor = '#0284c7'; // Sea Blue
         let svgIcon = '';
@@ -148,19 +149,26 @@
             bgColor = '#059669'; // Delivered Emerald
         }
 
+        const pctHtml = progressPct !== null
+            ? `<span class="ct-pin-pct">${progressPct}%</span>`
+            : '';
+
         const html = `
-            <div class="ct-clean-pin notranslate" title="${escapeHtml(shipmentNumber)}" style="background: ${bgColor};">
-                ${svgIcon}
-                ${isDelayed ? '<span class="ct-pin-alert-dot"></span>' : ''}
+            <div class="ct-pin-wrap notranslate" title="${escapeHtml(shipmentNumber)}">
+                ${pctHtml}
+                <div class="ct-clean-pin" style="background: ${bgColor};">
+                    ${svgIcon}
+                    ${isDelayed ? '<span class="ct-pin-alert-dot"></span>' : ''}
+                </div>
             </div>
         `;
 
         return L.divIcon({
             className: 'cargo-clean-marker',
             html: html,
-            iconSize: [28, 28],
-            iconAnchor: [14, 14],
-            popupAnchor: [0, -16],
+            iconSize: [34, 42],
+            iconAnchor: [17, 28],
+            popupAnchor: [0, -28],
         });
     };
 
@@ -551,44 +559,57 @@
         }
         if (totalLen <= 0.0001) return;
 
-        // Realistic slow telemetry crawl (days-long logistics feel, subtle live motion)
-        let speedPerSec = 0.00025; // Sea vessel steady slow crawl
+        // True real-time telemetry pace (ships/trucks take days; planes take hours)
+        let speedPerSec = 0.000018; // Sea vessel true real-time crawl
         if (mode === 'AIR' || mode === 'PLANE' || mode === 'FLIGHT') {
-            speedPerSec = 0.0018; // Cargo plane faster than ship, still realistic
+            speedPerSec = 0.00014; // Air cargo faster real-time crawl
         } else if (mode === 'LAND' || mode === 'TRUCK') {
-            speedPerSec = 0.0006; // Highway truck steady pace
+            speedPerSec = 0.000045; // Highway truck steady real-time crawl
         }
         if (isDelayed) {
-            speedPerSec *= 0.35; // Delayed moves very slowly
+            speedPerSec *= 0.35;
         }
 
-        // Start at staggered progress along the route based on shipment id
-        let progress = ((seed * 0.23) % 0.78) + 0.08;
+        // Position marker at exact real-time schedule progress percentage
+        const initialPct = options.progressPct !== undefined && options.progressPct !== null
+            ? Math.max(0.02, Math.min(0.98, Number(options.progressPct) / 100))
+            : (((seed * 0.23) % 0.78) + 0.08);
+        let progress = initialPct;
         let lastTime = performance.now();
 
-        function step(now) {
-            if (!map.hasLayer(marker)) return; // Stop cleanly if layer cleared
+        function positionAtProgress(p) {
+            const targetDist = p * totalLen;
+            let acc = 0;
+            for (let i = 0; i < segLens.length; i++) {
+                const seg = segLens[i];
+                if (acc + seg >= targetDist || i === segLens.length - 1) {
+                    const localT = seg > 0 ? Math.max(0, Math.min(1, (targetDist - acc) / seg)) : 0;
+                    const lat = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * localT;
+                    const lng = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * localT;
+                    marker.setLatLng([lat, lng]);
+                    break;
+                }
+                acc += seg;
+            }
+            const el = marker.getElement();
+            if (el) {
+                const pctSpan = el.querySelector('.ct-pin-pct');
+                if (pctSpan) pctSpan.textContent = `${Math.round(p * 100)}%`;
+            }
+        }
 
-            const dt = Math.min(0.1, (now - lastTime) / 1000);
+        positionAtProgress(progress);
+
+        function step(now) {
+            if (!map.hasLayer(marker)) return;
+
+            const dt = Math.min(0.25, (now - lastTime) / 1000);
             lastTime = now;
 
             if (!marker.isPopupOpen()) {
                 progress += speedPerSec * dt;
                 if (progress > 0.98) progress = 0.02;
-
-                const targetDist = progress * totalLen;
-                let acc = 0;
-                for (let i = 0; i < segLens.length; i++) {
-                    const seg = segLens[i];
-                    if (acc + seg >= targetDist || i === segLens.length - 1) {
-                        const localT = seg > 0 ? Math.max(0, Math.min(1, (targetDist - acc) / seg)) : 0;
-                        const lat = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * localT;
-                        const lng = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * localT;
-                        marker.setLatLng([lat, lng]);
-                        break;
-                    }
-                    acc += seg;
-                }
+                positionAtProgress(progress);
             }
 
             requestAnimationFrame(step);

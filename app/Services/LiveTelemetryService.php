@@ -68,10 +68,25 @@ class LiveTelemetryService
         $mapShipments = $mapShipmentRecords->map(function (Shipment $s): array {
             $latestEvent = $s->trackingEvents->last();
 
+            $progressPct = 10;
+            if ($s->current_status === Shipment::STATUS_DELIVERED) {
+                $progressPct = 100;
+            } elseif ($s->expected_departure && $s->estimated_arrival) {
+                $startTs = $s->expected_departure->timestamp;
+                $endTs = $s->estimated_arrival->timestamp;
+                $nowTs = now()->timestamp;
+                if ($endTs > $startTs) {
+                    $rawPct = (($nowTs - $startTs) / ($endTs - $startTs)) * 100;
+                    $progressPct = (int) max(5, min(96, round($rawPct)));
+                }
+            }
+
             return [
                 'id' => $s->id,
                 'shipment_number' => $s->shipment_number,
                 'status' => $s->current_status,
+                'progress_pct' => $progressPct,
+                'carrier_mode' => $s->carrier?->mode ?? 'SEA',
                 'is_delayed' => $s->is_delayed,
                 'delay_hours' => $s->delay_hours,
                 'delay_severity' => $s->delay_severity,

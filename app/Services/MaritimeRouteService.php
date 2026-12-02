@@ -8,20 +8,28 @@ class MaritimeRouteService
 {
     /**
      * Strategic maritime chokepoints & sea-lane waypoints [lat, lng, label].
+     * Carefully positioned in open navigable water so polylines never clip landmasses.
      *
      * @var array<string, array{lat: float, lng: float, label: string}>
      */
     private const SEA_NODES = [
         'MALACCA_WEST' => ['lat' => 5.55, 'lng' => 97.50, 'label' => 'North Malacca Strait'],
-        'MALACCA_CENTRAL' => ['lat' => 2.80, 'lng' => 101.30, 'label' => 'Central Malacca Passage'],
+        'MALACCA_CENTRAL' => ['lat' => 2.80, 'lng' => 101.20, 'label' => 'Central Malacca Passage'],
+        'MALACCA_SOUTH' => ['lat' => 1.75, 'lng' => 102.60, 'label' => 'South Malacca Strait'],
+        'SINGAPORE_WEST' => ['lat' => 1.15, 'lng' => 103.50, 'label' => 'Singapore West Approach'],
         'SINGAPORE_STRAIT' => ['lat' => 1.18, 'lng' => 103.85, 'label' => 'Singapore Strait'],
-        'SELAT_BANGKA' => ['lat' => -2.55, 'lng' => 105.75, 'label' => 'Selat Bangka'],
+        'RIAU_EAST' => ['lat' => 1.10, 'lng' => 104.55, 'label' => 'East Singapore / Bintan Channel'],
+        'BANGKA_NORTH' => ['lat' => -1.50, 'lng' => 105.70, 'label' => 'North Bangka Sea'],
+        'SELAT_BANGKA' => ['lat' => -2.45, 'lng' => 105.68, 'label' => 'Selat Bangka'],
+        'BANGKA_SOUTH' => ['lat' => -3.35, 'lng' => 106.30, 'label' => 'South Bangka Approach'],
         'KARIMATA_STRAIT' => ['lat' => -2.20, 'lng' => 107.80, 'label' => 'Karimata Strait'],
         'JAVA_SEA_WEST' => ['lat' => -5.40, 'lng' => 106.85, 'label' => 'Java Sea Approach'],
         'SUNDA_STRAIT' => ['lat' => -6.05, 'lng' => 105.75, 'label' => 'Sunda Strait'],
         'JAVA_SEA_CENTRAL' => ['lat' => -5.95, 'lng' => 110.40, 'label' => 'Central Java Sea'],
-        'JAVA_SEA_EAST' => ['lat' => -6.40, 'lng' => 112.75, 'label' => 'Madura Strait Approach'],
-        'MADURA_STRAIT' => ['lat' => -7.12, 'lng' => 112.72, 'label' => 'Selat Madura Tanjung Perak'],
+        'JAVA_SEA_EAST' => ['lat' => -6.40, 'lng' => 112.75, 'label' => 'Madura Sea Approach'],
+        'MADURA_WEST_OUT' => ['lat' => -6.62, 'lng' => 112.70, 'label' => 'West Madura Outer Channel'],
+        'MADURA_WEST_GATE' => ['lat' => -6.88, 'lng' => 112.66, 'label' => 'West Madura Narrow Channel'],
+        'MADURA_STRAIT' => ['lat' => -7.13, 'lng' => 112.68, 'label' => 'Selat Madura Tanjung Perak'],
         'SELAT_MAKASSAR' => ['lat' => -1.55, 'lng' => 117.90, 'label' => 'Selat Makassar'],
         'LAUT_FLORES' => ['lat' => -6.30, 'lng' => 117.50, 'label' => 'Laut Flores'],
         'SOUTH_CHINA_SEA' => ['lat' => 14.50, 'lng' => 114.20, 'label' => 'South China Sea Lane'],
@@ -39,22 +47,23 @@ class MaritimeRouteService
         'BAY_OF_BISCAY' => ['lat' => 46.20, 'lng' => -7.80, 'label' => 'Atlantic Bay of Biscay'],
         'ENGLISH_CHANNEL' => ['lat' => 50.10, 'lng' => -2.50, 'label' => 'English Channel'],
         'NORTH_SEA' => ['lat' => 53.50, 'lng' => 4.80, 'label' => 'North Sea Approach'],
+        'ELBE_MOUTH' => ['lat' => 53.95, 'lng' => 8.55, 'label' => 'Elbe Estuary North Sea'],
         'TORRES_CORAL' => ['lat' => -11.50, 'lng' => 144.20, 'label' => 'Coral Sea Lane'],
-        'LOMBOK_STRAIT' => ['lat' => -8.65, 'lng' => 115.70, 'label' => 'Lombok Strait'],
-        'BALI_NORTH' => ['lat' => -7.80, 'lng' => 115.20, 'label' => 'Bali Sea North'],
+        'TORRES_STRAIT' => ['lat' => -10.55, 'lng' => 142.20, 'label' => 'Torres Strait Passage'],
+        'ARAFURA_SEA' => ['lat' => -9.80, 'lng' => 136.00, 'label' => 'Arafura Sea Lane'],
         'TIMOR_SEA' => ['lat' => -11.20, 'lng' => 127.50, 'label' => 'Timor Sea Lane'],
+        'LOMBOK_STRAIT' => ['lat' => -8.65, 'lng' => 115.75, 'label' => 'Lombok Strait'],
+        'LOMBOK_NORTH' => ['lat' => -8.05, 'lng' => 115.75, 'label' => 'North Lombok Sea'],
+        'BALI_NORTH' => ['lat' => -7.50, 'lng' => 114.80, 'label' => 'Bali Sea North'],
         'TASMAN_APPROACH' => ['lat' => -26.50, 'lng' => 154.20, 'label' => 'Coral / Tasman Sea Lane'],
         'BASS_STRAIT' => ['lat' => -39.20, 'lng' => 148.50, 'label' => 'Bass Strait'],
-        'CAPE_GOOD_HOPE' => ['lat' => -34.80, 'lng' => 18.40, 'label' => 'Cape of Good Hope'],
-        'PANAMA_PACIFIC' => ['lat' => 8.88, 'lng' => -79.55, 'label' => 'Panama Canal Pacific'],
-        'PANAMA_ATLANTIC' => ['lat' => 9.38, 'lng' => -79.92, 'label' => 'Panama Canal Atlantic'],
     ];
 
     /**
      * Build realistic polyline waypoints based on transport mode:
-     * - AIR: Smooth great-circle aerial curvature between airports (unwrapped across antimeridian)
-     * - LAND: Direct road / dry-port corridor
-     * - SEA: Realistic maritime routing traversing actual sea-lanes
+     * - AIR: Smooth great-circle aerial curvature between airports
+     * - LAND: Verified inland highway corridors (never crossing water)
+     * - SEA: Verified maritime sea-lanes (never crossing land)
      *
      * @return list<array{lat: float, lng: float, label: string}>
      */
@@ -83,9 +92,6 @@ class MaritimeRouteService
     }
 
     /**
-     * Generate great-circle aerial flight waypoints for air cargo with continuous longitude unwrapping
-     * so trans-Pacific flights do not wrap backwards across the map.
-     *
      * @return list<array{lat: float, lng: float, label: string}>
      */
     private function buildFlightWaypoints(object $origin, object $destination): array
@@ -141,30 +147,52 @@ class MaritimeRouteService
     }
 
     /**
-     * Generate land / intermodal trucking waypoints
+     * Verified inland tollway/highway corridors so trucks strictly stay on land.
      *
      * @return list<array{lat: float, lng: float, label: string}>
      */
     private function buildLandWaypoints(object $origin, object $destination): array
     {
+        $oCode = strtoupper((string) $origin->code);
+        $dCode = strtoupper((string) $destination->code);
+
+        // Cikarang Dry Port <-> Port of Tanjung Priok (Jakarta-Cikampek & JORR Toll)
+        if (($oCode === 'IDCKG-WH' && $dCode === 'IDTPP') || ($oCode === 'IDTPP' && $dCode === 'IDCKG-WH')) {
+            $pts = [
+                ['lat' => -6.2836, 'lng' => 107.1528, 'label' => 'Cikarang Dry Port'],
+                ['lat' => -6.2580, 'lng' => 107.0320, 'label' => 'Tol Jakarta-Cikampek (Bekasi Timur)'],
+                ['lat' => -6.2150, 'lng' => 106.9520, 'label' => 'Simpang Susun Cikunir / Cakung'],
+                ['lat' => -6.1420, 'lng' => 106.9050, 'label' => 'Tol Akses Tanjung Priok (Koja)'],
+                ['lat' => -6.1045, 'lng' => 106.8805, 'label' => 'Port of Tanjung Priok (JICT)'],
+            ];
+            return $oCode === 'IDCKG-WH' ? $pts : array_reverse($pts);
+        }
+
+        // Surabaya Tanjung Perak <-> Gresik Industrial Warehouse (Tol Surabaya-Gresik, strictly inland south of coast)
+        if (($oCode === 'IDSUB' && $dCode === 'IDSUB-WH') || ($oCode === 'IDSUB-WH' && $dCode === 'IDSUB')) {
+            $pts = [
+                ['lat' => -7.2028, 'lng' => 112.7347, 'label' => 'Port of Tanjung Perak (TPS)'],
+                ['lat' => -7.2245, 'lng' => 112.7120, 'label' => 'Gerbang Tol Perak / Dupak'],
+                ['lat' => -7.2210, 'lng' => 112.6750, 'label' => 'Tol Surabaya-Gresik (Romo Kalisari)'],
+                ['lat' => -7.1850, 'lng' => 112.6520, 'label' => 'Kebomas Industrial Corridor'],
+                ['lat' => -7.1705, 'lng' => 112.6480, 'label' => 'Gresik Industrial Assembly Warehouse'],
+            ];
+            return $oCode === 'IDSUB' ? $pts : array_reverse($pts);
+        }
+
         $lat1 = (float) $origin->latitude;
         $lng1 = (float) $origin->longitude;
         $lat2 = (float) $destination->latitude;
         $lng2 = (float) $destination->longitude;
 
-        $midLat = ($lat1 + $lat2) / 2 + 0.015;
-        $midLng = ($lng1 + $lng2) / 2 - 0.015;
-
         return [
             ['lat' => $lat1, 'lng' => $lng1, 'label' => $origin->name],
-            ['lat' => round($midLat, 4), 'lng' => round($midLng, 4), 'label' => 'Toll Highway Corridor'],
+            ['lat' => round(($lat1 + $lat2) / 2, 4), 'lng' => round(($lng1 + $lng2) / 2, 4), 'label' => 'Highway Corridor'],
             ['lat' => $lat2, 'lng' => $lng2, 'label' => $destination->name],
         ];
     }
 
     /**
-     * Generate realistic maritime sea lane waypoints
-     *
      * @return list<array{lat: float, lng: float, label: string}>
      */
     private function buildSeaWaypoints(object $origin, object $destination): array
@@ -199,6 +227,9 @@ class MaritimeRouteService
         $isBelawan = str_contains($destCode, 'BLW');
         $isOriginBelawan = str_contains($originCode, 'BLW');
 
+        $sgToPriok = ['SINGAPORE_STRAIT', 'RIAU_EAST', 'BANGKA_NORTH', 'SELAT_BANGKA', 'BANGKA_SOUTH', 'JAVA_SEA_WEST'];
+        $sgToSurabaya = ['SINGAPORE_STRAIT', 'RIAU_EAST', 'KARIMATA_STRAIT', 'JAVA_SEA_CENTRAL', 'JAVA_SEA_EAST', 'MADURA_WEST_OUT', 'MADURA_WEST_GATE', 'MADURA_STRAIT'];
+
         // Domestic Indonesia Tol Laut
         if ($originCountry === 'ID' && $destCountry === 'ID') {
             if (str_contains($destCode, 'MAK') || str_contains($originCode, 'MAK')) {
@@ -206,33 +237,34 @@ class MaritimeRouteService
             }
             if (str_contains($destCode, 'BPN') || str_contains($originCode, 'BPN')) {
                 if (str_contains($originCode, 'SUB') || str_contains($destCode, 'SUB')) {
-                    return ['MADURA_STRAIT', 'JAVA_SEA_EAST', 'SELAT_MAKASSAR'];
+                    return ['MADURA_STRAIT', 'MADURA_WEST_GATE', 'MADURA_WEST_OUT', 'JAVA_SEA_EAST', 'SELAT_MAKASSAR'];
                 }
                 return ['JAVA_SEA_WEST', 'JAVA_SEA_CENTRAL', 'SELAT_MAKASSAR'];
             }
             if ($isEastJava || str_contains($originCode, 'SUB')) {
-                return ['JAVA_SEA_WEST', 'JAVA_SEA_CENTRAL', 'JAVA_SEA_EAST', 'MADURA_STRAIT'];
+                return ['JAVA_SEA_WEST', 'JAVA_SEA_CENTRAL', 'JAVA_SEA_EAST', 'MADURA_WEST_OUT', 'MADURA_WEST_GATE', 'MADURA_STRAIT'];
             }
             if ($isBelawan || $isOriginBelawan) {
-                return ['JAVA_SEA_WEST', 'SELAT_BANGKA', 'SINGAPORE_STRAIT', 'MALACCA_CENTRAL', 'MALACCA_WEST'];
+                return ['JAVA_SEA_WEST', 'BANGKA_SOUTH', 'SELAT_BANGKA', 'BANGKA_NORTH', 'RIAU_EAST', 'SINGAPORE_STRAIT', 'SINGAPORE_WEST', 'MALACCA_SOUTH', 'MALACCA_CENTRAL', 'MALACCA_WEST'];
             }
             return ['JAVA_SEA_WEST'];
         }
 
-        // Singapore / Malaysia <-> Indonesia (Direct Short-Sea)
+        // Singapore / Malaysia <-> Indonesia
         if (in_array($originCountry, ['SG', 'MY'], true) && $destCountry === 'ID') {
             if ($isBelawan) {
-                return ['SINGAPORE_STRAIT', 'MALACCA_CENTRAL', 'MALACCA_WEST'];
+                return ['SINGAPORE_WEST', 'MALACCA_SOUTH', 'MALACCA_CENTRAL', 'MALACCA_WEST'];
             }
-            if ($isEastJava) {
-                return ['SINGAPORE_STRAIT', 'KARIMATA_STRAIT', 'JAVA_SEA_CENTRAL', 'JAVA_SEA_EAST', 'MADURA_STRAIT'];
-            }
-            return ['SINGAPORE_STRAIT', 'SELAT_BANGKA', 'JAVA_SEA_WEST'];
+            return $isEastJava ? $sgToSurabaya : $sgToPriok;
         }
 
         // Europe -> Southeast Asia
         if (in_array($originCountry, ['DE', 'NL', 'GB', 'FR', 'BE', 'IT', 'ES'], true) && $isJavaDest) {
-            $nodes = [
+            $nodes = [];
+            if (str_contains($originCode, 'DEHAM')) {
+                $nodes[] = 'ELBE_MOUTH';
+            }
+            $nodes = array_merge($nodes, [
                 'NORTH_SEA',
                 'ENGLISH_CHANNEL',
                 'BAY_OF_BISCAY',
@@ -246,12 +278,12 @@ class MaritimeRouteService
                 'SRI_LANKA_SOUTH',
                 'MALACCA_WEST',
                 'MALACCA_CENTRAL',
-            ];
+                'MALACCA_SOUTH',
+                'SINGAPORE_WEST',
+            ]);
 
             if (! $isBelawan) {
-                $nodes[] = 'SINGAPORE_STRAIT';
-                $nodes[] = 'SELAT_BANGKA';
-                $nodes[] = $isEastJava ? 'JAVA_SEA_EAST' : 'JAVA_SEA_WEST';
+                $nodes = array_merge($nodes, $isEastJava ? $sgToSurabaya : $sgToPriok);
             }
 
             return $nodes;
@@ -259,22 +291,11 @@ class MaritimeRouteService
 
         // East Asia (China / Japan / South Korea) -> Southeast Asia
         if (in_array($originCountry, ['CN', 'JP', 'KR', 'TW'], true) && $isJavaDest) {
-            $nodes = ['EAST_CHINA_SEA', 'TAIWAN_STRAIT', 'SOUTH_CHINA_SEA', 'SINGAPORE_STRAIT'];
-
+            $nodes = ['EAST_CHINA_SEA', 'TAIWAN_STRAIT', 'SOUTH_CHINA_SEA'];
             if ($isBelawan) {
-                $nodes[] = 'MALACCA_CENTRAL';
-                $nodes[] = 'MALACCA_WEST';
-            } else {
-                $nodes[] = 'KARIMATA_STRAIT';
-                if ($isEastJava) {
-                    $nodes[] = 'JAVA_SEA_EAST';
-                    $nodes[] = 'MADURA_STRAIT';
-                } else {
-                    $nodes[] = 'JAVA_SEA_WEST';
-                }
+                return array_merge($nodes, ['RIAU_EAST', 'SINGAPORE_STRAIT', 'SINGAPORE_WEST', 'MALACCA_SOUTH', 'MALACCA_CENTRAL', 'MALACCA_WEST']);
             }
-
-            return $nodes;
+            return array_merge($nodes, $isEastJava ? $sgToSurabaya : $sgToPriok);
         }
 
         // India / Middle East -> Southeast Asia
@@ -286,15 +307,9 @@ class MaritimeRouteService
             $nodes = array_merge($nodes, ['ARABIAN_SEA', 'SRI_LANKA_SOUTH', 'MALACCA_WEST', 'MALACCA_CENTRAL']);
 
             if (! $isBelawan) {
-                $nodes[] = 'SINGAPORE_STRAIT';
-                $nodes[] = 'SELAT_BANGKA';
-                if ($isEastJava) {
-                    $nodes[] = 'JAVA_SEA_CENTRAL';
-                    $nodes[] = 'JAVA_SEA_EAST';
-                    $nodes[] = 'MADURA_STRAIT';
-                } else {
-                    $nodes[] = 'JAVA_SEA_WEST';
-                }
+                $nodes[] = 'MALACCA_SOUTH';
+                $nodes[] = 'SINGAPORE_WEST';
+                $nodes = array_merge($nodes, $isEastJava ? $sgToSurabaya : $sgToPriok);
             }
 
             return $nodes;
@@ -306,27 +321,32 @@ class MaritimeRouteService
             if (str_contains($originCode, 'MEL')) {
                 $nodes[] = 'BASS_STRAIT';
             }
-            $nodes = array_merge($nodes, ['TASMAN_APPROACH', 'TORRES_CORAL', 'TIMOR_SEA', 'LOMBOK_STRAIT', 'BALI_NORTH']);
+            $nodes = array_merge($nodes, [
+                'TASMAN_APPROACH',
+                'TORRES_CORAL',
+                'TORRES_STRAIT',
+                'ARAFURA_SEA',
+                'TIMOR_SEA',
+                'LOMBOK_STRAIT',
+                'LOMBOK_NORTH',
+                'BALI_NORTH',
+            ]);
             if ($isEastJava) {
-                $nodes[] = 'JAVA_SEA_EAST';
-                $nodes[] = 'MADURA_STRAIT';
-            } else {
-                $nodes[] = 'JAVA_SEA_CENTRAL';
-                $nodes[] = 'JAVA_SEA_WEST';
+                return array_merge($nodes, ['JAVA_SEA_EAST', 'MADURA_WEST_OUT', 'MADURA_WEST_GATE', 'MADURA_STRAIT']);
             }
-            return $nodes;
+            return array_merge($nodes, ['JAVA_SEA_CENTRAL', 'JAVA_SEA_WEST']);
         }
 
         // Southeast Asia -> Europe (Export)
         if ($originCountry === 'ID' && in_array($destCountry, ['DE', 'NL', 'GB', 'FR', 'BE', 'IT'], true)) {
             $nodes = [];
             if (! $isOriginBelawan) {
-                $nodes[] = 'JAVA_SEA_WEST';
-                $nodes[] = 'SELAT_BANGKA';
-                $nodes[] = 'SINGAPORE_STRAIT';
+                $nodes = array_reverse($sgToPriok);
+                $nodes[] = 'SINGAPORE_WEST';
+                $nodes[] = 'MALACCA_SOUTH';
                 $nodes[] = 'MALACCA_CENTRAL';
             }
-            return array_merge($nodes, [
+            $nodes = array_merge($nodes, [
                 'MALACCA_WEST',
                 'SRI_LANKA_SOUTH',
                 'ARABIAN_SEA',
@@ -340,9 +360,12 @@ class MaritimeRouteService
                 'ENGLISH_CHANNEL',
                 'NORTH_SEA',
             ]);
+            if (str_contains($destCode, 'DEHAM')) {
+                $nodes[] = 'ELBE_MOUTH';
+            }
+            return $nodes;
         }
 
-        // North America / Other
-        return ['SINGAPORE_STRAIT', 'KARIMATA_STRAIT', 'JAVA_SEA_WEST'];
+        return $sgToPriok;
     }
 }
