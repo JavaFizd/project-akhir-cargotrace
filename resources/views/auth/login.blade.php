@@ -25,18 +25,18 @@
     </script>
 </head>
 <body class="relative min-h-screen overflow-x-hidden bg-[#0c0d10] text-zinc-100 antialiased">
-    {{-- Full-Bleed Soft Black & Charcoal Editorial Port Backdrop --}}
+    {{-- Full-Bleed Full-Color Port & Logistics Cover Backdrop --}}
     <div class="fixed inset-0 z-0 overflow-hidden bg-[#0c0d10]">
         <img
             src="{{ asset('images/hero-port.jpg') }}?v={{ @filemtime(public_path('images/hero-port.jpg')) ?: 1 }}"
             alt="FizdTrace Global Maritime Terminal"
-            class="h-full w-full object-cover object-center opacity-90"
-            style="filter: grayscale(0.65) contrast(1.08) brightness(0.84);"
+            class="h-full w-full object-cover object-center opacity-100"
+            style="filter: saturate(1.12) contrast(1.04) brightness(0.96);"
         >
-        {{-- Soft Black & Gray gradient overlay --}}
-        <div class="absolute inset-0 bg-gradient-to-r from-[#0c0d10]/85 via-[#121418]/45 to-[#0c0d10]/55"></div>
-        <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0c0d10]/90 to-transparent"></div>
-        <div class="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#0c0d10]/70 to-transparent"></div>
+        {{-- Gentle readability gradient on far-left text only, keeping ship, plane, cranes & truck full color --}}
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0c0d10]/65 via-transparent to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0c0d10]/75 to-transparent"></div>
+        <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#0c0d10]/55 to-transparent"></div>
     </div>
 
     <div class="relative z-10 mx-auto flex min-h-screen max-w-[1360px] flex-col justify-between px-5 py-4 sm:px-8 lg:px-12">

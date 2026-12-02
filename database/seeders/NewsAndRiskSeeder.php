@@ -21,7 +21,7 @@ class NewsAndRiskSeeder extends Seeder
 
         $settings = [
             ['key' => 'delay_threshold_hours', 'value' => '12', 'type' => 'integer', 'group' => 'operations', 'label' => 'Deterministic Delay Threshold (Hours)', 'description' => 'Alert threshold used by EtaService to flag threshold breaches (e.g., 12, 18, or 24 hours).'],
-            ['key' => 'company_name', 'value' => 'Fizd Company', 'type' => 'string', 'group' => 'general', 'label' => 'Logistics Operator Entity', 'description' => 'Primary freight forwarder entity displayed on operational reports.'],
+            ['key' => 'company_name', 'value' => 'ND.Fizd', 'type' => 'string', 'group' => 'general', 'label' => 'Logistics Operator Entity', 'description' => 'Primary freight forwarder entity displayed on operational reports.'],
             ['key' => 'default_currency', 'value' => 'USD', 'type' => 'string', 'group' => 'finance', 'label' => 'Base Reporting Currency', 'description' => 'Primary currency reference for declared cargo valuation and FX analytics.'],
         ];
 

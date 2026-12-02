@@ -1,6 +1,6 @@
 # FizdTrace — Global Shipment Visibility & Supply Chain Risk Intelligence Platform
 
-**FizdTrace** is a full-stack enterprise logistics visibility and macroeconomic supply-chain risk intelligence platform built with **Laravel 13**, **MySQL**, **Tailwind CSS**, **Laravel Sanctum**, **Leaflet.js**, and **Chart.js**. Modeled around a realistic international freight-forwarding operation (**Fizd Company** managing multimodal import/export corridors worldwide), it unites strict operational shipment engineering with real-time geopolitical, port, weather, currency, and macroeconomic risk intelligence.
+**FizdTrace** is a full-stack enterprise logistics visibility and macroeconomic supply-chain risk intelligence platform built with **Laravel 13**, **MySQL**, **Tailwind CSS**, **Laravel Sanctum**, **Leaflet.js**, and **Chart.js**. Modeled around a realistic international freight-forwarding operation (**ND.Fizd** managing multimodal import/export corridors worldwide), it unites strict operational shipment engineering with real-time geopolitical, port, weather, currency, and macroeconomic risk intelligence.
 
 ---
 
