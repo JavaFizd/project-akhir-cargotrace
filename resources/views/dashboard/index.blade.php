@@ -50,6 +50,22 @@
             </div>
         </div>
 
+        {{-- Customer Live Tracking Map (Strictly Scoped to Customer's Own Shipments) --}}
+        <div class="glass-panel rounded-3xl p-5">
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-base font-bold text-white">Peta Pantau Pengiriman Perusahaan Anda</h2>
+                    <p class="text-xs text-slate-400">Menampilkan posisi terkini dan jalur pengiriman khusus milik {{ auth()->user()->company_name ?? auth()->user()->name }}.</p>
+                </div>
+                <span class="rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-1 text-[11px] font-bold text-emerald-300">
+                    {{ count($mapShipments) }} Paket Terlacak
+                </span>
+            </div>
+            <div class="notranslate overflow-hidden rounded-2xl border border-slate-400/20 shadow-xl">
+                <div id="customer-dashboard-map" class="cargotrace-map h-[400px] w-full"></div>
+            </div>
+        </div>
+
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {{-- Customer Own Shipments List --}}
             <div class="glass-panel rounded-3xl p-5 lg:col-span-8">
@@ -602,7 +618,64 @@
 @endif
 @endsection
 
-@if (! auth()->user()?->isCustomer())
+@if (auth()->user()?->isCustomer())
+@push('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const customerShipments = @json($mapShipments);
+        const SHIPMENT_BASE_URL = @json(url('/shipments'));
+        const mapInit = window.initCargoTraceMap('customer-dashboard-map', {
+            center: [12, 70],
+            zoom: 2,
+            minZoom: 2,
+        });
+        if (!mapInit) return;
+
+        const custMap = mapInit.map;
+        const layerGroup = L.layerGroup().addTo(custMap);
+
+        customerShipments.forEach((ship) => {
+            const mode = (ship.current?.mode || ship.carrier_mode || 'SEA').toUpperCase();
+            const isDelayed = Boolean(ship.is_delayed);
+            const status = ship.status || 'IN_TRANSIT';
+
+            if (Array.isArray(ship.waypoints) && ship.waypoints.length >= 2) {
+                const [glowLine, coreLine] = window.createDualLayerPolyline(ship.waypoints, {
+                    status: status,
+                    isDelayed: isDelayed,
+                    mode: mode,
+                });
+                glowLine.addTo(layerGroup);
+                coreLine.addTo(layerGroup);
+            }
+
+            if (ship.current && ship.current.lat && ship.current.lng) {
+                const marker = L.marker([ship.current.lat, ship.current.lng], {
+                    icon: window.createPremiumMultimodalMarker({
+                        mode: mode,
+                        status: status,
+                        isDelayed: isDelayed,
+                        shipmentNumber: ship.shipment_number,
+                    }),
+                }).addTo(layerGroup);
+
+                marker.bindPopup(`
+                    <div class="notranslate text-xs space-y-1.5 min-w-[200px]">
+                        <div class="font-bold text-amber-400">${ship.shipment_number}</div>
+                        <div class="text-white font-semibold">${ship.current.name || '-'}</div>
+                        <div class="text-slate-300">${ship.origin?.code || ''} → ${ship.destination?.code || ''}</div>
+                        <div class="text-[11px] ${isDelayed ? 'text-rose-400 font-bold' : 'text-emerald-400 font-semibold'}">
+                            ${isDelayed ? '⚠ Terlambat ' + (ship.delay_hours || 0) + ' jam' : '● ' + status}
+                        </div>
+                        <a href="${SHIPMENT_BASE_URL}/${ship.id}" class="inline-block pt-1 text-amber-400 font-bold hover:underline">Lihat Detail & Timeline →</a>
+                    </div>
+                `);
+            }
+        });
+    });
+</script>
+@endpush
+@else
 @push('scripts')
 <script>
     let mapShipments = @json($mapShipments);
