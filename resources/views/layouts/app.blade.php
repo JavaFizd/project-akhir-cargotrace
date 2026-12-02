@@ -36,11 +36,6 @@
     <script src="{{ asset('js/cargotrace-map-engine.js') }}?v={{ @filemtime(public_path('js/cargotrace-map-engine.js')) ?: time() }}"></script>
     <script src="{{ asset('js/cargotrace-globe-engine.js') }}?v={{ @filemtime(public_path('js/cargotrace-globe-engine.js')) ?: time() }}"></script>
     <style>
-        /* Force override any lingering dark muddy filter on Leaflet tiles */
-        .cargotrace-map .leaflet-tile-pane {
-            filter: none !important;
-        }
-
         /* ==========================================================================
            Option B: Maritime Charcoal Slate & Industrial Amber (Default Dark Theme)
            Distinct from generic blue-black AI glassmorphism

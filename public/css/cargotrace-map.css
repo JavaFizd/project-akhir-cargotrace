@@ -959,4 +959,20 @@ html.light .ct-fs-close-btn {
     text-align: center;
 }
 
+/* ==========================================================================
+   9. GPU-Accelerated Smooth Zoom & Seamless Dark Coastline Tiles
+   ========================================================================== */
+.cargotrace-map .leaflet-zoom-anim .leaflet-zoom-animated {
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    will-change: transform;
+}
+
+.cargotrace-map.ct-map-dark-tiles .leaflet-tile-pane {
+    filter: invert(93%) hue-rotate(180deg) brightness(92%) contrast(94%) saturate(78%) !important;
+}
+
+.cargotrace-map:not(.ct-map-dark-tiles) .leaflet-tile-pane {
+    filter: none !important;
+}
+
 

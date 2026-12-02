@@ -8,32 +8,33 @@
 
     const EMPTY_TILE = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=';
 
-    // 1. High-Reliability Global Tile Basemaps (100% Free, Zero Watermark, Zero API Key)
+    // 1. High-Reliability Global Tile Basemaps (100% Free, Zero Watermark, Zero Coastal Tile Bugs)
     window.CargoTraceBasemaps = {
         esriDark: {
-            name: 'Dark Tactical (Esri Dark Canvas)',
+            name: 'Dark Tactical (Seamless Coastlines & Streets)',
             shortName: '🌑 Gelap',
-            url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+            darkFilter: true,
+            url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
             options: {
+                subdomains: ['a', 'b', 'c'],
                 maxZoom: 19,
-                maxNativeZoom: 16,
+                maxNativeZoom: 19,
+                keepBuffer: 4,
+                updateWhenZooming: false,
                 errorTileUrl: EMPTY_TILE,
-                attribution: '&copy; Esri, HERE, Garmin, &copy; OpenStreetMap',
+                attribution: '&copy; OpenStreetMap contributors',
             },
-            overlays: [
-                {
-                    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
-                    options: { maxZoom: 19, maxNativeZoom: 16, opacity: 0.9, errorTileUrl: EMPTY_TILE },
-                },
-            ],
         },
         esriStreet: {
             name: 'Peta Tata Kota & Jalan Raya (Esri Street)',
             shortName: '🗺️ Terang',
+            darkFilter: false,
             url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
             options: {
                 maxZoom: 19,
-                maxNativeZoom: 19,
+                maxNativeZoom: 17,
+                keepBuffer: 4,
+                updateWhenZooming: false,
                 errorTileUrl: EMPTY_TILE,
                 attribution: '&copy; Esri, HERE, Garmin, OpenStreetMap',
             },
@@ -41,49 +42,58 @@
         satelliteHybrid: {
             name: 'Satelit Nyata + Jalan & Rumah (Esri HD)',
             shortName: '🛰️ Satelit',
+            darkFilter: false,
             url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
             options: {
                 maxZoom: 19,
-                maxNativeZoom: 19,
+                maxNativeZoom: 17,
+                keepBuffer: 4,
+                updateWhenZooming: false,
                 errorTileUrl: EMPTY_TILE,
                 attribution: '&copy; Esri, Maxar, Earthstar Geographics',
             },
             overlays: [
                 {
                     url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',
-                    options: { maxZoom: 19, maxNativeZoom: 19, opacity: 0.9, errorTileUrl: EMPTY_TILE },
+                    options: { maxZoom: 19, maxNativeZoom: 15, opacity: 0.9, errorTileUrl: EMPTY_TILE },
                 },
                 {
                     url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
-                    options: { maxZoom: 19, maxNativeZoom: 19, opacity: 0.9, errorTileUrl: EMPTY_TILE },
+                    options: { maxZoom: 19, maxNativeZoom: 15, opacity: 0.9, errorTileUrl: EMPTY_TILE },
                 },
             ],
         },
         esriOcean: {
             name: 'Samudera & Jalur Laut (Esri World Ocean)',
             shortName: '🌊 Laut',
+            darkFilter: false,
             url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}',
             options: {
                 maxZoom: 19,
-                maxNativeZoom: 13,
+                maxNativeZoom: 10,
+                keepBuffer: 4,
+                updateWhenZooming: false,
                 errorTileUrl: EMPTY_TILE,
                 attribution: '&copy; Esri, GEBCO, NOAA, National Geographic',
             },
             overlays: [
                 {
                     url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Reference/MapServer/tile/{z}/{y}/{x}',
-                    options: { maxZoom: 19, maxNativeZoom: 13, opacity: 0.85, errorTileUrl: EMPTY_TILE },
+                    options: { maxZoom: 19, maxNativeZoom: 10, opacity: 0.85, errorTileUrl: EMPTY_TILE },
                 },
             ],
         },
         osm: {
             name: 'Peta Jalan & Bangunan (OpenStreetMap)',
             shortName: '🏘️ OSM',
+            darkFilter: false,
             url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
             options: {
                 maxZoom: 19,
                 maxNativeZoom: 19,
                 subdomains: ['a', 'b', 'c'],
+                keepBuffer: 4,
+                updateWhenZooming: false,
                 errorTileUrl: EMPTY_TILE,
                 attribution: '&copy; OpenStreetMap contributors',
             },
@@ -279,22 +289,33 @@
             worldCopyJump: false,
             zoomControl: false,
             scrollWheelZoom: true,
-            wheelPxPerZoomLevel: 100,
+            wheelPxPerZoomLevel: 140,
+            wheelDebounceTime: 25,
             zoomDelta: 0.5,
-            zoomSnap: 0.5,
+            zoomSnap: 0.25,
+            zoomAnimation: true,
+            zoomAnimationThreshold: 4,
+            fadeAnimation: true,
+            markerZoomAnimation: true,
             doubleClickZoom: true,
             boxZoom: true,
             dragging: true,
             touchZoom: true,
             inertia: true,
-            inertiaDeceleration: 3000,
-            inertiaMaxSpeed: 1600,
-            easeLinearity: 0.2,
+            inertiaDeceleration: 2800,
+            inertiaMaxSpeed: 1800,
+            easeLinearity: 0.25,
         });
 
         let activeBasemapKey = defaultBasemapKey;
         let currentTileLayer = createBasemapLayer(defaultBasemapKey).addTo(map);
         let isFullscreen = false;
+
+        function applyBasemapFilterClass(key) {
+            const bm = window.CargoTraceBasemaps[key];
+            mapEl.classList.toggle('ct-map-dark-tiles', Boolean(bm && bm.darkFilter));
+        }
+        applyBasemapFilterClass(defaultBasemapKey);
 
         // Minimalist Inside-Map Control (Top-Left: Zoom +/- and Fullscreen toggle ONLY)
         const MinimalCornerControl = L.Control.extend({
@@ -310,11 +331,11 @@
                 `;
                 box.querySelector('[data-act="in"]').addEventListener('click', (e) => {
                     e.preventDefault();
-                    map.zoomIn(0.5);
+                    map.setZoom(Math.min(maxZoom, map.getZoom() + 1), { animate: true });
                 });
                 box.querySelector('[data-act="out"]').addEventListener('click', (e) => {
                     e.preventDefault();
-                    map.zoomOut(0.5);
+                    map.setZoom(Math.max(minZoom, map.getZoom() - 1), { animate: true });
                 });
                 box.querySelector('[data-act="fs"]').addEventListener('click', (e) => {
                     e.preventDefault();
@@ -430,6 +451,7 @@
                 map.removeLayer(currentTileLayer);
             }
             currentTileLayer = createBasemapLayer(key).addTo(map);
+            applyBasemapFilterClass(key);
             syncActiveButtons();
         }
 
