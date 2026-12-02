@@ -208,8 +208,8 @@
 
         const glowLine = L.polyline(waypoints, {
             color: coreColor,
-            weight: isDelayed ? 5 : 4,
-            opacity: 0.16,
+            weight: isDelayed ? 4 : 3,
+            opacity: isDelayed ? 0.14 : 0.08,
             lineCap: 'round',
             lineJoin: 'round',
             interactive: false,
@@ -217,13 +217,20 @@
 
         const coreLine = L.polyline(waypoints, {
             color: coreColor,
-            weight: 2.2,
-            opacity: 0.88,
+            weight: isDelayed ? 2.0 : 1.6,
+            opacity: isDelayed ? 0.78 : 0.55,
             dashArray: isDashed ? dashPattern : null,
             lineCap: 'round',
             lineJoin: 'round',
             className: 'cargotrace-core-line',
             interactive: true,
+        });
+
+        coreLine.on('mouseover', function () {
+            this.setStyle({ weight: 3.4, opacity: 1.0 });
+        });
+        coreLine.on('mouseout', function () {
+            this.setStyle({ weight: isDelayed ? 2.0 : 1.6, opacity: isDelayed ? 0.78 : 0.55 });
         });
 
         return [glowLine, coreLine];
@@ -544,15 +551,15 @@
         }
         if (totalLen <= 0.0001) return;
 
-        // Progress speed per second (fraction of total route)
-        let speedPerSec = 0.008; // Sea steady
+        // Realistic slow telemetry crawl (days-long logistics feel, subtle live motion)
+        let speedPerSec = 0.00025; // Sea vessel steady slow crawl
         if (mode === 'AIR' || mode === 'PLANE' || mode === 'FLIGHT') {
-            speedPerSec = 0.022; // Air faster
+            speedPerSec = 0.0018; // Cargo plane faster than ship, still realistic
         } else if (mode === 'LAND' || mode === 'TRUCK') {
-            speedPerSec = 0.015; // Truck medium
+            speedPerSec = 0.0006; // Highway truck steady pace
         }
         if (isDelayed) {
-            speedPerSec *= 0.45; // Delayed moves slower
+            speedPerSec *= 0.35; // Delayed moves very slowly
         }
 
         // Start at staggered progress along the route based on shipment id

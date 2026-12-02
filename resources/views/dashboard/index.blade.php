@@ -57,9 +57,12 @@
                     <h2 class="text-base font-bold text-white">Peta Pantau Pengiriman Perusahaan Anda</h2>
                     <p class="text-xs text-slate-400">Menampilkan posisi terkini dan jalur pengiriman khusus milik {{ auth()->user()->company_name ?? auth()->user()->name }}.</p>
                 </div>
-                <span class="rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-1 text-[11px] font-bold text-emerald-300">
-                    {{ count($mapShipments) }} Paket Terlacak
-                </span>
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" onclick="filterCustomerMapMode('ALL')" data-cust-mode="ALL" class="cust-mode-btn rounded-lg bg-amber-500 px-2.5 py-1 text-[11px] font-bold text-zinc-950 transition">Semua ({{ count($mapShipments) }})</button>
+                    <button type="button" onclick="filterCustomerMapMode('SEA')" data-cust-mode="SEA" class="cust-mode-btn rounded-lg border border-slate-400/20 bg-zinc-800/70 px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:text-white transition">🚢 Kapal</button>
+                    <button type="button" onclick="filterCustomerMapMode('AIR')" data-cust-mode="AIR" class="cust-mode-btn rounded-lg border border-slate-400/20 bg-zinc-800/70 px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:text-white transition">✈️ Pesawat</button>
+                    <button type="button" onclick="filterCustomerMapMode('LAND')" data-cust-mode="LAND" class="cust-mode-btn rounded-lg border border-slate-400/20 bg-zinc-800/70 px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:text-white transition">🚛 Truk</button>
+                </div>
             </div>
             <div class="notranslate overflow-hidden rounded-2xl border border-slate-400/20 shadow-xl">
                 <div id="customer-dashboard-map" class="cargotrace-map h-[400px] w-full"></div>
@@ -307,6 +310,18 @@
                     Reset View
                 </button>
             </div>
+        </div>
+
+        {{-- Admin / Staff Transport Mode Filter Strip --}}
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Filter Armada:</span>
+                <button type="button" onclick="filterDashTransportMode('ALL')" data-dash-mode="ALL" class="dash-mode-btn rounded-lg bg-amber-500 px-3 py-1 text-xs font-bold text-zinc-950 transition">Semua</button>
+                <button type="button" onclick="filterDashTransportMode('SEA')" data-dash-mode="SEA" class="dash-mode-btn rounded-lg border border-slate-400/20 bg-zinc-800/70 px-3 py-1 text-xs font-semibold text-slate-300 hover:text-white transition">🚢 Kapal Laut</button>
+                <button type="button" onclick="filterDashTransportMode('AIR')" data-dash-mode="AIR" class="dash-mode-btn rounded-lg border border-slate-400/20 bg-zinc-800/70 px-3 py-1 text-xs font-semibold text-slate-300 hover:text-white transition">✈️ Pesawat Kargo</button>
+                <button type="button" onclick="filterDashTransportMode('LAND')" data-dash-mode="LAND" class="dash-mode-btn rounded-lg border border-slate-400/20 bg-zinc-800/70 px-3 py-1 text-xs font-semibold text-slate-300 hover:text-white transition">🚛 Truk Darat</button>
+            </div>
+            <span id="dash-active-route-count" class="text-[11px] font-semibold text-slate-400">Menampilkan semua rute aktif</span>
         </div>
 
         <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
@@ -621,21 +636,23 @@
 @if (auth()->user()?->isCustomer())
 @push('scripts')
 <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const customerShipments = @json($mapShipments);
-        const SHIPMENT_BASE_URL = @json(url('/shipments'));
-        const mapInit = window.initCargoTraceMap('customer-dashboard-map', {
-            center: [12, 70],
-            zoom: 2,
-            minZoom: 2,
-        });
-        if (!mapInit) return;
+    let custMap = null;
+    let custLayerGroup = null;
+    const customerShipments = @json($mapShipments);
+    const SHIPMENT_BASE_URL = @json(url('/shipments'));
 
-        const custMap = mapInit.map;
-        const layerGroup = L.layerGroup().addTo(custMap);
+    function renderCustomerMapRoutes(filterMode = 'ALL') {
+        if (!custMap || !custLayerGroup) return;
+        custLayerGroup.clearLayers();
 
         customerShipments.forEach((ship) => {
             const mode = (ship.current?.mode || ship.carrier_mode || 'SEA').toUpperCase();
+            if (filterMode !== 'ALL') {
+                if (filterMode === 'LAND' && !['LAND', 'TRUCK', 'SORTING'].includes(mode)) return;
+                if (filterMode === 'SEA' && ['LAND', 'TRUCK', 'SORTING', 'AIR', 'PLANE', 'FLIGHT'].includes(mode)) return;
+                if (filterMode === 'AIR' && !['AIR', 'PLANE', 'FLIGHT'].includes(mode)) return;
+            }
+
             const isDelayed = Boolean(ship.is_delayed);
             const status = ship.status || 'IN_TRANSIT';
 
@@ -645,8 +662,8 @@
                     isDelayed: isDelayed,
                     mode: mode,
                 });
-                glowLine.addTo(layerGroup);
-                coreLine.addTo(layerGroup);
+                glowLine.addTo(custLayerGroup);
+                coreLine.addTo(custLayerGroup);
             }
 
             if (ship.current && ship.current.lat && ship.current.lng) {
@@ -657,7 +674,7 @@
                         isDelayed: isDelayed,
                         shipmentNumber: ship.shipment_number,
                     }),
-                }).addTo(layerGroup);
+                }).addTo(custLayerGroup);
 
                 marker.bindPopup(`
                     <div class="notranslate text-xs space-y-1.5 min-w-[200px]">
@@ -681,6 +698,29 @@
                 }
             }
         });
+    }
+
+    function filterCustomerMapMode(mode) {
+        document.querySelectorAll('.cust-mode-btn').forEach((btn) => {
+            const active = btn.getAttribute('data-cust-mode') === mode;
+            btn.className = active
+                ? 'cust-mode-btn rounded-lg bg-amber-500 px-2.5 py-1 text-[11px] font-bold text-zinc-950 transition'
+                : 'cust-mode-btn rounded-lg border border-slate-400/20 bg-zinc-800/70 px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:text-white transition';
+        });
+        renderCustomerMapRoutes(mode);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const mapInit = window.initCargoTraceMap('customer-dashboard-map', {
+            center: [12, 70],
+            zoom: 2,
+            minZoom: 2,
+        });
+        if (!mapInit) return;
+
+        custMap = mapInit.map;
+        custLayerGroup = L.layerGroup().addTo(custMap);
+        renderCustomerMapRoutes('ALL');
     });
 </script>
 @endpush
@@ -699,6 +739,7 @@
     let dashMap;
     let activeLayerGroup;
     let currentMapMode = 'monitor';
+    let currentTransportFilter = 'ALL';
     let currentViewType = '2D';
     let globeManager = null;
     let isPulseInFlight = false;
@@ -1037,14 +1078,35 @@
         if (mode === 'ports') renderPortsMode();
     }
 
+    function filterDashTransportMode(mode) {
+        currentTransportFilter = mode;
+        document.querySelectorAll('.dash-mode-btn').forEach((btn) => {
+            const active = btn.getAttribute('data-dash-mode') === mode;
+            btn.className = active
+                ? 'dash-mode-btn rounded-lg bg-amber-500 px-3 py-1 text-xs font-bold text-zinc-950 transition'
+                : 'dash-mode-btn rounded-lg border border-slate-400/20 bg-zinc-800/70 px-3 py-1 text-xs font-semibold text-slate-300 hover:text-white transition';
+        });
+        if (currentMapMode === 'monitor' && activeLayerGroup) {
+            activeLayerGroup.clearLayers();
+            renderMonitorMode();
+        }
+    }
+
     function renderMonitorMode() {
         const legendEl = document.getElementById('map-legend-text');
         if (legendEl) {
             legendEl.textContent = 'Sea-lane maritime waypoints active (Malacca, Suez, Gibraltar, Torres Strait) • Blue = On Track • Amber/Rose = Delayed';
         }
 
+        let visibleCount = 0;
         mapShipments.forEach((ship) => {
             const mode = (ship.current?.mode || ship.carrier_mode || 'SEA').toUpperCase();
+            if (currentTransportFilter !== 'ALL') {
+                if (currentTransportFilter === 'LAND' && !['LAND', 'TRUCK', 'SORTING'].includes(mode)) return;
+                if (currentTransportFilter === 'SEA' && ['LAND', 'TRUCK', 'SORTING', 'AIR', 'PLANE', 'FLIGHT'].includes(mode)) return;
+                if (currentTransportFilter === 'AIR' && !['AIR', 'PLANE', 'FLIGHT'].includes(mode)) return;
+            }
+            visibleCount++;
             const isDelayed = Boolean(ship.is_delayed);
             const status = ship.status || 'IN_TRANSIT';
 
@@ -1117,6 +1179,12 @@
                 `);
             }
         });
+
+        const countEl = document.getElementById('dash-active-route-count');
+        if (countEl) {
+            const labelMap = { ALL: 'Semua Armada', SEA: 'Kapal Laut', AIR: 'Pesawat Kargo', LAND: 'Truk Darat' };
+            countEl.textContent = `Menampilkan ${visibleCount} rute (${labelMap[currentTransportFilter] || currentTransportFilter})`;
+        }
     }
 
     function renderWeatherMode() {
