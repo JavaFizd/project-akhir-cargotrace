@@ -58,10 +58,10 @@
                     <p class="text-xs text-slate-400">Menampilkan posisi terkini dan jalur pengiriman khusus milik {{ auth()->user()->company_name ?? auth()->user()->name }}.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5">
-                    <button type="button" onclick="filterCustomerMapMode('ALL')" data-cust-mode="ALL" class="cust-mode-btn rounded-lg bg-amber-500 px-2.5 py-1 text-[11px] font-bold text-zinc-950 transition">Semua ({{ count($mapShipments) }})</button>
-                    <button type="button" onclick="filterCustomerMapMode('SEA')" data-cust-mode="SEA" class="cust-mode-btn rounded-lg border border-slate-400/20 bg-zinc-800/70 px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:text-white transition">🚢 Kapal</button>
-                    <button type="button" onclick="filterCustomerMapMode('AIR')" data-cust-mode="AIR" class="cust-mode-btn rounded-lg border border-slate-400/20 bg-zinc-800/70 px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:text-white transition">✈️ Pesawat</button>
-                    <button type="button" onclick="filterCustomerMapMode('LAND')" data-cust-mode="LAND" class="cust-mode-btn rounded-lg border border-slate-400/20 bg-zinc-800/70 px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:text-white transition">🚛 Truk</button>
+                    <button type="button" onclick="filterCustomerMapMode('ALL')" data-cust-mode="ALL" class="cust-mode-btn rounded-lg bg-zinc-100 px-2.5 py-1 text-[11px] font-bold text-zinc-950 transition">Semua ({{ count($mapShipments) }})</button>
+                    <button type="button" onclick="filterCustomerMapMode('SEA')" data-cust-mode="SEA" class="cust-mode-btn rounded-lg border border-zinc-700 bg-zinc-800/70 px-2.5 py-1 text-[11px] font-semibold text-zinc-300 hover:text-white transition">🚢 Kapal</button>
+                    <button type="button" onclick="filterCustomerMapMode('AIR')" data-cust-mode="AIR" class="cust-mode-btn rounded-lg border border-zinc-700 bg-zinc-800/70 px-2.5 py-1 text-[11px] font-semibold text-zinc-300 hover:text-white transition">✈️ Pesawat</button>
+                    <button type="button" onclick="filterCustomerMapMode('LAND')" data-cust-mode="LAND" class="cust-mode-btn rounded-lg border border-zinc-700 bg-zinc-800/70 px-2.5 py-1 text-[11px] font-semibold text-zinc-300 hover:text-white transition">🚛 Truk</button>
                 </div>
             </div>
             <div class="notranslate overflow-hidden rounded-2xl border border-slate-400/20 shadow-xl">
@@ -315,11 +315,11 @@
         {{-- Admin / Staff Transport Mode Filter Strip --}}
         <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Filter Armada:</span>
-                <button type="button" onclick="filterDashTransportMode('ALL')" data-dash-mode="ALL" class="dash-mode-btn rounded-lg bg-amber-500 px-3 py-1 text-xs font-bold text-zinc-950 transition">Semua</button>
-                <button type="button" onclick="filterDashTransportMode('SEA')" data-dash-mode="SEA" class="dash-mode-btn rounded-lg border border-slate-400/20 bg-zinc-800/70 px-3 py-1 text-xs font-semibold text-slate-300 hover:text-white transition">🚢 Kapal Laut</button>
-                <button type="button" onclick="filterDashTransportMode('AIR')" data-dash-mode="AIR" class="dash-mode-btn rounded-lg border border-slate-400/20 bg-zinc-800/70 px-3 py-1 text-xs font-semibold text-slate-300 hover:text-white transition">✈️ Pesawat Kargo</button>
-                <button type="button" onclick="filterDashTransportMode('LAND')" data-dash-mode="LAND" class="dash-mode-btn rounded-lg border border-slate-400/20 bg-zinc-800/70 px-3 py-1 text-xs font-semibold text-slate-300 hover:text-white transition">🚛 Truk Darat</button>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mr-1">Filter Armada:</span>
+                <button type="button" onclick="filterDashTransportMode('ALL')" data-dash-mode="ALL" class="dash-mode-btn rounded-lg bg-zinc-100 px-3 py-1 text-xs font-bold text-zinc-950 transition">Semua</button>
+                <button type="button" onclick="filterDashTransportMode('SEA')" data-dash-mode="SEA" class="dash-mode-btn rounded-lg border border-zinc-700 bg-zinc-800/70 px-3 py-1 text-xs font-semibold text-zinc-300 hover:text-white transition">🚢 Kapal Laut</button>
+                <button type="button" onclick="filterDashTransportMode('AIR')" data-dash-mode="AIR" class="dash-mode-btn rounded-lg border border-zinc-700 bg-zinc-800/70 px-3 py-1 text-xs font-semibold text-zinc-300 hover:text-white transition">✈️ Pesawat Kargo</button>
+                <button type="button" onclick="filterDashTransportMode('LAND')" data-dash-mode="LAND" class="dash-mode-btn rounded-lg border border-zinc-700 bg-zinc-800/70 px-3 py-1 text-xs font-semibold text-zinc-300 hover:text-white transition">🚛 Truk Darat</button>
             </div>
             <span id="dash-active-route-count" class="text-[11px] font-semibold text-slate-400">Menampilkan semua rute aktif</span>
         </div>
@@ -704,8 +704,8 @@
         document.querySelectorAll('.cust-mode-btn').forEach((btn) => {
             const active = btn.getAttribute('data-cust-mode') === mode;
             btn.className = active
-                ? 'cust-mode-btn rounded-lg bg-amber-500 px-2.5 py-1 text-[11px] font-bold text-zinc-950 transition'
-                : 'cust-mode-btn rounded-lg border border-slate-400/20 bg-zinc-800/70 px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:text-white transition';
+                ? 'cust-mode-btn rounded-lg bg-zinc-100 px-2.5 py-1 text-[11px] font-bold text-zinc-950 transition'
+                : 'cust-mode-btn rounded-lg border border-zinc-700 bg-zinc-800/70 px-2.5 py-1 text-[11px] font-semibold text-zinc-300 hover:text-white transition';
         });
         renderCustomerMapRoutes(mode);
     }
@@ -1083,8 +1083,8 @@
         document.querySelectorAll('.dash-mode-btn').forEach((btn) => {
             const active = btn.getAttribute('data-dash-mode') === mode;
             btn.className = active
-                ? 'dash-mode-btn rounded-lg bg-amber-500 px-3 py-1 text-xs font-bold text-zinc-950 transition'
-                : 'dash-mode-btn rounded-lg border border-slate-400/20 bg-zinc-800/70 px-3 py-1 text-xs font-semibold text-slate-300 hover:text-white transition';
+                ? 'dash-mode-btn rounded-lg bg-zinc-100 px-3 py-1 text-xs font-bold text-zinc-950 transition'
+                : 'dash-mode-btn rounded-lg border border-zinc-700 bg-zinc-800/70 px-3 py-1 text-xs font-semibold text-zinc-300 hover:text-white transition';
         });
         if (currentMapMode === 'monitor' && activeLayerGroup) {
             activeLayerGroup.clearLayers();

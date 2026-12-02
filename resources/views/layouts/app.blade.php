@@ -37,59 +37,55 @@
     <script src="{{ asset('js/cargotrace-globe-engine.js') }}?v={{ @filemtime(public_path('js/cargotrace-globe-engine.js')) ?: time() }}"></script>
     <style>
         /* ==========================================================================
-           Option B: Maritime Charcoal Slate & Industrial Amber (Default Dark Theme)
-           Distinct from generic blue-black AI glassmorphism
+           Soft Black & Soft Gray Professional Enterprise Theme (Default Dark)
            ========================================================================== */
         html.dark body {
-            background-color: #111315 !important;
-            color: #f4f4f5 !important;
+            background-color: #0d0e11 !important;
+            color: #e4e4e7 !important;
         }
         html.dark .ocean-backdrop {
-            background:
-                radial-gradient(circle at 12% 15%, rgba(245, 158, 11, 0.08) 0%, transparent 42%),
-                radial-gradient(circle at 86% 18%, rgba(217, 119, 6, 0.06) 0%, transparent 45%),
-                linear-gradient(165deg, #111315 0%, #171a1e 50%, #1d2126 100%) !important;
+            background: linear-gradient(165deg, #0c0d10 0%, #121418 55%, #17191e 100%) !important;
         }
         html.dark .glass-panel {
-            background: rgba(24, 27, 32, 0.92) !important;
+            background: rgba(20, 22, 27, 0.94) !important;
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(161, 161, 170, 0.16) !important;
-            box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
         }
         html.dark .glass-card {
-            background: rgba(30, 34, 40, 0.88) !important;
-            border: 1px solid rgba(161, 161, 170, 0.14) !important;
-            box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.6) !important;
+            background: rgba(26, 28, 34, 0.90) !important;
+            border: 1px solid rgba(255, 255, 255, 0.07) !important;
+            box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.55) !important;
         }
         html.dark aside#app-sidebar {
-            background: #14171a !important;
-            border-right: 1px solid rgba(161, 161, 170, 0.15) !important;
+            background: #101115 !important;
+            border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
         }
         html.dark header {
-            background: rgba(20, 23, 26, 0.92) !important;
-            border-bottom: 1px solid rgba(161, 161, 170, 0.15) !important;
+            background: rgba(16, 17, 21, 0.94) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
         }
         html.dark .navy-input {
-            background-color: #1c2026 !important;
-            border-color: rgba(161, 161, 170, 0.22) !important;
+            background-color: #181a20 !important;
+            border-color: rgba(255, 255, 255, 0.12) !important;
             color: #f4f4f5 !important;
         }
         html.dark .btn-electric {
-            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
-            color: #111315 !important;
+            background: linear-gradient(135deg, #f4f4f5 0%, #d4d4d8 100%) !important;
+            color: #09090b !important;
             font-weight: 700 !important;
-            box-shadow: 0 6px 18px rgba(245, 158, 11, 0.28) !important;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
         }
         html.dark .btn-electric:hover {
-            filter: brightness(1.08);
+            filter: brightness(1.05);
         }
         html.dark .bg-ocean-950\/65,
         html.dark .bg-ocean-950\/60,
         html.dark .bg-ocean-950\/50,
         html.dark .bg-ocean-850\/75 {
-            background-color: rgba(28, 32, 38, 0.9) !important;
-            border-color: rgba(161, 161, 170, 0.18) !important;
+            background-color: rgba(24, 26, 32, 0.92) !important;
+            border-color: rgba(255, 255, 255, 0.09) !important;
         }
 
         /* ==========================================================================
@@ -240,7 +236,7 @@
             <nav class="flex-1 space-y-5 text-[13px]">
                 <div>
                     <p class="mb-1.5 px-2.5 text-[10px] font-bold uppercase tracking-widest text-slate-400/80">{{ __('cargotrace.section_main') }}</p>
-                    <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 font-medium transition {{ request()->routeIs('dashboard') ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-zinc-950 font-bold shadow-lg shadow-amber-500/20' : 'text-slate-300 hover:bg-zinc-800/70 hover:text-white' }}">
+                    <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 font-medium transition {{ request()->routeIs('dashboard') ? 'bg-zinc-100 text-zinc-950 font-bold shadow-sm' : 'text-zinc-300 hover:bg-zinc-800/70 hover:text-white' }}">
                         <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0v-6a1 1 0 011-1h2a1 1 0 011 1v6" /></svg>
                         <span>{{ __('cargotrace.menu_dashboard') }}</span>
                     </a>
@@ -481,7 +477,7 @@
                         class="flex items-center gap-2.5 rounded-xl border border-slate-400/15 bg-ocean-950/60 px-3 py-1.5 text-left transition hover:border-amber-400/45"
                         title="Profil & Ganti Akun"
                     >
-                        <div class="notranslate flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 text-xs font-bold text-zinc-950">
+                        <div class="notranslate flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-zinc-200 to-zinc-400 text-xs font-bold text-zinc-950">
                             {{ strtoupper(substr($authUser?->name ?? 'FT', 0, 2)) }}
                         </div>
                         <div class="hidden leading-tight sm:block">
