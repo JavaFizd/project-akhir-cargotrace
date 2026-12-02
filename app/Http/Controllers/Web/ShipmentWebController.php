@@ -16,14 +16,18 @@ use App\Models\Shipment;
 use App\Models\ShipmentException;
 use App\Models\TrackingEvent;
 use App\Models\User;
+use App\Services\AuditLogService;
 use App\Services\EtaService;
 use App\Services\ExceptionService;
 use App\Services\MaritimeRouteService;
+use App\Services\NotificationService;
 use App\Services\ShipmentService;
 use App\Services\TrackingService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
+use Throwable;
 
 class ShipmentWebController extends Controller
 {
@@ -349,6 +353,118 @@ class ShipmentWebController extends Controller
         return view('shipments.exceptions', [
             'exceptions' => $query->paginate(15)->withQueryString(),
             'exceptionTypes' => config('cargotrace.exception_types'),
+        ]);
+    }
+
+    /**
+     * Customer online cargo booking request + simulated confirmation email to Customer & Fizd Company Ops.
+     */
+    public function storeBookingRequest(
+        Request $request,
+        NotificationService $notificationService,
+        AuditLogService $auditLogService,
+    ): RedirectResponse {
+        $validated = $request->validate([
+            'cargo_type' => ['required', 'string', 'max:180'],
+            'origin_location_id' => ['required', 'exists:locations,id'],
+            'destination_location_id' => ['required', 'exists:locations,id', 'different:origin_location_id'],
+            'preferred_mode' => ['required', 'in:SEA,AIR,LAND'],
+            'weight_kg' => ['required', 'numeric', 'min:1', 'max:5000000'],
+            'contact_email' => ['required', 'email', 'max:180'],
+            'notes' => ['nullable', 'string', 'max:1000'],
+        ]);
+
+        $user = $request->user();
+        $origin = Location::query()->findOrFail($validated['origin_location_id']);
+        $destination = Location::query()->findOrFail($validated['destination_location_id']);
+        $bookingRef = 'REQ-'.now()->format('Y').'-'.str_pad((string) random_int(1000, 9999), 4, '0', STR_PAD_LEFT);
+
+        $modeLabel = match ($validated['preferred_mode']) {
+            'AIR' => 'Pesawat Kargo (Air Freight)',
+            'LAND' => 'Truk Darat (Land Freight)',
+            default => 'Kapal Kontainer (Sea Freight)',
+        };
+
+        $companyName = $user->company_name ?? $user->name;
+        $emailSubject = "[FizdTrace Booking #{$bookingRef}] Konfirmasi Pesanan Kargo — {$companyName}";
+        $emailBody = "Halo {$user->name} ({$companyName}),\n\n"
+            ."Permintaan pemesanan kargo Anda telah diterima oleh tim operasional Fizd Company.\n\n"
+            ."Rincian Pesanan:\n"
+            ."- Kode Referensi: {$bookingRef}\n"
+            ."- Jenis Muatan: {$validated['cargo_type']}\n"
+            ."- Rute: {$origin->name} ({$origin->code}) -> {$destination->name} ({$destination->code})\n"
+            ."- Moda Pilihan: {$modeLabel}\n"
+            ."- Estimasi Berat: ".number_format((float) $validated['weight_kg'], 0)." kg\n"
+            ."- Catatan: ".($validated['notes'] ?: '-') ."\n\n"
+            ."Tim Staff / Operator Fizd Company akan segera memverifikasi dokumen dan menerbitkan Nomor Resi (CT-2026-xxxx) ke akun Anda.\n\n"
+            ."Salam,\nND. Fizd — Fizd Company (FizdTrace)";
+
+        try {
+            Mail::raw($emailBody, static function ($message) use ($validated, $emailSubject): void {
+                $message->to($validated['contact_email'])
+                    ->cc('operator@cargotrace.id')
+                    ->subject($emailSubject);
+            });
+        } catch (Throwable) {
+            // Simulation continues cleanly even if external SMTP is unconfigured
+        }
+
+        // Notify Customer (in-app)
+        $notificationService->notifyUser(
+            user: $user,
+            type: 'BOOKING_CONFIRMATION',
+            title: "Email Konfirmasi Terkirim ({$bookingRef})",
+            message: "Pesanan {$validated['cargo_type']} ({$origin->code} → {$destination->code}) telah dikirim ke {$validated['contact_email']} & tim Fizd Company.",
+            severity: 'INFO',
+            actionUrl: route('shipments.index'),
+        );
+
+        // Notify Admin & Operators with pre-filled Create Shipment link
+        $staffActionUrl = route('shipments.create', [
+            'customer_id' => $user->id,
+            'cargo_type' => $validated['cargo_type'],
+            'origin_location_id' => $origin->id,
+            'destination_location_id' => $destination->id,
+            'weight_kg' => $validated['weight_kg'],
+        ]);
+
+        User::query()
+            ->whereIn('role', [User::ROLE_ADMIN, User::ROLE_OPERATOR])
+            ->where('is_active', true)
+            ->get()
+            ->each(static function (User $staff) use ($notificationService, $bookingRef, $companyName, $validated, $origin, $destination, $staffActionUrl): void {
+                $notificationService->notifyUser(
+                    user: $staff,
+                    type: 'BOOKING_REQUEST',
+                    title: "Pesanan Baru {$bookingRef} — {$companyName}",
+                    message: "Via Web & Email ({$validated['contact_email']}): {$validated['cargo_type']}, {$origin->code} → {$destination->code}, ".number_format((float) $validated['weight_kg'], 0).' kg.',
+                    severity: 'INFO',
+                    actionUrl: $staffActionUrl,
+                );
+            });
+
+        $auditLogService->record(
+            actor: $user,
+            action: 'BOOKING_REQUESTED',
+            entityType: 'BookingRequest',
+            entityId: null,
+            newValues: [
+                'booking_ref' => $bookingRef,
+                'contact_email' => $validated['contact_email'],
+                'cargo_type' => $validated['cargo_type'],
+                'route' => "{$origin->code} -> {$destination->code}",
+            ],
+            description: "Customer requested cargo booking {$bookingRef} via web & email simulation.",
+        );
+
+        return back()->with('booking_email_preview', [
+            'ref' => $bookingRef,
+            'from' => 'noreply@fizdtrace.local (Fizd Company)',
+            'to' => $validated['contact_email'],
+            'cc' => 'operator@cargotrace.id (Staff Fizd Company)',
+            'subject' => $emailSubject,
+            'body' => $emailBody,
+            'sent_at' => now()->timezone('Asia/Jakarta')->format('d M Y, H:i:s').' WIB',
         ]);
     }
 }

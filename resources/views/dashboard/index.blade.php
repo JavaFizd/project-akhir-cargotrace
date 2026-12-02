@@ -21,7 +21,10 @@
                 </p>
             </div>
             <div class="flex flex-wrap items-center gap-2.5">
-                <a href="{{ route('shipments.index') }}" class="btn-electric text-xs">
+                <button type="button" onclick="document.getElementById('customer-booking-modal').classList.remove('hidden')" class="btn-electric text-xs">
+                    ✉️ Pesan Kargo (Web & Email)
+                </button>
+                <a href="{{ route('shipments.index') }}" class="btn-secondary text-xs">
                     📦 Semua Pengiriman Saya →
                 </a>
                 <a href="{{ route('tracking.history') }}" class="btn-secondary text-xs">
@@ -29,6 +32,28 @@
                 </a>
             </div>
         </div>
+
+        {{-- Simulated Email Sent Preview Card --}}
+        @if ($emailPreview = session('booking_email_preview'))
+            <div class="glass-panel rounded-3xl border border-emerald-400/35 bg-emerald-500/10 p-5">
+                <div class="flex flex-wrap items-start justify-between gap-3 border-b border-emerald-400/20 pb-3">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
+                            ✓ SIMULASI EMAIL TERKIRIM ({{ $emailPreview['ref'] }})
+                        </span>
+                        <h3 class="mt-1.5 text-sm font-bold text-white">{{ $emailPreview['subject'] }}</h3>
+                    </div>
+                    <button type="button" onclick="this.closest('.glass-panel').remove()" class="text-xs font-semibold text-zinc-400 hover:text-white">✕ Tutup</button>
+                </div>
+                <div class="mt-3 grid grid-cols-1 gap-1 text-xs text-zinc-300 sm:grid-cols-2">
+                    <p><span class="text-zinc-400">Dari:</span> <span class="notranslate font-medium text-white">{{ $emailPreview['from'] }}</span></p>
+                    <p><span class="text-zinc-400">Kepada:</span> <span class="notranslate font-medium text-emerald-300">{{ $emailPreview['to'] }}</span></p>
+                    <p><span class="text-zinc-400">CC:</span> <span class="notranslate font-medium text-sky-300">{{ $emailPreview['cc'] }}</span></p>
+                    <p><span class="text-zinc-400">Waktu:</span> <span class="notranslate">{{ $emailPreview['sent_at'] }}</span></p>
+                </div>
+                <pre class="mt-3 whitespace-pre-wrap rounded-xl border border-white/10 bg-black/35 p-3.5 font-sans text-xs leading-relaxed text-zinc-200">{{ $emailPreview['body'] }}</pre>
+            </div>
+        @endif
 
         {{-- Customer KPI Summary --}}
         <div class="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
@@ -153,10 +178,82 @@
                 <div class="glass-panel rounded-3xl p-5">
                     <h3 class="text-sm font-bold text-white">ℹ️ Informasi Layanan Pelanggan</h3>
                     <p class="mt-1.5 text-xs leading-relaxed text-slate-300">
-                        Akun pelanggan hanya menampilkan pengiriman milik perusahaan Anda. Untuk pembaruan jadwal atau perubahan data barang, silakan hubungi staf logistik <strong>Fizd Company</strong>.
+                        Akun pelanggan hanya menampilkan pengiriman milik perusahaan Anda. Klik tombol <strong>Pesan Kargo (Web & Email)</strong> di atas untuk mengajukan pengiriman baru ke tim <strong>Fizd Company</strong>.
                     </p>
                 </div>
             </div>
+        </div>
+    </div>
+
+    {{-- Customer Online Booking Request & Email Simulation Modal --}}
+    <div id="customer-booking-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+        <div class="glass-panel w-full max-w-xl rounded-3xl p-6 max-h-[92vh] overflow-y-auto">
+            <div class="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
+                <div>
+                    <h3 class="text-lg font-bold text-white">✉️ Ajukan Pesanan Kargo (Web & Email)</h3>
+                    <p class="text-xs text-zinc-400">Pesanan dikirim langsung ke sistem Staff & konfirmasi dikirim ke email Anda.</p>
+                </div>
+                <button type="button" onclick="document.getElementById('customer-booking-modal').classList.add('hidden')" class="rounded-lg px-2 py-1 text-zinc-400 hover:bg-white/10 hover:text-white">✕</button>
+            </div>
+
+            <form method="POST" action="{{ route('booking-requests.store') }}" class="space-y-4">
+                @csrf
+                <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                    <div class="sm:col-span-2">
+                        <label class="navy-label">Jenis Muatan / Barang *</label>
+                        <input type="text" name="cargo_type" required placeholder="Contoh: Mesin Produksi CNC / Elektronik 40ft" class="navy-input text-xs">
+                    </div>
+
+                    <div>
+                        <label class="navy-label">Lokasi / Pelabuhan Asal *</label>
+                        <select name="origin_location_id" required class="navy-input text-xs">
+                            <option value="">-- Pilih Asal --</option>
+                            @foreach (($bookingLocations ?? collect()) as $loc)
+                                <option value="{{ $loc->id }}">[{{ $loc->code }}] {{ $loc->name }} ({{ $loc->country_name }})</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="navy-label">Lokasi / Pelabuhan Tujuan *</label>
+                        <select name="destination_location_id" required class="navy-input text-xs">
+                            <option value="">-- Pilih Tujuan --</option>
+                            @foreach (($bookingLocations ?? collect()) as $loc)
+                                <option value="{{ $loc->id }}">[{{ $loc->code }}] {{ $loc->name }} ({{ $loc->country_name }})</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="navy-label">Moda Pengiriman *</label>
+                        <select name="preferred_mode" required class="navy-input text-xs">
+                            <option value="SEA">🚢 Kapal Kontainer (Laut)</option>
+                            <option value="AIR">✈️ Pesawat Kargo (Udara)</option>
+                            <option value="LAND">🚛 Truk Kontainer (Darat)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="navy-label">Estimasi Berat (kg) *</label>
+                        <input type="number" name="weight_kg" required min="1" value="12000" class="navy-input text-xs">
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label class="navy-label">Email Konfirmasi Pelanggan *</label>
+                        <input type="email" name="contact_email" required value="{{ auth()->user()->email }}" class="navy-input notranslate text-xs">
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label class="navy-label">Catatan / Instruksi Khusus</label>
+                        <textarea name="notes" rows="2" placeholder="Contoh: Butuh kontainer berpendingin (-18°C) atau penjemputan dari gudang." class="navy-input text-xs"></textarea>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-2.5 pt-2">
+                    <button type="button" onclick="document.getElementById('customer-booking-modal').classList.add('hidden')" class="btn-secondary text-xs">Batal</button>
+                    <button type="submit" class="btn-electric text-xs">Kirim Pesanan & Simulasi Email →</button>
+                </div>
+            </form>
         </div>
     </div>
 @else

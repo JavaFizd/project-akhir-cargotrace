@@ -23,6 +23,7 @@ Route::middleware('auth')->group(function (): void {
 
     // Shipments & Tracking
     Route::get('/shipments', [ShipmentWebController::class, 'index'])->name('shipments.index');
+    Route::post('/booking-requests', [ShipmentWebController::class, 'storeBookingRequest'])->name('booking-requests.store');
 
     Route::middleware('role:ADMIN,OPERATOR')->group(function (): void {
         Route::get('/shipments/create', [ShipmentWebController::class, 'create'])->name('shipments.create');
