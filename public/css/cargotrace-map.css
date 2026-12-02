@@ -963,7 +963,7 @@ html.light .ct-fs-close-btn {
    9. GPU-Accelerated Smooth Zoom & Seamless Dark Coastline Tiles
    ========================================================================== */
 .cargotrace-map .leaflet-zoom-anim .leaflet-zoom-animated {
-    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1) !important;
     will-change: transform;
 }
 

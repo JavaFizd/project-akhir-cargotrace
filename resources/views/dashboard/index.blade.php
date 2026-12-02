@@ -670,6 +670,15 @@
                         <a href="${SHIPMENT_BASE_URL}/${ship.id}" class="inline-block pt-1 text-amber-400 font-bold hover:underline">Lihat Detail & Timeline →</a>
                     </div>
                 `);
+
+                if (typeof window.animateCargoMarker === 'function' && Array.isArray(ship.waypoints)) {
+                    window.animateCargoMarker(custMap, marker, ship.waypoints, {
+                        status: status,
+                        mode: mode,
+                        isDelayed: isDelayed,
+                        seed: ship.id,
+                    });
+                }
             }
         });
     });
@@ -1063,6 +1072,15 @@
                         isBenchmark: Boolean(ship.is_demo_benchmark),
                     }),
                 }).addTo(activeLayerGroup);
+
+                if (typeof window.animateCargoMarker === 'function' && Array.isArray(ship.waypoints)) {
+                    window.animateCargoMarker(dashMap, marker, ship.waypoints, {
+                        status: status,
+                        mode: mode,
+                        isDelayed: isDelayed,
+                        seed: ship.id,
+                    });
+                }
 
                 marker.bindPopup(`
                     <div class="notranslate space-y-2 p-1 min-w-[245px]">

@@ -8,35 +8,36 @@
 
     const EMPTY_TILE = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=';
 
-    // 1. High-Reliability Global Tile Basemaps (100% Free, Zero Watermark, Zero Coastal Tile Bugs)
+    // 1. High-Reliability Global Tile Basemaps (Verified Google Maps + Esri Ocean, Zero Watermark)
     window.CargoTraceBasemaps = {
         esriDark: {
-            name: 'Dark Tactical (Seamless Coastlines & Streets)',
+            name: 'Dark Tactical (Google Maps Dark)',
             shortName: '🌑 Gelap',
             darkFilter: true,
-            url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+            url: 'https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
             options: {
-                subdomains: ['a', 'b', 'c'],
-                maxZoom: 19,
-                maxNativeZoom: 19,
-                keepBuffer: 4,
-                updateWhenZooming: false,
+                subdomains: ['0', '1', '2', '3'],
+                maxZoom: 20,
+                maxNativeZoom: 20,
+                keepBuffer: 6,
+                updateWhenZooming: true,
                 errorTileUrl: EMPTY_TILE,
-                attribution: '&copy; OpenStreetMap contributors',
+                attribution: '&copy; Google Maps',
             },
         },
         esriStreet: {
-            name: 'Peta Tata Kota & Jalan Raya (Esri Street)',
+            name: 'Peta Jalan & Tata Kota (Google Maps)',
             shortName: '🗺️ Terang',
             darkFilter: false,
-            url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+            url: 'https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
             options: {
-                maxZoom: 19,
-                maxNativeZoom: 17,
-                keepBuffer: 4,
-                updateWhenZooming: false,
+                subdomains: ['0', '1', '2', '3'],
+                maxZoom: 20,
+                maxNativeZoom: 20,
+                keepBuffer: 6,
+                updateWhenZooming: true,
                 errorTileUrl: EMPTY_TILE,
-                attribution: '&copy; Esri, HERE, Garmin, OpenStreetMap',
+                attribution: '&copy; Google Maps',
             },
         },
         satelliteHybrid: {
@@ -75,18 +76,18 @@
             ],
         },
         osm: {
-            name: 'Peta Jalan & Bangunan (OpenStreetMap)',
-            shortName: '🏘️ OSM',
+            name: 'Peta Kontur & Wilayah (Google Terrain)',
+            shortName: '⛰️ Terrain',
             darkFilter: false,
-            url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+            url: 'https://mt{s}.google.com/vt/lyrs=p&x={x}&y={y}&z={z}',
             options: {
-                maxZoom: 19,
-                maxNativeZoom: 19,
-                subdomains: ['a', 'b', 'c'],
-                keepBuffer: 4,
-                updateWhenZooming: false,
+                subdomains: ['0', '1', '2', '3'],
+                maxZoom: 20,
+                maxNativeZoom: 20,
+                keepBuffer: 6,
+                updateWhenZooming: true,
                 errorTileUrl: EMPTY_TILE,
-                attribution: '&copy; OpenStreetMap contributors',
+                attribution: '&copy; Google Maps Terrain',
             },
         },
     };
@@ -280,10 +281,10 @@
             worldCopyJump: false,
             zoomControl: false,
             scrollWheelZoom: true,
-            wheelPxPerZoomLevel: 110,
-            wheelDebounceTime: 16,
+            wheelPxPerZoomLevel: 55,
+            wheelDebounceTime: 10,
             zoomDelta: 0.75,
-            zoomSnap: 0,
+            zoomSnap: 0.25,
             zoomAnimation: true,
             zoomAnimationThreshold: 8,
             fadeAnimation: true,
@@ -293,8 +294,8 @@
             dragging: true,
             touchZoom: true,
             inertia: true,
-            inertiaDeceleration: 2400,
-            inertiaMaxSpeed: 2000,
+            inertiaDeceleration: 2200,
+            inertiaMaxSpeed: 2200,
             easeLinearity: 0.2,
         });
 
@@ -514,5 +515,78 @@
                 instance.setBasemap('esriDark');
             }
         });
+    };
+
+    /**
+     * Smoothly animate a cargo marker along its route waypoints in real-time.
+     * Pauses automatically if popup is open or marker is removed from map.
+     */
+    window.animateCargoMarker = function (map, marker, waypoints, options) {
+        if (!map || !marker || !Array.isArray(waypoints) || waypoints.length < 2) return;
+        options = options || {};
+        const status = (options.status || 'IN_TRANSIT').toUpperCase();
+        if (status === 'DELIVERED') return;
+
+        const mode = (options.mode || 'SEA').toUpperCase();
+        const isDelayed = Boolean(options.isDelayed);
+        const seed = Number(options.seed || 1);
+
+        // Precompute cumulative segment lengths for constant-speed interpolation
+        const pts = waypoints.map((w) => [Number(w.lat), Number(w.lng)]);
+        const segLens = [];
+        let totalLen = 0;
+        for (let i = 0; i < pts.length - 1; i++) {
+            const dLat = pts[i + 1][0] - pts[i][0];
+            const dLng = pts[i + 1][1] - pts[i][1];
+            const len = Math.sqrt(dLat * dLat + dLng * dLng);
+            segLens.push(len);
+            totalLen += len;
+        }
+        if (totalLen <= 0.0001) return;
+
+        // Progress speed per second (fraction of total route)
+        let speedPerSec = 0.008; // Sea steady
+        if (mode === 'AIR' || mode === 'PLANE' || mode === 'FLIGHT') {
+            speedPerSec = 0.022; // Air faster
+        } else if (mode === 'LAND' || mode === 'TRUCK') {
+            speedPerSec = 0.015; // Truck medium
+        }
+        if (isDelayed) {
+            speedPerSec *= 0.45; // Delayed moves slower
+        }
+
+        // Start at staggered progress along the route based on shipment id
+        let progress = ((seed * 0.23) % 0.78) + 0.08;
+        let lastTime = performance.now();
+
+        function step(now) {
+            if (!map.hasLayer(marker)) return; // Stop cleanly if layer cleared
+
+            const dt = Math.min(0.1, (now - lastTime) / 1000);
+            lastTime = now;
+
+            if (!marker.isPopupOpen()) {
+                progress += speedPerSec * dt;
+                if (progress > 0.98) progress = 0.02;
+
+                const targetDist = progress * totalLen;
+                let acc = 0;
+                for (let i = 0; i < segLens.length; i++) {
+                    const seg = segLens[i];
+                    if (acc + seg >= targetDist || i === segLens.length - 1) {
+                        const localT = seg > 0 ? Math.max(0, Math.min(1, (targetDist - acc) / seg)) : 0;
+                        const lat = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * localT;
+                        const lng = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * localT;
+                        marker.setLatLng([lat, lng]);
+                        break;
+                    }
+                    acc += seg;
+                }
+            }
+
+            requestAnimationFrame(step);
+        }
+
+        requestAnimationFrame(step);
     };
 })();

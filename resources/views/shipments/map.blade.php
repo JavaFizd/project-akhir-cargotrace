@@ -280,6 +280,15 @@
                 `)
                 .addTo(corridorMap);
                 elements.push(marker);
+
+                if (typeof window.animateCargoMarker === 'function' && Array.isArray(route.waypoints)) {
+                    window.animateCargoMarker(corridorMap, marker, route.waypoints, {
+                        status: status,
+                        mode: mode,
+                        isDelayed: isDelayed,
+                        seed: route.id,
+                    });
+                }
             }
 
             routeLayers[route.id] = {
