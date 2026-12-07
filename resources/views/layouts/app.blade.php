@@ -6,10 +6,10 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'FizdTrack') — Global Logistics & Risk Intelligence</title>
     
-    {{-- Instant Theme Initialization: Default to Soft Cream, White & Soft Gray --}}
+    {{-- Instant Theme Initialization: Default to 4-Color Gold, Soft Gray, Cream & White --}}
     <script>
         (function() {
-            var savedTheme = localStorage.getItem('cargotrace_theme_v2');
+            var savedTheme = localStorage.getItem('cargotrace_theme_v3');
             if (savedTheme === 'dark') {
                 document.documentElement.classList.add('dark');
                 document.documentElement.classList.remove('light');
@@ -229,7 +229,8 @@
             color: #475569 !important;
         }
         html.light .cargotrace-basemap-btn.active {
-            background: #0284c7 !important;
+            background: #464340 !important;
+            border: 1px solid #C69E68 !important;
             color: #ffffff !important;
         }
     </style>
@@ -261,9 +262,9 @@
         $openExceptionsBadge = $excQuery->count();
     }
     $roleBadgeColor = match ($authUser?->role) {
-        'ADMIN' => 'border-sky-400/40 bg-sky-500/20 text-sky-300',
-        'OPERATOR' => 'border-amber-400/40 bg-amber-500/20 text-amber-300',
-        default => 'border-emerald-400/40 bg-emerald-500/20 text-emerald-300',
+        'ADMIN' => 'border-[#C69E68] bg-[#464340] text-[#FAF7F0]',
+        'OPERATOR' => 'border-[#C69E68] bg-[#F4EEE3] text-[#3E3C3A]',
+        default => 'border-[#C69E68] bg-white text-[#8B6735]',
     };
     $roleLabel = match ($authUser?->role) {
         'ADMIN' => 'Administrator',
@@ -648,7 +649,7 @@
             document.documentElement.classList.add('dark');
             document.documentElement.classList.remove('light');
         }
-        localStorage.setItem('cargotrace_theme_v2', newTheme);
+        localStorage.setItem('cargotrace_theme_v3', newTheme);
         updateThemeToggleUI(newTheme);
 
         // Switch all active 2D Leaflet maps basemaps

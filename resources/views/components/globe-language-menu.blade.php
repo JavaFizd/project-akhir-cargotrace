@@ -1,4 +1,4 @@
-@props(['align' => 'right', 'idPrefix' => 'nav', 'variant' => 'default'])
+@props(['align' => 'right', 'idPrefix' => 'nav', 'variant' => 'default', 'tone' => 'dark'])
 
 @php
     $currentLocale = app()->getLocale();
@@ -36,7 +36,7 @@
             type="button"
             data-dropdown-toggle="{{ $panelId }}"
             title="Select Language / Pilih Bahasa ({{ strtoupper($currentLocale) }})"
-            class="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-transparent bg-transparent text-white/90 transition hover:border-white/25 hover:bg-white/[0.08] hover:text-sky-300"
+            class="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-transparent bg-transparent transition {{ $tone === 'light' ? 'text-[#3E3C3A] hover:border-[#C69E68]/50 hover:bg-white/60 hover:text-[#B58D56]' : 'text-white/90 hover:border-white/25 hover:bg-white/[0.08] hover:text-sky-300' }}"
         >
             <svg class="h-[22px] w-[22px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z" />
