@@ -49,6 +49,6 @@ RUN mkdir -p storage/framework/sessions storage/framework/views storage/framewor
     && chown -R www-data:www-data storage bootstrap/cache \
     && chmod +x /var/www/html/docker/entrypoint.sh
 
-EXPOSE 10000
+EXPOSE 8080
 
 ENTRYPOINT ["/var/www/html/docker/entrypoint.sh"]

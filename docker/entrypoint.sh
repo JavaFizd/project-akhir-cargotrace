@@ -1,11 +1,22 @@
 #!/usr/bin/env bash
 
-PORT="${PORT:-10000}"
-echo "[FizdTrack] Booting container on PORT=${PORT}..."
+PORT="${PORT:-8080}"
+echo "[FizdTrack] Booting container on PORT=${PORT} (plus 8080 & 10000)..."
 
-# Bind Apache dynamically to Railway / Render $PORT
-sed -ri "s/Listen [0-9]+/Listen ${PORT}/g" /etc/apache2/ports.conf
-sed -ri "s/<VirtualHost \*:[0-9]+>/<VirtualHost *:${PORT}>/g" /etc/apache2/sites-available/000-default.conf
+# Bind Apache to Railway/Render $PORT as well as 8080 and 10000 simultaneously
+{
+    echo "Listen 8080"
+    echo "Listen 10000"
+    if [ "${PORT}" != "8080" ] && [ "${PORT}" != "10000" ]; then
+        echo "Listen ${PORT}"
+    fi
+} > /etc/apache2/ports.conf
+
+VHOST_PORTS="*:8080 *:10000"
+if [ "${PORT}" != "8080" ] && [ "${PORT}" != "10000" ]; then
+    VHOST_PORTS="${VHOST_PORTS} *:${PORT}"
+fi
+sed -ri "s/<VirtualHost [^>]+>/<VirtualHost ${VHOST_PORTS}>/g" /etc/apache2/sites-available/000-default.conf
 
 # Sensible production defaults so minimal env setup is required
 export APP_NAME="${APP_NAME:-FizdTrack}"
