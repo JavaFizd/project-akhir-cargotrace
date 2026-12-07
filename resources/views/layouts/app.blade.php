@@ -108,12 +108,25 @@
             box-shadow: 0 3px 10px -3px rgba(43, 46, 53, 0.07) !important;
         }
         html.light aside#app-sidebar {
-            background: #dcdfe5 !important;
-            border-right: 1px solid #c4c9d2 !important;
+            background: #EAE4D7 !important;
+            border-right: 1px solid #D6CBB8 !important;
+        }
+        html.light aside#app-sidebar a.bg-\[\#2f3238\],
+        html.light aside#app-sidebar a.bg-sky-500\/20 {
+            background: #464340 !important;
+            color: #FAF7F0 !important;
+            border-color: #C69E68 !important;
+            border-left: 3px solid #C69E68 !important;
+            box-shadow: 0 4px 12px rgba(62, 60, 58, 0.14) !important;
+        }
+        html.light aside#app-sidebar a.bg-sky-500\/20 *,
+        html.light aside#app-sidebar a.bg-\[\#2f3238\] * {
+            color: #FAF7F0 !important;
         }
         html.light header {
             background: rgba(255, 255, 255, 0.96) !important;
-            border-bottom: 1px solid #cfd3da !important;
+            border-bottom: 1px solid #DFD4C1 !important;
+            box-shadow: inset 0 2px 0 #C69E68 !important;
             z-index: 40 !important;
         }
         html.light .text-rose-200 {
@@ -121,25 +134,26 @@
         }
         html.light .navy-input {
             background-color: #ffffff !important;
-            border-color: #c8ccd4 !important;
-            color: #2b2e35 !important;
+            border-color: #DFD4C1 !important;
+            color: #3E3C3A !important;
         }
         html.light .navy-input::placeholder {
-            color: #828792 !important;
+            color: #8E887F !important;
         }
         html.light .btn-electric {
-            background: linear-gradient(135deg, #434852 0%, #31353d 100%) !important;
+            background: linear-gradient(135deg, #DFC59D 0%, #C69E68 55%, #B38952 100%) !important;
             color: #ffffff !important;
             font-weight: 700 !important;
-            box-shadow: 0 4px 12px rgba(49, 53, 61, 0.22) !important;
+            box-shadow: 0 4px 14px rgba(179, 137, 82, 0.28) !important;
         }
         html.light .btn-secondary {
-            background: #f4efe4 !important;
-            border-color: #d6cfc0 !important;
-            color: #31353d !important;
+            background: #FAF7F0 !important;
+            border-color: #DFD4C1 !important;
+            color: #3E3C3A !important;
         }
         html.light .btn-secondary:hover {
-            background: #e8e1d2 !important;
+            background: #EFE7D8 !important;
+            border-color: #C69E68 !important;
         }
         html.light .text-slate-100,
         html.light .text-zinc-100,

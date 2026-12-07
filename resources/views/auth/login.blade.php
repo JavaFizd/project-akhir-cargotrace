@@ -24,78 +24,143 @@
         };
     </script>
     <style>
+        .login-feature-tile {
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(214, 198, 173, 0.72);
+            box-shadow: 0 10px 26px rgba(62, 60, 58, 0.06);
+            backdrop-filter: blur(8px);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .login-feature-tile:hover {
+            transform: translateY(-2px);
+            border-color: #C69E68;
+            box-shadow: 0 14px 30px rgba(181, 141, 86, 0.14);
+        }
         .login-cream-card {
-            background: rgba(243, 237, 224, 0.96) !important;
-            border: 1px solid #d5d8de !important;
-            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45) !important;
-            color: #2b2e35 !important;
+            background: rgba(250, 247, 240, 0.96) !important;
+            border: 1px solid #E5DAC7 !important;
+            box-shadow: 0 24px 60px rgba(62, 60, 58, 0.14) !important;
+            color: #3E3C3A !important;
         }
         .login-cream-card h2,
         .login-cream-card .text-white {
-            color: #23262c !important;
+            color: #3E3C3A !important;
         }
         .login-cream-card .text-zinc-300\/90,
         .login-cream-card .text-slate-300\/85,
         .login-cream-card .text-slate-200\/90,
         .login-cream-card .text-slate-200\/85,
         .login-cream-card .text-slate-100 {
-            color: #4f545f !important;
+            color: #635E57 !important;
         }
         .login-cream-card .login-glass-input {
-            background: #ffffff !important;
-            border: 1px solid #c9cdd6 !important;
-            color: #23262c !important;
+            width: 100%;
+            border-radius: 0.65rem;
+            padding-top: 0.68rem;
+            padding-bottom: 0.68rem;
+            font-size: 0.875rem;
+            background: #FFFFFF !important;
+            border: 1px solid #DFD6C7 !important;
+            color: #3E3C3A !important;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .login-cream-card .login-glass-input:focus {
+            outline: none;
+            border-color: #C69E68 !important;
+            box-shadow: 0 0 0 3px rgba(198, 158, 104, 0.2) !important;
         }
         .login-cream-card .login-glass-input::placeholder {
-            color: #8b909a !important;
+            color: #928B80 !important;
         }
         .login-cream-card .role-card {
-            background: #ffffff !important;
-            border-color: #cfd3da !important;
+            background: #FFFFFF !important;
+            border-color: #E2D9C8 !important;
+        }
+        .login-cream-card .role-card:hover {
+            border-color: #C69E68 !important;
+            background: #FCF9F4 !important;
         }
         .login-cream-card .role-card.role-active {
-            background: #434852 !important;
-            border-color: #31353d !important;
-            box-shadow: 0 8px 18px rgba(49, 53, 61, 0.22) !important;
+            background: #464340 !important;
+            border-color: #3E3C3A !important;
+            box-shadow: 0 8px 18px rgba(62, 60, 58, 0.22) !important;
         }
         .login-cream-card .role-card.role-active span,
         .login-cream-card .role-card.role-active svg {
-            color: #ffffff !important;
+            color: #FFFFFF !important;
+        }
+        .login-gold-btn {
+            background: linear-gradient(90deg, #DFC59D 0%, #C69E68 52%, #B38952 100%);
+            color: #FFFFFF;
+            box-shadow: 0 10px 24px rgba(179, 137, 82, 0.34);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+        }
+        .login-gold-btn:hover {
+            filter: brightness(1.03);
+            transform: translateY(-1px);
+            box-shadow: 0 12px 28px rgba(179, 137, 82, 0.42);
         }
     </style>
 </head>
-<body class="relative min-h-screen overflow-x-hidden bg-[#0c0d10] text-zinc-100 antialiased">
-    {{-- Full-Bleed Architectural Soft Gray & Warm Cream Port Cover (Zero Sunset, Zero Blue) --}}
-    <div class="fixed inset-0 z-0 overflow-hidden bg-[#ebe2d0]">
+<body class="relative min-h-screen overflow-x-hidden bg-[#F4EEE3] text-[#3E3C3A] antialiased">
+    {{-- Bright Cream, White, Soft Gray & Champagne Gold Architectural Logistics Cover --}}
+    <div class="fixed inset-0 z-0 overflow-hidden bg-[#F4EEE3]">
         <img
             src="{{ asset('images/hero-port.jpg') }}?v={{ @filemtime(public_path('images/hero-port.jpg')) ?: 1 }}"
             alt="FizdTrack Global Maritime Terminal"
-            class="h-full w-full object-cover object-center opacity-100"
-            style="filter: grayscale(0.88) contrast(1.06) brightness(0.94);"
+            class="h-full w-full object-cover object-center"
+            style="filter: grayscale(0.92) brightness(1.32) contrast(0.90); opacity: 0.46;"
         >
-        {{-- High-contrast Soft Charcoal Gray & Cream scrim so left text is crisp while keeping right side airy --}}
-        <div class="absolute inset-0 bg-gradient-to-r from-[#202328]/88 via-[#2b2f36]/55 to-[#ebe2d0]/30"></div>
-        <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#202328]/80 to-transparent"></div>
-        <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#202328]/60 to-transparent"></div>
+        {{-- Soft Cream-White Sky & Left-side Readability Wash --}}
+        <div class="absolute inset-0 bg-gradient-to-r from-[#F7F3EB]/92 via-[#F5EFE4]/70 to-[#FAF7F0]/45"></div>
+        <div class="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#FAF7F0]/90 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#F4EEE3]/90 to-transparent"></div>
+
+        {{-- Sweeping Champagne-Gold Architectural Corner Ribbons --}}
+        <svg class="pointer-events-none absolute -left-16 -top-10 h-64 w-[520px] opacity-85" viewBox="0 0 520 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="topGoldRibbon" x1="0" y1="0" x2="500" y2="180" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#D4B282" />
+                    <stop offset="55%" stop-color="#E8D7BC" />
+                    <stop offset="100%" stop-color="#C69E68" stop-opacity="0.15" />
+                </linearGradient>
+            </defs>
+            <path d="M-20 195C95 168 205 110 315 0H218C138 78 65 126 -20 148V195Z" fill="url(#topGoldRibbon)" />
+            <path d="M-20 148C65 126 138 78 218 0H0V148H-20Z" fill="#FAF7F0" fill-opacity="0.72" />
+        </svg>
+
+        <svg class="pointer-events-none absolute -bottom-8 -right-10 h-44 w-[540px] opacity-90" viewBox="0 0 540 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="bottomGoldRibbon" x1="40" y1="170" x2="540" y2="20" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#E6D2B2" stop-opacity="0.2" />
+                    <stop offset="50%" stop-color="#C69E68" />
+                    <stop offset="100%" stop-color="#B0864F" />
+                </linearGradient>
+            </defs>
+            <path d="M40 180C220 145 385 92 540 18V56C392 122 230 165 75 180H40Z" fill="url(#bottomGoldRibbon)" />
+            <path d="M125 180C275 152 415 108 540 56V180H125Z" fill="#FAF7F0" fill-opacity="0.88" />
+        </svg>
     </div>
 
     <div class="relative z-10 mx-auto flex min-h-screen max-w-[1360px] flex-col justify-between px-5 py-4 sm:px-8 lg:px-12">
         {{-- Top Header Bar --}}
         <header class="flex flex-wrap items-center justify-between gap-4">
             <a href="{{ route('login') }}" class="group inline-flex items-center transition hover:opacity-95">
-                <x-brand-logo size="md" :subtitle="__('cargotrace.app_tagline')" />
+                <x-brand-logo size="md" tone="light" :subtitle="__('cargotrace.app_tagline')" />
             </a>
 
             <div class="flex items-center gap-4 sm:gap-5">
-                <nav class="hidden items-center gap-3 text-[13px] font-medium text-[#f5efe2] sm:flex">
+                <nav class="hidden items-center gap-3 text-[13px] font-semibold text-[#4A4744] sm:flex">
                     <span>{{ __('cargotrace.nav_track') }}</span>
-                    <span class="text-[#d6b484]">•</span>
+                    <span class="text-[#C69E68]">•</span>
                     <span>{{ __('cargotrace.nav_monitor') }}</span>
-                    <span class="text-[#d6b484]">•</span>
+                    <span class="text-[#C69E68]">•</span>
                     <span>{{ __('cargotrace.nav_optimize') }}</span>
                 </nav>
 
-                <x-globe-language-menu idPrefix="login" align="right" variant="minimal" />
+                <div class="rounded-full bg-[#3E3C3A]/90 px-1 py-0.5 shadow-sm">
+                    <x-globe-language-menu idPrefix="login" align="right" variant="minimal" />
+                </div>
             </div>
         </header>
 
@@ -103,54 +168,54 @@
         <main class="my-auto grid grid-cols-1 items-center gap-8 py-4 lg:grid-cols-12 lg:gap-10">
             {{-- Left Hero Showcase (Lifted cleanly above ship & truck without inflating viewport height) --}}
             <section class="lg:col-span-7 lg:-mt-16 space-y-4">
-                <div class="inline-flex items-center gap-2.5 rounded-full border border-[#e5d9c3]/30 bg-[#25282e]/85 px-3.5 py-1.5 backdrop-blur-md">
+                <div class="inline-flex items-center gap-2.5 rounded-full border border-[#DFD5C3] bg-white/90 px-3.5 py-1.5 shadow-sm backdrop-blur-md">
                     <span class="relative flex h-2.5 w-2.5">
-                        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
-                        <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+                        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#C69E68] opacity-75"></span>
+                        <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#B58D56]"></span>
                     </span>
-                    <span class="text-xs font-medium tracking-wide text-[#faf7f0]">{{ __('cargotrace.hero_badge') }}</span>
+                    <span class="text-xs font-semibold tracking-wide text-[#3E3C3A]">{{ __('cargotrace.hero_badge') }}</span>
                 </div>
 
-                <h1 class="text-4xl font-extrabold leading-[1.12] tracking-tight text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.65)] sm:text-[46px] xl:text-[50px]">
+                <h1 class="text-4xl font-extrabold leading-[1.12] tracking-tight text-[#3E3C3A] sm:text-[46px] xl:text-[50px]">
                     {{ __('cargotrace.hero_title_1') }}<br>
                     {{ __('cargotrace.hero_title_2_pre') }}
-                    <span class="bg-gradient-to-r from-[#FAF7F0] via-[#E5D3B3] to-[#C8A97E] bg-clip-text text-transparent font-extrabold">
+                    <span class="bg-gradient-to-r from-[#C69E68] via-[#B58D56] to-[#98713C] bg-clip-text text-transparent font-extrabold">
                         {{ __('cargotrace.hero_title_2_accent') }}
                     </span>
                     {{ __('cargotrace.hero_title_2_post') }}
                 </h1>
 
-                <p class="max-w-[445px] text-[15px] leading-relaxed text-slate-200/95 drop-shadow-[0_1px_12px_rgba(0,0,0,0.65)] sm:text-base">
+                <p class="max-w-[445px] text-[15px] leading-relaxed text-[#5A554E] sm:text-base">
                     {{ __('cargotrace.hero_subtitle') }}
                 </p>
 
                 <div class="grid max-w-[496px] grid-cols-2 gap-3 pt-1 sm:grid-cols-4">
                     <div class="login-feature-tile flex min-h-[104px] flex-col items-center justify-center rounded-xl px-2.5 py-3.5 text-center">
-                        <svg class="mb-2 h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65">
+                        <svg class="mb-2 h-6 w-6 text-[#B58D56]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l1.8-6.3A2 2 0 016.7 9.3h10.6a2 2 0 011.9 1.4L21 17M4 17h16M7 9.3V5h10v4.3M4 20c2 1 4 1 6 0s4-1 6 0 4 1 4 0" />
                         </svg>
-                        <span class="text-[11px] font-medium leading-tight text-slate-100">{{ __('cargotrace.pill_tracking') }}</span>
+                        <span class="text-[11px] font-semibold leading-tight text-[#3E3C3A]">{{ __('cargotrace.pill_tracking') }}</span>
                     </div>
 
                     <div class="login-feature-tile flex min-h-[104px] flex-col items-center justify-center rounded-xl px-2.5 py-3.5 text-center">
-                        <svg class="mb-2 h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65">
+                        <svg class="mb-2 h-6 w-6 text-[#B58D56]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16v-3m4 3v-5m4 5v-4m4 4V9M6 10l4-3 3 2 6-5m0 0h-3.5m3.5 0V7" />
                         </svg>
-                        <span class="text-[11px] font-medium leading-tight text-slate-100">{{ __('cargotrace.pill_market') }}</span>
+                        <span class="text-[11px] font-semibold leading-tight text-[#3E3C3A]">{{ __('cargotrace.pill_market') }}</span>
                     </div>
 
                     <div class="login-feature-tile flex min-h-[104px] flex-col items-center justify-center rounded-xl px-2.5 py-3.5 text-center">
-                        <svg class="mb-2 h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65">
+                        <svg class="mb-2 h-6 w-6 text-[#B58D56]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M7 15a4 4 0 01-.4-7.98A5 5 0 0116.5 8a3.5 3.5 0 01.5 6.96M9 19l-1 2m4-2l-1 2m4-2l-1 2" />
                         </svg>
-                        <span class="text-[11px] font-medium leading-tight text-slate-100">{{ __('cargotrace.pill_weather') }}</span>
+                        <span class="text-[11px] font-semibold leading-tight text-[#3E3C3A]">{{ __('cargotrace.pill_weather') }}</span>
                     </div>
 
                     <div class="login-feature-tile flex min-h-[104px] flex-col items-center justify-center rounded-xl px-2.5 py-3.5 text-center">
-                        <svg class="mb-2 h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65">
+                        <svg class="mb-2 h-6 w-6 text-[#B58D56]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3zm-2.5 9l1.8 1.8 3.7-3.8" />
                         </svg>
-                        <span class="text-[11px] font-medium leading-tight text-slate-100">{{ __('cargotrace.pill_risk') }}</span>
+                        <span class="text-[11px] font-semibold leading-tight text-[#3E3C3A]">{{ __('cargotrace.pill_risk') }}</span>
                     </div>
                 </div>
             </section>
@@ -159,10 +224,10 @@
             <section class="lg:col-span-5">
                 <div class="login-cream-card mx-auto w-full max-w-[425px] rounded-[20px] px-7 py-8 sm:px-9 sm:py-9 lg:ml-auto lg:mr-0">
                     <div class="mb-6 flex flex-col items-center text-center">
-                        <x-brand-logo size="lg" :subtitle="__('cargotrace.app_system')" />
+                        <x-brand-logo size="lg" tone="light" :subtitle="__('cargotrace.app_system')" />
 
-                        <h2 class="mt-5 text-[26px] font-bold tracking-tight text-white">{{ __('cargotrace.welcome_back') }}</h2>
-                        <p class="mt-1 text-[13px] text-zinc-300/90">{{ __('cargotrace.sign_in_prompt') }}</p>
+                        <h2 class="mt-5 text-[26px] font-bold tracking-tight text-[#3E3C3A]">{{ __('cargotrace.welcome_back') }}</h2>
+                        <p class="mt-1 text-[13px] text-[#635E57]">{{ __('cargotrace.sign_in_prompt') }}</p>
                     </div>
 
                     @if ($errors->any())
@@ -188,7 +253,7 @@
                             title="Company Administrator Portal"
                             class="role-card role-active relative flex min-h-[76px] flex-col items-center justify-center rounded-xl border px-2 py-2.5 text-center transition"
                         >
-                            <span class="role-check absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#2f3238] text-[#faf7f0] border border-[#faf7f0] shadow-md">
+                            <span class="role-check absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#C69E68] text-white border border-white shadow-md">
                                 <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                                 </svg>
@@ -209,7 +274,7 @@
                             title="Logistics Operator (Staff)"
                             class="role-card relative flex min-h-[76px] flex-col items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-2 py-2.5 text-center transition hover:border-sky-400/50 hover:bg-white/[0.08]"
                         >
-                            <span class="role-check hidden absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-zinc-100 text-zinc-950 shadow-md">
+                            <span class="role-check hidden absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#C69E68] text-white border border-white shadow-md">
                                 <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                                 </svg>
@@ -229,7 +294,7 @@
                             title="Customer (Importer Portal)"
                             class="role-card relative flex min-h-[76px] flex-col items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-2 py-2.5 text-center transition hover:border-sky-400/50 hover:bg-white/[0.08]"
                         >
-                            <span class="role-check hidden absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-zinc-100 text-zinc-950 shadow-md">
+                            <span class="role-check hidden absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#C69E68] text-white border border-white shadow-md">
                                 <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                                 </svg>
@@ -313,8 +378,8 @@
                             </button>
                         </div>
 
-                        {{-- Clean Sign In Button (Soft Charcoal Gray on Soft Cream) --}}
-                        <button type="submit" id="login-submit-btn" class="mt-2 w-full rounded-lg bg-[#2f3238] py-2.5 text-[15px] font-bold tracking-wide text-[#faf7f0] shadow-[0_8px_20px_rgba(35,37,42,0.28)] transition duration-200 hover:bg-[#23252a] focus:outline-none focus:ring-2 focus:ring-zinc-500/50">
+                        {{-- Champagne-Gold Sign In Button --}}
+                        <button type="submit" id="login-submit-btn" class="login-gold-btn mt-2 w-full rounded-lg py-2.5 text-[15px] font-bold tracking-wide focus:outline-none focus:ring-2 focus:ring-[#C69E68]/50">
                             Sign In
                         </button>
                     </form>
@@ -360,9 +425,9 @@
         </main>
 
         {{-- Bottom Copyright Footer --}}
-        <footer class="flex flex-wrap items-center justify-between gap-3 pt-2 text-[11px] text-slate-300/80">
+        <footer class="flex flex-wrap items-center justify-between gap-3 pt-2 text-[11px] font-medium text-[#5A554E]">
             <p>© {{ date('Y') }} FizdTrack. All rights reserved.</p>
-            <p class="notranslate text-[11px] text-slate-300/80">UTC <span data-live-tz="UTC">--:--:--</span> • WIB <span data-live-tz="Asia/Jakarta">--:--:--</span></p>
+            <p class="notranslate text-[11px] font-medium text-[#5A554E]">UTC <span data-live-tz="UTC">--:--:--</span> • WIB <span data-live-tz="Asia/Jakarta">--:--:--</span></p>
         </footer>
     </div>
 
