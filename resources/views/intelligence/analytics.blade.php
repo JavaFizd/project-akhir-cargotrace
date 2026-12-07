@@ -78,7 +78,7 @@
     <div class="glass-panel rounded-3xl p-6">
         <div class="mb-4">
             <h2 class="text-base font-bold text-white">Top 10 Global Trade Economies: Inflation vs Total Supply Chain Risk</h2>
-            <p class="text-xs text-slate-400">Synchronized World Bank CPI indicators & FizdTrace Weighted Risk Index</p>
+            <p class="text-xs text-slate-400">Synchronized World Bank CPI indicators & FizdTrack Weighted Risk Index</p>
         </div>
         <div class="notranslate h-72">
             <canvas id="macroRiskChart"></canvas>

@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'FizdTrace') — Global Logistics & Risk Intelligence</title>
+    <title>@yield('title', 'FizdTrack') — Global Logistics & Risk Intelligence</title>
     
     {{-- Instant Theme Initialization: Default to Soft Cream, White & Soft Gray --}}
     <script>
@@ -158,10 +158,12 @@
         html.light .text-zinc-400 {
             color: #6b6e76 !important;
         }
+        html.light .text-sky-200,
         html.light .text-sky-300,
         html.light .text-sky-400 {
-            color: #0284c7 !important;
+            color: #2f3238 !important;
         }
+        html.light .text-emerald-200,
         html.light .text-emerald-300,
         html.light .text-emerald-400 {
             color: #047857 !important;
@@ -170,9 +172,18 @@
         html.light .text-rose-400 {
             color: #be123c !important;
         }
+        html.light .text-amber-200,
         html.light .text-amber-300,
         html.light .text-amber-400 {
-            color: #b45309 !important;
+            color: #9a6b2f !important;
+        }
+        html.light .bg-sky-500,
+        html.light .bg-sky-500 *,
+        html.light .bg-blue-600,
+        html.light .bg-blue-600 *,
+        html.light .bg-\[\#2f3238\],
+        html.light .bg-\[\#2f3238\] * {
+            color: #ffffff !important;
         }
         html.light .bg-ocean-950\/65,
         html.light .bg-ocean-950\/60,
@@ -582,7 +593,7 @@
 
         {{-- Global Attribution Footer --}}
         <footer class="border-t border-slate-400/10 px-6 py-4 text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-2">
-            <span>FizdTrace Global Visibility & Supply Chain Risk Intelligence — Fizd Company</span>
+            <span>FizdTrack Global Visibility & Supply Chain Risk Intelligence — Fizd Company</span>
             <span class="notranslate">Data Sources: OpenStreetMap • Open-Meteo • World Bank • REST Countries • ExchangeRate/Frankfurter • GNews • World Port Index</span>
         </footer>
     </div>
@@ -647,7 +658,7 @@
     });
 </script>
 
-{{-- FizdTrace AI Logistics Copilot Floating Assistant --}}
+{{-- FizdTrack AI Logistics Copilot Floating Assistant --}}
 <x-chatbot-widget />
 
 @stack('scripts')

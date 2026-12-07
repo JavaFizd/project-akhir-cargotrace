@@ -386,7 +386,7 @@ class ShipmentWebController extends Controller
         };
 
         $companyName = $user->company_name ?? $user->name;
-        $emailSubject = "[FizdTrace Booking #{$bookingRef}] Konfirmasi Pesanan Kargo — {$companyName}";
+        $emailSubject = "[FizdTrack Booking #{$bookingRef}] Konfirmasi Pesanan Kargo — {$companyName}";
         $emailBody = "Halo {$user->name} ({$companyName}),\n\n"
             ."Permintaan pemesanan kargo Anda telah diterima oleh tim operasional Fizd Company.\n\n"
             ."Rincian Pesanan:\n"
@@ -397,7 +397,7 @@ class ShipmentWebController extends Controller
             ."- Estimasi Berat: ".number_format((float) $validated['weight_kg'], 0)." kg\n"
             ."- Catatan: ".($validated['notes'] ?: '-') ."\n\n"
             ."Tim Staff / Operator Fizd Company akan segera memverifikasi dokumen dan menerbitkan Nomor Resi (CT-2026-xxxx) ke akun Anda.\n\n"
-            ."Salam,\nND. Fizd — Fizd Company (FizdTrace)";
+            ."Salam,\nND. Fizd — Fizd Company (FizdTrack)";
 
         try {
             Mail::raw($emailBody, static function ($message) use ($validated, $emailSubject): void {
@@ -459,7 +459,7 @@ class ShipmentWebController extends Controller
 
         return back()->with('booking_email_preview', [
             'ref' => $bookingRef,
-            'from' => 'noreply@fizdtrace.local (Fizd Company)',
+            'from' => 'noreply@fizdtrack.local (Fizd Company)',
             'to' => $validated['contact_email'],
             'cc' => 'operator@cargotrace.id (Staff Fizd Company)',
             'subject' => $emailSubject,

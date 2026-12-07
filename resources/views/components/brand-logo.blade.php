@@ -15,35 +15,34 @@
 @endphp
 
 <div {{ $attributes->merge(['class' => 'inline-flex items-center gap-3']) }}>
-    {{-- Sleek Connected "FT" Corporate Monogram with Subtle Maritime Anchor Curve --}}
-    <svg class="{{ $iconClass }} shrink-0 drop-shadow-sm" width="44" height="44" style="max-width: 44px; max-height: 44px; width: 100%; aspect-ratio: 1/1;" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+    {{-- Minimalist Geometric "FT" Corporate Monogram with Subtle Anchor Sweep --}}
+    <svg class="{{ $iconClass }} shrink-0" width="44" height="44" style="max-width: 44px; max-height: 44px; width: 100%; aspect-ratio: 1/1;" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-            <linearGradient id="ftBg-{{ $size }}" x1="2" y1="2" x2="42" y2="42" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#3A3F48" />
-                <stop offset="100%" stop-color="#22252A" />
+            <linearGradient id="ftMarkBg-{{ $size }}" x1="4" y1="2" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3E434D" />
+                <stop offset="100%" stop-color="#25282F" />
             </linearGradient>
-            <linearGradient id="ftAccent-{{ $size }}" x1="12" y1="10" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FAF7F0" />
-                <stop offset="100%" stop-color="#D4BC94" />
+            <linearGradient id="ftCreamMetal-{{ $size }}" x1="18" y1="12" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F5EFE2" />
+                <stop offset="100%" stop-color="#C7A97E" />
             </linearGradient>
         </defs>
 
-        {{-- Minimalist Rounded Square Badge --}}
-        <rect x="2.5" y="2.5" width="39" height="39" rx="11" fill="url(#ftBg-{{ $size }})" stroke="#D4BC94" stroke-opacity="0.45" stroke-width="1.5" />
+        {{-- Crisp Rounded Architectural Emblem --}}
+        <rect x="2" y="2" width="40" height="40" rx="10" fill="url(#ftMarkBg-{{ $size }})" stroke="#E5D9C3" stroke-opacity="0.35" stroke-width="1.25" />
 
-        {{-- Connected Elegant "F" Flowing into Top Crossbar of "T" --}}
-        <path d="M12.5 32V14.5C12.5 13.1 13.6 12 15 12H33" stroke="#FAF7F0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-        {{-- Elegant Middle Bar of "F" --}}
-        <path d="M12.5 21.5H21.5" stroke="#FAF7F0" stroke-width="2.6" stroke-linecap="round" />
+        {{-- Geometric "F" Flowing Cleanly Into "T" Crossbar --}}
+        <path d="M12.5 31V13.5C12.5 12.67 13.17 12 14 12H32.5" stroke="#FFFFFF" stroke-width="2.75" stroke-linecap="square" stroke-linejoin="miter" />
+        <path d="M12.5 21H20.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="square" />
 
-        {{-- Vertical "T" Stem Flowing into a Subtle, Minimalist Anchor Curve at Base --}}
-        <path d="M26.5 12V29.5C26.5 32.8 29.2 34.5 32 33.5C33.8 32.8 34.8 31.2 35 29.5" stroke="url(#ftAccent-{{ $size }})" stroke-width="2.8" stroke-linecap="round" />
-        <path d="M26.5 29.5C26.5 32.8 23.8 34.5 21 33.5C19.8 33 19 32 18.6 30.8" stroke="url(#ftAccent-{{ $size }})" stroke-width="2.4" stroke-linecap="round" />
+        {{-- Sleek "T" Pillar With Subtle Anchor Crescent at Base --}}
+        <path d="M26 12V28.2" stroke="url(#ftCreamMetal-{{ $size }})" stroke-width="2.75" stroke-linecap="round" />
+        <path d="M19.8 27.8C21 31.2 23.2 32.5 26 32.5C28.8 32.5 31 31.2 32.2 27.8" stroke="url(#ftCreamMetal-{{ $size }})" stroke-width="2.4" stroke-linecap="round" />
     </svg>
 
     <div class="text-left leading-tight">
         <div class="notranslate {{ $titleClass }} font-extrabold tracking-tight text-white">
-            Fizd<span style="color: #A9895B;">Trace</span>
+            Fizd<span style="color: #9E7E52;">Track</span>
         </div>
         @if ($showTagline && $subText)
             <p class="text-[10.5px] font-semibold tracking-wide text-slate-300/85">{{ $subText }}</p>

@@ -186,7 +186,7 @@ class NewsIntelligenceService
             }
 
             try {
-                $http = Http::timeout(6)->withHeaders(['User-Agent' => 'FizdTrace/1.0']);
+                $http = Http::timeout(6)->withHeaders(['User-Agent' => 'FizdTrack/1.0']);
                 if (DIRECTORY_SEPARATOR === '\\') {
                     $http = $http->withoutVerifying();
                 }

@@ -56,7 +56,7 @@
                         <span>⏱️</span> Parameter Evaluasi Keterlambatan Deterministik (SLA Delay Rule)
                     </h2>
                     <p class="text-xs text-slate-400 mt-1">
-                        Sistem FizdTrace menghitung keterlambatan secara matematis (perbandingan waktu tiba aktual/estimasi terhadap SLA).
+                        Sistem FizdTrack menghitung keterlambatan secara matematis (perbandingan waktu tiba aktual/estimasi terhadap SLA).
                     </p>
                 </div>
 

@@ -1,12 +1,12 @@
-{{-- FizdTrace AI Logistics Copilot - Floating Chat Widget --}}
+{{-- FizdTrack AI Logistics Copilot - Floating Chat Widget --}}
 <div id="cargotrace-chatbot-root" class="notranslate fixed bottom-6 right-6 z-50 font-sans">
     {{-- Trigger Floating Button --}}
     <button
         id="cargotrace-chat-toggle-btn"
         type="button"
-        onclick="toggleFizdTraceChat()"
+        onclick="toggleFizdTrackChat()"
         class="group relative flex items-center gap-2.5 rounded-full border border-sky-400/40 bg-gradient-to-r from-sky-600 via-ocean-800 to-slate-900 px-4 py-3 text-white shadow-2xl shadow-sky-500/30 transition-all duration-300 hover:scale-105 hover:border-sky-300 hover:shadow-sky-400/50"
-        title="Buka FizdTrace AI Copilot"
+        title="Buka FizdTrack AI Copilot"
     >
         {{-- Animated Ambient Pulse --}}
         <span class="absolute -inset-1 rounded-full bg-sky-400/25 blur-md group-hover:bg-sky-400/40 transition"></span>
@@ -38,7 +38,7 @@
                 </div>
                 <div>
                     <div class="flex items-center gap-1.5">
-                        <h4 class="text-xs font-bold text-white tracking-wide">FizdTrace AI Copilot</h4>
+                        <h4 class="text-xs font-bold text-white tracking-wide">FizdTrack AI Copilot</h4>
                         <span class="rounded bg-sky-500/20 px-1.5 py-0.5 text-[9px] font-extrabold text-sky-300 border border-sky-400/30">24/7 LIVE</span>
                     </div>
                     <p class="text-[11px] text-slate-400">Pelacakan Kargo & Intelijen Risiko</p>
@@ -47,7 +47,7 @@
             <div class="flex items-center gap-1">
                 <button
                     type="button"
-                    onclick="clearFizdTraceChat()"
+                    onclick="clearFizdTrackChat()"
                     title="Bersihkan Percakapan"
                     class="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-800 hover:text-slate-200"
                 >
@@ -57,7 +57,7 @@
                 </button>
                 <button
                     type="button"
-                    onclick="toggleFizdTraceChat()"
+                    onclick="toggleFizdTrackChat()"
                     title="Tutup Chat"
                     class="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-500/20 hover:text-rose-300"
                 >
@@ -77,7 +77,7 @@
                 </div>
                 <div class="max-w-[85%] rounded-2xl rounded-tl-none border border-slate-700/60 bg-slate-900/90 p-3 text-slate-200 shadow-md">
                     <p class="leading-relaxed">
-                        Halo! Saya <b>FizdTrace AI Copilot</b>. Siap membantu Anda melacak resi kargo, memantau kendala delay, cuaca pelabuhan, dan skor risiko rantai pasok global.
+                        Halo! Saya <b>FizdTrack AI Copilot</b>. Siap membantu Anda melacak resi kargo, memantau kendala delay, cuaca pelabuhan, dan skor risiko rantai pasok global.
                     </p>
                     <p class="mt-1.5 text-[11px] text-sky-300">
                         Coba klik perintah cepat di bawah atau ketik nomor resi Anda:
@@ -135,7 +135,7 @@
     const CHATBOT_ENDPOINT = '{{ route("chatbot.message") }}';
     const CSRF_TOKEN = '{{ csrf_token() }}';
 
-    function toggleFizdTraceChat() {
+    function toggleFizdTrackChat() {
         const win = document.getElementById('cargotrace-chat-window');
         if (!win) return;
         const isHidden = win.classList.contains('hidden');
@@ -307,7 +307,7 @@
         }
     }
 
-    function clearFizdTraceChat() {
+    function clearFizdTrackChat() {
         const container = document.getElementById('cargotrace-chat-messages');
         if (!container) return;
         container.innerHTML = `

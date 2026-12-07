@@ -1,6 +1,6 @@
-# FizdTrace — Global Shipment Visibility & Supply Chain Risk Intelligence Platform
+# FizdTrack — Global Shipment Visibility & Supply Chain Risk Intelligence Platform
 
-**FizdTrace** is a full-stack enterprise logistics visibility and macroeconomic supply-chain risk intelligence platform built with **Laravel 13**, **MySQL**, **Tailwind CSS**, **Laravel Sanctum**, **Leaflet.js**, and **Chart.js**. Modeled around a realistic international freight-forwarding operation (**Fizd Company** managing multimodal import/export corridors worldwide), it unites strict operational shipment engineering with real-time geopolitical, port, weather, currency, and macroeconomic risk intelligence.
+**FizdTrack** is a full-stack enterprise logistics visibility and macroeconomic supply-chain risk intelligence platform built with **Laravel 13**, **MySQL**, **Tailwind CSS**, **Laravel Sanctum**, **Leaflet.js**, and **Chart.js**. Modeled around a realistic international freight-forwarding operation (**Fizd Company** managing multimodal import/export corridors worldwide), it unites strict operational shipment engineering with real-time geopolitical, port, weather, currency, and macroeconomic risk intelligence.
 
 ---
 
@@ -8,7 +8,7 @@
 
 International importers and freight forwarders frequently operate across fragmented tracking spreadsheets while remaining blind to upstream macroeconomic, currency, port-congestion, and maritime weather disruptions along critical sea-lanes (e.g., Suez Canal, Strait of Malacca, Strait of Gibraltar, South China Sea, Torres Strait, Panama Canal).
 
-FizdTrace solves both problems in a single **Deep Ocean Navy Glassmorphism** command portal backed by clean **Service-Layer Engineering**:
+FizdTrack solves both problems in a single **Deep Ocean Navy Glassmorphism** command portal backed by clean **Service-Layer Engineering**:
 
 - **Thin Controllers & Service Layer**: Domain rules live cleanly in `app/Services/`:
   - `ShipmentService`, `TrackingService`, `EtaService`, `ExceptionService`, `MaritimeRouteService`, `DashboardMetricsService`, `LiveTelemetryService`, `AuditLogService`, `NotificationService`, `RiskScoringService`, `LexiconSentimentService`, and fault-tolerant `Services/External/*` integrations.
@@ -21,7 +21,7 @@ FizdTrace solves both problems in a single **Deep Ocean Navy Glassmorphism** com
 
 ## 2. Key Features
 
-### Part A — FizdTrace Shipment Visibility Engine
+### Part A — FizdTrack Shipment Visibility Engine
 - **Strict Lifecycle State Machine (FSM)**: `CREATED -> BOOKED -> PICKED_UP -> IN_TRANSIT -> DELIVERED`. Skipping states or mutating terminal `DELIVERED` records raises `422` validation errors.
 - **Append-Only Multimodal Tracking Timeline**: Records chronological checkpoints across `LAND`, `SORTING`, `SEA`, and `AIR` legs with truck/vessel metadata (`vehicle_info`), location coordinates, and immutable historical integrity (`event_time >= latest_event_time`).
 - **Deterministic ETA & Delay Threshold Engine**: Compares `estimated_arrival` (or `actual_arrival` once delivered) against `expected_arrival`, classifies severity (`0-6h LOW`, `>6-24h MEDIUM`, `>24h HIGH`), checks the configurable threshold (`12/18/24h`), and produces numeric rule explanations without making unverified weather delay predictions.
@@ -35,7 +35,7 @@ FizdTrace solves both problems in a single **Deep Ocean Navy Glassmorphism** com
 4. **ExchangeRate API & Frankfurter API** (`CurrencyService`): Real-time FX quotes (`USD/IDR`, `USD/EUR`, `USD/CNY`, `USD/AUD`, `USD/JPY`, etc.) plus 30-day historical curves in Chart.js.
 5. **World Port Index Dataset** (`PortSeeder` + Admin CRUD): 65+ global maritime terminals with UN/LOCODEs, harbor size, max draft, congestion indicator, coordinates, and real-time IANA local clocks.
 6. **GNews API + Pure-PHP Lexicon Sentiment Engine** (`NewsIntelligenceService`, `LexiconSentimentService`): Caches logistics/trade/geopolitics news into `news_cache` with graceful fallback when `GNEWS_API_KEY` is blank or quota-limited, scoring every headline in pure PHP against `positive_words` & `negative_words` tables (`Positive % / Neutral % / Negative %`).
-7. **Leaflet.js + OpenStreetMap + Maritime Sea-Lanes** (`MaritimeRouteService`): Multi-mode interactive dashboard map (`FizdTrace Monitor`, `Live Weather`, `Port Distribution`), Country Search panel, real-time `UTC` & `WIB` + local port clocks, and sea-lane chokepoint waypoints so shipping lines navigate ocean straits instead of crossing landmasses.
+7. **Leaflet.js + OpenStreetMap + Maritime Sea-Lanes** (`MaritimeRouteService`): Multi-mode interactive dashboard map (`FizdTrack Monitor`, `Live Weather`, `Port Distribution`), Country Search panel, real-time `UTC` & `WIB` + local port clocks, and sea-lane chokepoint waypoints so shipping lines navigate ocean straits instead of crossing landmasses.
 8. **Additional Intelligence Modules**: Country Comparison Engine (`Germany vs Australia`), Customer Watchlists, and Administrator Risk Analysis Articles.
 9. **Hybrid Multi-Language Picker**: Globe icon selector on Login and Dashboard topbar combining exact native `EN`/`ID` Laravel dictionaries with world-language translation while protecting technical identifiers via `.notranslate`.
 
@@ -95,13 +95,13 @@ php -d extension=pdo_sqlite -d extension=sqlite3 vendor/phpunit/phpunit/phpunit
 Covers deterministic `EtaService`, pure-PHP `LexiconSentimentService` + `RiskScoringService`, Sanctum Auth & 3-role RBAC `403` enforcement, shipment CRUD + FSM transitions, append-only chronological tracking, exception workflow, mocked external HTTP integration (`Http::fake()`), and full Web Portal view rendering (`20 tests, 166 assertions`).
 
 ### Postman REST API Collection
-Import [`docs/FizdTrace.postman_collection.json`](docs/FizdTrace.postman_collection.json) directly into Postman. Authenticate using **Login** to auto-store `{{token}}` and test all 40 Sanctum JSON endpoints.
+Import [`docs/FizdTrack.postman_collection.json`](docs/FizdTrack.postman_collection.json) directly into Postman. Authenticate using **Login** to auto-store `{{token}}` and test all 40 Sanctum JSON endpoints.
 
 ---
 
 ## 5. InfinityFree Shared Hosting Deployment Guide
 
-FizdTrace is engineered specifically for shared PHP/MySQL hosting without SSH or background daemon workers:
+FizdTrack is engineered specifically for shared PHP/MySQL hosting without SSH or background daemon workers:
 1. `QUEUE_CONNECTION=sync`, `CACHE_STORE=database`, and `SESSION_DRIVER=database` are configured in `.env.example` so zero Redis/Horizon workers are needed.
 2. Run `npm run build` locally so compiled assets exist inside `public/build/`.
 3. Export your migrated local MySQL database (`cargotrace.sql`) from HeidiSQL/phpMyAdmin and import it into your InfinityFree MySQL database.

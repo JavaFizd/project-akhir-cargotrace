@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Sign In — FizdTrace | {{ __('cargotrace.app_tagline') }}</title>
+    <title>Sign In — FizdTrack | {{ __('cargotrace.app_tagline') }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -65,18 +65,18 @@
     </style>
 </head>
 <body class="relative min-h-screen overflow-x-hidden bg-[#0c0d10] text-zinc-100 antialiased">
-    {{-- Full-Bleed Clean Muted Daylight Port Cover (Natural Colors, Zero Sunset & Zero Neon Blue) --}}
+    {{-- Full-Bleed Architectural Soft Gray & Warm Cream Port Cover (Zero Sunset, Zero Blue) --}}
     <div class="fixed inset-0 z-0 overflow-hidden bg-[#ebe2d0]">
         <img
             src="{{ asset('images/hero-port.jpg') }}?v={{ @filemtime(public_path('images/hero-port.jpg')) ?: 1 }}"
-            alt="FizdTrace Global Maritime Terminal"
+            alt="FizdTrack Global Maritime Terminal"
             class="h-full w-full object-cover object-center opacity-100"
-            style="filter: saturate(0.58) contrast(1.03) brightness(1.04);"
+            style="filter: grayscale(0.88) contrast(1.06) brightness(0.94);"
         >
-        {{-- Clean Soft Gray & Cream readability gradient --}}
-        <div class="absolute inset-0 bg-gradient-to-r from-[#23262c]/72 via-[#23262c]/22 to-[#ebe2d0]/25"></div>
-        <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#23262c]/65 to-transparent"></div>
-        <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#23262c]/45 to-transparent"></div>
+        {{-- High-contrast Soft Charcoal Gray & Cream scrim so left text is crisp while keeping right side airy --}}
+        <div class="absolute inset-0 bg-gradient-to-r from-[#202328]/88 via-[#2b2f36]/55 to-[#ebe2d0]/30"></div>
+        <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#202328]/80 to-transparent"></div>
+        <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#202328]/60 to-transparent"></div>
     </div>
 
     <div class="relative z-10 mx-auto flex min-h-screen max-w-[1360px] flex-col justify-between px-5 py-4 sm:px-8 lg:px-12">
@@ -103,18 +103,18 @@
         <main class="my-auto grid grid-cols-1 items-center gap-8 py-4 lg:grid-cols-12 lg:gap-10">
             {{-- Left Hero Showcase (Lifted cleanly above ship & truck without inflating viewport height) --}}
             <section class="lg:col-span-7 lg:-mt-16 space-y-4">
-                <div class="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-[#081732]/65 px-3.5 py-1.5 backdrop-blur-md">
+                <div class="inline-flex items-center gap-2.5 rounded-full border border-[#e5d9c3]/30 bg-[#25282e]/85 px-3.5 py-1.5 backdrop-blur-md">
                     <span class="relative flex h-2.5 w-2.5">
                         <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
                         <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
                     </span>
-                    <span class="text-xs font-medium tracking-wide text-slate-100">{{ __('cargotrace.hero_badge') }}</span>
+                    <span class="text-xs font-medium tracking-wide text-[#faf7f0]">{{ __('cargotrace.hero_badge') }}</span>
                 </div>
 
                 <h1 class="text-4xl font-extrabold leading-[1.12] tracking-tight text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.65)] sm:text-[46px] xl:text-[50px]">
                     {{ __('cargotrace.hero_title_1') }}<br>
                     {{ __('cargotrace.hero_title_2_pre') }}
-                    <span class="bg-gradient-to-r from-sky-400 via-cyan-300 to-sky-300 bg-clip-text text-transparent font-extrabold drop-shadow-[0_0_24px_rgba(56,189,248,0.55)]">
+                    <span class="bg-gradient-to-r from-[#FAF7F0] via-[#E5D3B3] to-[#C8A97E] bg-clip-text text-transparent font-extrabold">
                         {{ __('cargotrace.hero_title_2_accent') }}
                     </span>
                     {{ __('cargotrace.hero_title_2_post') }}
@@ -307,7 +307,7 @@
                             <button
                                 type="button"
                                 onclick="document.getElementById('forgot-modal').classList.remove('hidden')"
-                                class="font-medium text-sky-400 hover:text-sky-300"
+                                class="font-semibold text-[#3a3f47] hover:text-[#1f2228] hover:underline"
                             >
                                 {{ __('cargotrace.forgot_password') }}
                             </button>
@@ -319,39 +319,39 @@
                         </button>
                     </form>
 
-                    <p class="mt-5 text-center text-xs text-slate-300/85">
+                    <p class="mt-5 text-center text-xs text-[#4f545f]">
                         {{ __('cargotrace.no_account') }}
                         <button
                             type="button"
                             onclick="document.getElementById('demo-drawer').classList.toggle('hidden')"
-                            class="font-semibold text-sky-400 hover:text-sky-300"
+                            class="font-bold text-[#2b2e35] underline hover:text-black"
                         >
                             {{ __('cargotrace.contact_admin') }}
                         </button>
                     </p>
 
                     {{-- Quick Evaluation Credentials Helper (1-click auto-fill) --}}
-                    <div id="demo-drawer" class="mt-4 hidden rounded-xl border border-sky-400/25 bg-[#07152F]/80 p-3 text-[11px] backdrop-blur-md">
-                        <div class="mb-2 flex items-center justify-between font-semibold text-sky-300">
+                    <div id="demo-drawer" class="mt-4 hidden rounded-xl border border-[#cfd3da] bg-[#ffffff] p-3 text-[11px] shadow-sm">
+                        <div class="mb-2 flex items-center justify-between font-bold text-[#2b2e35]">
                             <span>Demo Portal Accounts (1-Click Fill)</span>
-                            <span class="text-[10px] text-slate-400">Seeder Active</span>
+                            <span class="text-[10px] text-[#6b707b]">Seeder Active</span>
                         </div>
                         <div class="space-y-1.5">
-                            <button type="button" onclick="fillDemoAccount('admin@cargotrace.id', 'AdminCargo2026!', 'ADMIN')" class="flex w-full items-center justify-between rounded-lg bg-white/[0.06] px-2.5 py-1.5 text-left hover:bg-white/[0.12]">
-                                <span class="font-semibold text-white">Company Admin</span>
-                                <span class="notranslate text-slate-300">admin@cargotrace.id</span>
+                            <button type="button" onclick="fillDemoAccount('admin@cargotrace.id', 'AdminCargo2026!', 'ADMIN')" class="flex w-full items-center justify-between rounded-lg bg-[#f3eee2] px-2.5 py-1.5 text-left hover:bg-[#e7dfd0]">
+                                <span class="font-bold text-[#23262c]">Company Admin</span>
+                                <span class="notranslate text-[#4f545f]">admin@cargotrace.id</span>
                             </button>
-                            <button type="button" onclick="fillDemoAccount('operator@cargotrace.id', 'OperatorCargo2026!', 'OPERATOR')" class="flex w-full items-center justify-between rounded-lg bg-white/[0.06] px-2.5 py-1.5 text-left hover:bg-white/[0.12]">
-                                <span class="font-semibold text-sky-300">Logistics Staff</span>
-                                <span class="notranslate text-slate-300">operator@cargotrace.id</span>
+                            <button type="button" onclick="fillDemoAccount('operator@cargotrace.id', 'OperatorCargo2026!', 'OPERATOR')" class="flex w-full items-center justify-between rounded-lg bg-[#f3eee2] px-2.5 py-1.5 text-left hover:bg-[#e7dfd0]">
+                                <span class="font-bold text-[#23262c]">Logistics Staff</span>
+                                <span class="notranslate text-[#4f545f]">operator@cargotrace.id</span>
                             </button>
-                            <button type="button" onclick="fillDemoAccount('procurement@astrakomponen.co.id', 'CustomerCargo2026!', 'CUSTOMER')" class="flex w-full items-center justify-between rounded-lg bg-white/[0.06] px-2.5 py-1.5 text-left hover:bg-white/[0.12]">
-                                <span class="font-semibold text-emerald-300">Customer: PT Astra</span>
-                                <span class="notranslate text-slate-300">procurement@astrakomponen.co.id</span>
+                            <button type="button" onclick="fillDemoAccount('procurement@astrakomponen.co.id', 'CustomerCargo2026!', 'CUSTOMER')" class="flex w-full items-center justify-between rounded-lg bg-[#f3eee2] px-2.5 py-1.5 text-left hover:bg-[#e7dfd0]">
+                                <span class="font-bold text-[#047857]">Customer: PT Astra</span>
+                                <span class="notranslate text-[#4f545f]">procurement@astrakomponen.co.id</span>
                             </button>
-                            <button type="button" onclick="fillDemoAccount('supply@techindoelektronik.co.id', 'CustomerCargo2026!', 'CUSTOMER')" class="flex w-full items-center justify-between rounded-lg bg-white/[0.06] px-2.5 py-1.5 text-left hover:bg-white/[0.12]">
-                                <span class="font-semibold text-emerald-300">Customer: PT TechIndo</span>
-                                <span class="notranslate text-slate-300">supply@techindoelektronik.co.id</span>
+                            <button type="button" onclick="fillDemoAccount('supply@techindoelektronik.co.id', 'CustomerCargo2026!', 'CUSTOMER')" class="flex w-full items-center justify-between rounded-lg bg-[#f3eee2] px-2.5 py-1.5 text-left hover:bg-[#e7dfd0]">
+                                <span class="font-bold text-[#047857]">Customer: PT TechIndo</span>
+                                <span class="notranslate text-[#4f545f]">supply@techindoelektronik.co.id</span>
                             </button>
                         </div>
                     </div>
@@ -361,7 +361,7 @@
 
         {{-- Bottom Copyright Footer --}}
         <footer class="flex flex-wrap items-center justify-between gap-3 pt-2 text-[11px] text-slate-300/80">
-            <p>© {{ date('Y') }} FizdTrace. All rights reserved.</p>
+            <p>© {{ date('Y') }} FizdTrack. All rights reserved.</p>
             <p class="notranslate text-[11px] text-slate-300/80">UTC <span data-live-tz="UTC">--:--:--</span> • WIB <span data-live-tz="Asia/Jakarta">--:--:--</span></p>
         </footer>
     </div>
