@@ -123,14 +123,14 @@
     </div>
 
     <div class="relative z-10 mx-auto flex min-h-screen max-w-[1360px] flex-col justify-between px-5 py-4 sm:px-8 lg:px-12">
-        {{-- Top Header Bar (Desktop uses exact untouched image artwork on left; globe switcher stays interactive on top-right) --}}
+        {{-- Top Header Bar --}}
         <header class="flex flex-wrap items-center justify-between gap-4">
-            <a href="{{ route('login') }}" class="group inline-flex items-center transition hover:opacity-95 lg:opacity-0 lg:pointer-events-none">
+            <a href="{{ route('login') }}" class="group inline-flex items-center transition hover:opacity-95">
                 <x-brand-logo size="md" tone="light" :subtitle="__('cargotrace.app_tagline')" />
             </a>
 
             <div class="flex items-center gap-4 sm:gap-5">
-                <nav class="hidden items-center gap-3 text-[13px] font-semibold text-[#4A4744]">
+                <nav class="hidden items-center gap-3 text-[13px] font-semibold text-[#4A4744] sm:flex">
                     <span>{{ __('cargotrace.nav_track') }}</span>
                     <span class="text-[#C69E68]">•</span>
                     <span>{{ __('cargotrace.nav_monitor') }}</span>
@@ -138,16 +138,14 @@
                     <span>{{ __('cargotrace.nav_optimize') }}</span>
                 </nav>
 
-                <div class="rounded-full bg-[#F4EEE3]/90 p-0.5">
-                    <x-globe-language-menu idPrefix="login" align="right" variant="minimal" tone="light" />
-                </div>
+                <x-globe-language-menu idPrefix="login" align="right" variant="minimal" tone="light" />
             </div>
         </header>
 
         {{-- Main Split Content --}}
         <main class="my-auto grid grid-cols-1 items-center gap-8 py-4 lg:grid-cols-12 lg:gap-10">
-            {{-- Left Hero Showcase (Visible on mobile/tablet; on desktop the untouched HD artwork displays this cleanly) --}}
-            <section class="lg:hidden space-y-3.5">
+            {{-- Left Hero Showcase --}}
+            <section class="lg:col-span-7 lg:-mt-20 space-y-3.5">
                 <div class="inline-flex items-center gap-2.5 rounded-full border border-[#DFD5C3] bg-white/92 px-3.5 py-1.5 shadow-sm backdrop-blur-md">
                     <span class="relative flex h-2.5 w-2.5">
                         <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#C69E68] opacity-75"></span>
@@ -407,8 +405,8 @@
 
         {{-- Bottom Copyright Footer --}}
         <footer class="flex flex-wrap items-center justify-between gap-3 pt-2 text-[11px] font-medium text-[#5A554E]">
-            <p class="lg:opacity-0">© {{ date('Y') }} FizdTrack. All rights reserved.</p>
-            <p class="notranslate rounded bg-[#EFEAE0]/95 px-2 py-0.5 text-[11px] font-medium text-[#5A554E]">UTC <span data-live-tz="UTC">--:--:--</span> • WIB <span data-live-tz="Asia/Jakarta">--:--:--</span></p>
+            <p>© {{ date('Y') }} FizdTrack. All rights reserved.</p>
+            <p class="notranslate text-[11px] font-medium text-[#5A554E]">UTC <span data-live-tz="UTC">--:--:--</span> • WIB <span data-live-tz="Asia/Jakarta">--:--:--</span></p>
         </footer>
     </div>
 
