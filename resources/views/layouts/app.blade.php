@@ -335,8 +335,8 @@
     {{-- Mobile Backdrop --}}
     <div id="sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 z-40 hidden bg-black/65 backdrop-blur-sm lg:hidden"></div>
 
-    {{-- Deep Ocean Glassmorphism Sidebar --}}
-    <aside id="app-sidebar" class="glass-panel fixed inset-y-0 left-0 z-50 flex w-68 -translate-x-full flex-col justify-between border-y-0 border-l-0 transition-transform duration-200 lg:static lg:translate-x-0" style="width: 272px; min-width: 272px;">
+    {{-- Sticky Cream-Gray Glassmorphism Sidebar --}}
+    <aside id="app-sidebar" class="glass-panel fixed inset-y-0 left-0 z-50 flex w-68 -translate-x-full flex-col justify-between border-y-0 border-l-0 transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0" style="width: 272px; min-width: 272px;">
         <div class="flex h-full flex-col overflow-y-auto px-4 py-5">
             {{-- Brand --}}
             <a href="{{ route('dashboard') }}" class="px-2 pb-4 transition hover:opacity-90">
@@ -728,6 +728,9 @@
     document.addEventListener('DOMContentLoaded', function() {
         const currentTheme = document.documentElement.classList.contains('light') ? 'light' : 'dark';
         updateThemeToggleUI(currentTheme);
+        if (window.Chart && currentTheme === 'light') {
+            Chart.defaults.color = '#4A4744';
+        }
     });
 </script>
 
