@@ -2,14 +2,14 @@
 
 @php
     $iconClass = match ($size) {
-        'lg' => 'h-10 w-12',
-        'sm' => 'h-8 w-10',
-        default => 'h-9 w-11',
+        'lg' => 'h-12 w-16',
+        'sm' => 'h-10 w-12',
+        default => 'h-12 w-14',
     };
     $titleClass = match ($size) {
-        'lg' => 'text-2xl',
-        'sm' => 'text-lg',
-        default => 'text-xl',
+        'lg' => 'text-[26px]',
+        'sm' => 'text-xl',
+        default => 'text-2xl',
     };
     $primaryTextClass = $tone === 'light' ? 'text-[#3E3C3A]' : 'text-white';
     $subTextClass = $tone === 'light' ? 'text-[#6D6860]' : 'text-slate-300/85';

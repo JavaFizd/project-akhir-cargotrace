@@ -25,10 +25,11 @@
     </script>
     <style>
         .login-feature-tile {
-            background: rgba(255, 255, 255, 0.88);
-            border: 1px solid rgba(214, 198, 173, 0.72);
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.85);
             box-shadow: 0 10px 26px rgba(62, 60, 58, 0.06);
-            backdrop-filter: blur(8px);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
         .login-feature-tile:hover {
