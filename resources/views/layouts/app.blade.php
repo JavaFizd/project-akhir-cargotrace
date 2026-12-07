@@ -86,34 +86,34 @@
         }
 
         /* ==========================================================================
-           Default Theme: Soft Cream (Backdrop) + Pure White (Cards) + Soft Gray (Sidebar & Controls)
+           Default Theme: Rich Soft Cream (Backdrop) + Pure White (Cards) + Soft Gray (Sidebar & Controls)
            ========================================================================== */
         html.light body {
-            background-color: #efe9dc !important;
+            background-color: #ebe2d0 !important;
             color: #2b2e35 !important;
         }
         html.light .ocean-backdrop {
-            background: linear-gradient(160deg, #f3eee2 0%, #ede5d5 55%, #e6decb 100%) !important;
+            background: linear-gradient(160deg, #efe7d6 0%, #e8dec9 55%, #e1d5bc 100%) !important;
         }
         html.light .glass-panel {
             background: #ffffff !important;
             backdrop-filter: none;
             -webkit-backdrop-filter: none;
-            border: 1px solid #d7d9df !important;
-            box-shadow: 0 10px 25px -8px rgba(43, 46, 53, 0.08) !important;
+            border: 1px solid #cfd3da !important;
+            box-shadow: 0 10px 25px -8px rgba(43, 46, 53, 0.10) !important;
         }
         html.light .glass-card {
             background: #ffffff !important;
-            border: 1px solid #dfe1e6 !important;
-            box-shadow: 0 3px 10px -3px rgba(43, 46, 53, 0.06) !important;
+            border: 1px solid #d7dbe2 !important;
+            box-shadow: 0 3px 10px -3px rgba(43, 46, 53, 0.07) !important;
         }
         html.light aside#app-sidebar {
-            background: #e4e6eb !important;
-            border-right: 1px solid #cfd3da !important;
+            background: #dcdfe5 !important;
+            border-right: 1px solid #c4c9d2 !important;
         }
         html.light header {
-            background: rgba(255, 255, 255, 0.94) !important;
-            border-bottom: 1px solid #d7d9df !important;
+            background: rgba(255, 255, 255, 0.96) !important;
+            border-bottom: 1px solid #cfd3da !important;
         }
         html.light .navy-input {
             background-color: #ffffff !important;
