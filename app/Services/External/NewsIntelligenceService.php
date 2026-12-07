@@ -208,7 +208,20 @@ class NewsIntelligenceService
                 }
 
                 $sourceName = trim((string) ($item->source ?? 'Google News Live'));
-                $desc = trim(strip_tags((string) ($item->description ?? '')));
+                $rawDesc = (string) ($item->description ?? '');
+                $imageUrl = null;
+
+                // Try extracting RSS media:content, enclosure, or inline img tag
+                $media = $item->children('media', true);
+                if (isset($media->content) && $media->content->attributes()->url) {
+                    $imageUrl = (string) $media->content->attributes()->url;
+                } elseif (isset($item->enclosure) && $item->enclosure->attributes()->url) {
+                    $imageUrl = (string) $item->enclosure->attributes()->url;
+                } elseif (preg_match('/<img[^>]+src=["\']([^"\']+)["\']/i', $rawDesc, $m)) {
+                    $imageUrl = $m[1];
+                }
+
+                $desc = trim(html_entity_decode(strip_tags($rawDesc), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
                 $pubDate = trim((string) ($item->pubDate ?? ''));
 
                 $hash = hash('sha256', $url);
@@ -225,7 +238,7 @@ class NewsIntelligenceService
                         'description' => $desc !== '' ? mb_substr($desc, 0, 500) : $title,
                         'url' => mb_substr($url, 0, 490),
                         'source_name' => $sourceName !== '' ? mb_substr($sourceName, 0, 120) : 'Google News Live',
-                        'image_url' => null,
+                        'image_url' => $imageUrl ? mb_substr($imageUrl, 0, 490) : $this->pickTopicPhotoUrl($title.' '.$queryText, $synced),
                         'published_at' => $pubDate !== '' ? Carbon::parse($pubDate) : now(),
                         'sentiment_label' => $analysis['sentiment_label'],
                         'sentiment_score' => $analysis['net_score'],
@@ -241,5 +254,30 @@ class NewsIntelligenceService
         } catch (Throwable) {
             return false;
         }
+    }
+
+    private function pickTopicPhotoUrl(string $context, int $index = 0): string
+    {
+        $lower = strtolower($context);
+        if (str_contains($lower, 'air') || str_contains($lower, 'flight') || str_contains($lower, 'cargo')) {
+            $pool = [
+                'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80',
+                'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80',
+            ];
+        } elseif (str_contains($lower, 'port') || str_contains($lower, 'ship') || str_contains($lower, 'sea') || str_contains($lower, 'vessel')) {
+            $pool = [
+                'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=800&q=80',
+                'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=800&q=80',
+                'https://images.unsplash.com/photo-1605745341112-85968b19335b?auto=format&fit=crop&w=800&q=80',
+            ];
+        } else {
+            $pool = [
+                'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80',
+                'https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=800&q=80',
+                'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=800&q=80',
+            ];
+        }
+
+        return $pool[$index % count($pool)];
     }
 }
