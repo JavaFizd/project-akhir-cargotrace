@@ -803,8 +803,8 @@ html.light .ct-corner-btn:hover {
 }
 
 html.light .ct-map-footer-bar {
-    background: #f3efe6;
-    border-top-color: #d5cfc1;
+    background: #e4e6eb;
+    border-top-color: #cfd3da;
 }
 
 .ct-footer-group {
@@ -856,21 +856,21 @@ html.light .ct-footer-label {
 }
 
 html.light .ct-bar-btn {
-    background: #fdfcf9;
-    border-color: #cfc8ba;
+    background: #ffffff;
+    border-color: #cfd3da;
     color: #363940;
 }
 
 html.light .ct-bar-btn:hover {
-    background: #e6e1d6;
-    border-color: #2f3238;
-    color: #202328;
+    background: #f3eee2;
+    border-color: #434852;
+    color: #23262c;
 }
 
 html.light .ct-bar-btn.active {
-    background: #2f3238;
-    border-color: #2f3238;
-    color: #faf7f0;
+    background: #434852;
+    border-color: #31353d;
+    color: #ffffff;
 }
 
 .ct-zoom-pill {
@@ -921,9 +921,9 @@ html.light .ct-zoom-pill {
 }
 
 html.light .ct-fs-side-panel {
-    background: rgba(248, 245, 238, 0.96);
-    border-color: #d5cfc1;
-    color: #23252a;
+    background: rgba(243, 237, 224, 0.96);
+    border-color: #cfd3da;
+    color: #23262c;
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
 }
 

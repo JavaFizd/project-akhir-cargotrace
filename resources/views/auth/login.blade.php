@@ -25,42 +25,42 @@
     </script>
     <style>
         .login-cream-card {
-            background: rgba(248, 245, 238, 0.95) !important;
-            border: 1px solid #d5cfc1 !important;
+            background: rgba(243, 237, 224, 0.96) !important;
+            border: 1px solid #d5d8de !important;
             box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45) !important;
-            color: #24272c !important;
+            color: #2b2e35 !important;
         }
         .login-cream-card h2,
         .login-cream-card .text-white {
-            color: #202328 !important;
+            color: #23262c !important;
         }
         .login-cream-card .text-zinc-300\/90,
         .login-cream-card .text-slate-300\/85,
         .login-cream-card .text-slate-200\/90,
         .login-cream-card .text-slate-200\/85,
         .login-cream-card .text-slate-100 {
-            color: #4b4e57 !important;
+            color: #4f545f !important;
         }
         .login-cream-card .login-glass-input {
-            background: #fdfcf9 !important;
-            border: 1px solid #cfc8ba !important;
-            color: #202328 !important;
+            background: #ffffff !important;
+            border: 1px solid #c9cdd6 !important;
+            color: #23262c !important;
         }
         .login-cream-card .login-glass-input::placeholder {
-            color: #84817a !important;
+            color: #8b909a !important;
         }
         .login-cream-card .role-card {
-            background: #ece7dc !important;
-            border-color: #cfc8ba !important;
+            background: #ffffff !important;
+            border-color: #cfd3da !important;
         }
         .login-cream-card .role-card.role-active {
-            background: #2f3238 !important;
-            border-color: #23252a !important;
-            box-shadow: 0 8px 18px rgba(35, 37, 42, 0.2) !important;
+            background: #434852 !important;
+            border-color: #31353d !important;
+            box-shadow: 0 8px 18px rgba(49, 53, 61, 0.22) !important;
         }
         .login-cream-card .role-card.role-active span,
         .login-cream-card .role-card.role-active svg {
-            color: #faf7f0 !important;
+            color: #ffffff !important;
         }
     </style>
 </head>

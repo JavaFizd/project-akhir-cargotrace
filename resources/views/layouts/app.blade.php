@@ -6,10 +6,10 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'FizdTrace') — Global Logistics & Risk Intelligence</title>
     
-    {{-- Instant Theme Initialization: Default to Soft Cream & Soft Gray --}}
+    {{-- Instant Theme Initialization: Default to Soft Cream, White & Soft Gray --}}
     <script>
         (function() {
-            var savedTheme = localStorage.getItem('cargotrace_theme');
+            var savedTheme = localStorage.getItem('cargotrace_theme_v2');
             if (savedTheme === 'dark') {
                 document.documentElement.classList.add('dark');
                 document.documentElement.classList.remove('light');
@@ -86,56 +86,56 @@
         }
 
         /* ==========================================================================
-           Default Light Theme: Soft Cream & Soft Gray
+           Default Theme: Soft Cream (Backdrop) + Pure White (Cards) + Soft Gray (Sidebar & Controls)
            ========================================================================== */
         html.light body {
-            background-color: #f3efe6 !important;
-            color: #27292e !important;
+            background-color: #efe9dc !important;
+            color: #2b2e35 !important;
         }
         html.light .ocean-backdrop {
-            background: linear-gradient(160deg, #f7f4ec 0%, #f1ece1 55%, #eae4d6 100%) !important;
+            background: linear-gradient(160deg, #f3eee2 0%, #ede5d5 55%, #e6decb 100%) !important;
         }
         html.light .glass-panel {
-            background: rgba(252, 250, 245, 0.94) !important;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid #dbd4c6 !important;
-            box-shadow: 0 10px 24px -8px rgba(45, 42, 36, 0.08) !important;
+            background: #ffffff !important;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            border: 1px solid #d7d9df !important;
+            box-shadow: 0 10px 25px -8px rgba(43, 46, 53, 0.08) !important;
         }
         html.light .glass-card {
-            background: #fdfcf9 !important;
-            border: 1px solid #e0dad0 !important;
-            box-shadow: 0 3px 10px -3px rgba(45, 42, 36, 0.06) !important;
+            background: #ffffff !important;
+            border: 1px solid #dfe1e6 !important;
+            box-shadow: 0 3px 10px -3px rgba(43, 46, 53, 0.06) !important;
         }
         html.light aside#app-sidebar {
-            background: #eae5da !important;
-            border-right: 1px solid #d5cfc1 !important;
+            background: #e4e6eb !important;
+            border-right: 1px solid #cfd3da !important;
         }
         html.light header {
-            background: rgba(247, 244, 236, 0.94) !important;
-            border-bottom: 1px solid #d8d2c5 !important;
+            background: rgba(255, 255, 255, 0.94) !important;
+            border-bottom: 1px solid #d7d9df !important;
         }
         html.light .navy-input {
-            background-color: #fdfcf9 !important;
-            border-color: #cfc8ba !important;
-            color: #27292e !important;
+            background-color: #ffffff !important;
+            border-color: #c8ccd4 !important;
+            color: #2b2e35 !important;
         }
         html.light .navy-input::placeholder {
-            color: #7c7a74 !important;
+            color: #828792 !important;
         }
         html.light .btn-electric {
-            background: linear-gradient(135deg, #34373e 0%, #25282e 100%) !important;
-            color: #faf7f0 !important;
+            background: linear-gradient(135deg, #434852 0%, #31353d 100%) !important;
+            color: #ffffff !important;
             font-weight: 700 !important;
-            box-shadow: 0 4px 12px rgba(39, 41, 46, 0.18) !important;
+            box-shadow: 0 4px 12px rgba(49, 53, 61, 0.22) !important;
         }
         html.light .btn-secondary {
-            background: #eae5da !important;
-            border-color: #cfc8ba !important;
-            color: #2b2d33 !important;
+            background: #f4efe4 !important;
+            border-color: #d6cfc0 !important;
+            color: #31353d !important;
         }
         html.light .btn-secondary:hover {
-            background: #dfd9cc !important;
+            background: #e8e1d2 !important;
         }
         html.light .text-slate-100,
         html.light .text-zinc-100,
@@ -619,7 +619,7 @@
             document.documentElement.classList.add('dark');
             document.documentElement.classList.remove('light');
         }
-        localStorage.setItem('cargotrace_theme', newTheme);
+        localStorage.setItem('cargotrace_theme_v2', newTheme);
         updateThemeToggleUI(newTheme);
 
         // Switch all active 2D Leaflet maps basemaps
