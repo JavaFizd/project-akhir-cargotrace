@@ -23,6 +23,46 @@
             }
         };
     </script>
+    <style>
+        .login-cream-card {
+            background: rgba(248, 245, 238, 0.95) !important;
+            border: 1px solid #d5cfc1 !important;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45) !important;
+            color: #24272c !important;
+        }
+        .login-cream-card h2,
+        .login-cream-card .text-white {
+            color: #202328 !important;
+        }
+        .login-cream-card .text-zinc-300\/90,
+        .login-cream-card .text-slate-300\/85,
+        .login-cream-card .text-slate-200\/90,
+        .login-cream-card .text-slate-200\/85,
+        .login-cream-card .text-slate-100 {
+            color: #4b4e57 !important;
+        }
+        .login-cream-card .login-glass-input {
+            background: #fdfcf9 !important;
+            border: 1px solid #cfc8ba !important;
+            color: #202328 !important;
+        }
+        .login-cream-card .login-glass-input::placeholder {
+            color: #84817a !important;
+        }
+        .login-cream-card .role-card {
+            background: #ece7dc !important;
+            border-color: #cfc8ba !important;
+        }
+        .login-cream-card .role-card.role-active {
+            background: #2f3238 !important;
+            border-color: #23252a !important;
+            box-shadow: 0 8px 18px rgba(35, 37, 42, 0.2) !important;
+        }
+        .login-cream-card .role-card.role-active span,
+        .login-cream-card .role-card.role-active svg {
+            color: #faf7f0 !important;
+        }
+    </style>
 </head>
 <body class="relative min-h-screen overflow-x-hidden bg-[#0c0d10] text-zinc-100 antialiased">
     {{-- Full-Bleed Full-Color Port & Logistics Cover Backdrop --}}
@@ -115,9 +155,9 @@
                 </div>
             </section>
 
-            {{-- Right Soft Black & Gray Login Panel --}}
+            {{-- Right Soft Cream & Soft Gray Login Panel --}}
             <section class="lg:col-span-5">
-                <div class="login-glass-panel mx-auto w-full max-w-[425px] rounded-[20px] px-7 py-8 sm:px-9 sm:py-9 lg:ml-auto lg:mr-0" style="background: rgba(18, 20, 24, 0.90) !important; border: 1px solid rgba(255, 255, 255, 0.12) !important; box-shadow: 0 24px 50px rgba(0,0,0,0.8) !important;">
+                <div class="login-cream-card mx-auto w-full max-w-[425px] rounded-[20px] px-7 py-8 sm:px-9 sm:py-9 lg:ml-auto lg:mr-0">
                     <div class="mb-6 flex flex-col items-center text-center">
                         <x-brand-logo size="lg" :subtitle="__('cargotrace.app_system')" />
 
@@ -146,9 +186,9 @@
                             data-demo-pass="AdminCargo2026!"
                             onclick="selectLoginRole('ADMIN', true)"
                             title="Company Administrator Portal"
-                            class="role-card relative flex min-h-[76px] flex-col items-center justify-center rounded-xl border border-zinc-200 bg-white/15 px-2 py-2.5 text-center shadow-[0_0_20px_rgba(255,255,255,0.08)] transition"
+                            class="role-card role-active relative flex min-h-[76px] flex-col items-center justify-center rounded-xl border px-2 py-2.5 text-center transition"
                         >
-                            <span class="role-check absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-zinc-100 text-zinc-950 shadow-md">
+                            <span class="role-check absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#2f3238] text-[#faf7f0] border border-[#faf7f0] shadow-md">
                                 <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                                 </svg>
@@ -273,8 +313,8 @@
                             </button>
                         </div>
 
-                        {{-- Clean Sign In Button (Platinum White on Soft Black) --}}
-                        <button type="submit" id="login-submit-btn" class="mt-2 w-full rounded-lg bg-zinc-100 py-2.5 text-[15px] font-bold tracking-wide text-zinc-950 shadow-[0_8px_22px_rgba(0,0,0,0.45)] transition duration-200 hover:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-300/60">
+                        {{-- Clean Sign In Button (Soft Charcoal Gray on Soft Cream) --}}
+                        <button type="submit" id="login-submit-btn" class="mt-2 w-full rounded-lg bg-[#2f3238] py-2.5 text-[15px] font-bold tracking-wide text-[#faf7f0] shadow-[0_8px_20px_rgba(35,37,42,0.28)] transition duration-200 hover:bg-[#23252a] focus:outline-none focus:ring-2 focus:ring-zinc-500/50">
                             Sign In
                         </button>
                     </form>
@@ -354,12 +394,10 @@
 
                 if (isTarget) {
                     targetCard = card;
-                    card.classList.add('border-zinc-200', 'bg-white/15', 'shadow-[0_0_20px_rgba(255,255,255,0.08)]');
-                    card.classList.remove('border-white/15', 'bg-white/[0.04]');
+                    card.classList.add('role-active');
                     if (check) check.classList.remove('hidden');
                 } else {
-                    card.classList.remove('border-zinc-200', 'bg-white/15', 'shadow-[0_0_20px_rgba(255,255,255,0.08)]');
-                    card.classList.add('border-white/15', 'bg-white/[0.04]');
+                    card.classList.remove('role-active');
                     if (check) check.classList.add('hidden');
                 }
             });

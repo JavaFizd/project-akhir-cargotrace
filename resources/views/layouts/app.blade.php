@@ -6,16 +6,16 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'FizdTrace') — Global Logistics & Risk Intelligence</title>
     
-    {{-- Instant Dark/Light Theme Initialization to prevent white flash --}}
+    {{-- Instant Theme Initialization: Default to Soft Cream & Soft Gray --}}
     <script>
         (function() {
             var savedTheme = localStorage.getItem('cargotrace_theme');
-            if (savedTheme === 'light') {
-                document.documentElement.classList.remove('dark');
-                document.documentElement.classList.add('light');
-            } else {
+            if (savedTheme === 'dark') {
                 document.documentElement.classList.add('dark');
                 document.documentElement.classList.remove('light');
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.documentElement.classList.add('light');
             }
         })();
     </script>
@@ -37,132 +37,161 @@
     <script src="{{ asset('js/cargotrace-globe-engine.js') }}?v={{ @filemtime(public_path('js/cargotrace-globe-engine.js')) ?: time() }}"></script>
     <style>
         /* ==========================================================================
-           Soft Black & Soft Gray Professional Enterprise Theme (Default Dark)
+           Soft Cream & Soft Gray Professional Theme (Default) + Soft Gray Dark Mode
            ========================================================================== */
         html.dark body {
-            background-color: #0d0e11 !important;
-            color: #e4e4e7 !important;
+            background-color: #1f2126 !important;
+            color: #f3ede0 !important;
         }
         html.dark .ocean-backdrop {
-            background: linear-gradient(165deg, #0c0d10 0%, #121418 55%, #17191e 100%) !important;
+            background: linear-gradient(165deg, #1b1d22 0%, #22252b 55%, #282b32 100%) !important;
         }
         html.dark .glass-panel {
-            background: rgba(20, 22, 27, 0.94) !important;
+            background: rgba(34, 37, 43, 0.94) !important;
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08) !important;
-            box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+            border: 1px solid rgba(235, 227, 210, 0.12) !important;
+            box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.65) !important;
         }
         html.dark .glass-card {
-            background: rgba(26, 28, 34, 0.90) !important;
-            border: 1px solid rgba(255, 255, 255, 0.07) !important;
-            box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.55) !important;
+            background: rgba(42, 45, 52, 0.90) !important;
+            border: 1px solid rgba(235, 227, 210, 0.10) !important;
+            box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.45) !important;
         }
         html.dark aside#app-sidebar {
-            background: #101115 !important;
-            border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+            background: #1a1c21 !important;
+            border-right: 1px solid rgba(235, 227, 210, 0.10) !important;
         }
         html.dark header {
-            background: rgba(16, 17, 21, 0.94) !important;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+            background: rgba(28, 30, 35, 0.94) !important;
+            border-bottom: 1px solid rgba(235, 227, 210, 0.10) !important;
         }
         html.dark .navy-input {
-            background-color: #181a20 !important;
-            border-color: rgba(255, 255, 255, 0.12) !important;
-            color: #f4f4f5 !important;
+            background-color: #282b32 !important;
+            border-color: rgba(235, 227, 210, 0.16) !important;
+            color: #f5f0e6 !important;
         }
         html.dark .btn-electric {
-            background: linear-gradient(135deg, #f4f4f5 0%, #d4d4d8 100%) !important;
-            color: #09090b !important;
+            background: linear-gradient(135deg, #f3ede0 0%, #e4dac6 100%) !important;
+            color: #1f2126 !important;
             font-weight: 700 !important;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
-        }
-        html.dark .btn-electric:hover {
-            filter: brightness(1.05);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3) !important;
         }
         html.dark .bg-ocean-950\/65,
         html.dark .bg-ocean-950\/60,
         html.dark .bg-ocean-950\/50,
         html.dark .bg-ocean-850\/75 {
-            background-color: rgba(24, 26, 32, 0.92) !important;
-            border-color: rgba(255, 255, 255, 0.09) !important;
+            background-color: rgba(38, 41, 48, 0.92) !important;
+            border-color: rgba(235, 227, 210, 0.12) !important;
         }
 
         /* ==========================================================================
-           FizdTrace Comprehensive Light / Dark Mode Theming System
+           Default Light Theme: Soft Cream & Soft Gray
            ========================================================================== */
         html.light body {
-            background-color: #f1f5f9 !important;
-            color: #0f172a !important;
+            background-color: #f3efe6 !important;
+            color: #27292e !important;
         }
         html.light .ocean-backdrop {
-            background:
-                radial-gradient(circle at 12% 15%, rgba(186, 230, 253, 0.45) 0%, transparent 45%),
-                radial-gradient(circle at 86% 18%, rgba(191, 219, 254, 0.40) 0%, transparent 45%),
-                linear-gradient(160deg, #f8fafc 0%, #f1f5f9 50%, #e2e8f0 100%) !important;
+            background: linear-gradient(160deg, #f7f4ec 0%, #f1ece1 55%, #eae4d6 100%) !important;
         }
         html.light .glass-panel {
-            background: rgba(255, 255, 255, 0.88) !important;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-color: rgba(203, 213, 225, 0.8) !important;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.04) !important;
+            background: rgba(252, 250, 245, 0.94) !important;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid #dbd4c6 !important;
+            box-shadow: 0 10px 24px -8px rgba(45, 42, 36, 0.08) !important;
         }
         html.light .glass-card {
-            background: rgba(255, 255, 255, 0.92) !important;
-            border-color: rgba(226, 232, 240, 0.9) !important;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+            background: #fdfcf9 !important;
+            border: 1px solid #e0dad0 !important;
+            box-shadow: 0 3px 10px -3px rgba(45, 42, 36, 0.06) !important;
         }
         html.light aside#app-sidebar {
-            background: #ffffff !important;
-            border-right-color: #e2e8f0 !important;
+            background: #eae5da !important;
+            border-right: 1px solid #d5cfc1 !important;
         }
         html.light header {
-            background: rgba(255, 255, 255, 0.9) !important;
-            border-bottom-color: #e2e8f0 !important;
+            background: rgba(247, 244, 236, 0.94) !important;
+            border-bottom: 1px solid #d8d2c5 !important;
         }
         html.light .navy-input {
-            background-color: #ffffff !important;
-            border-color: #cbd5e1 !important;
-            color: #0f172a !important;
+            background-color: #fdfcf9 !important;
+            border-color: #cfc8ba !important;
+            color: #27292e !important;
         }
         html.light .navy-input::placeholder {
-            color: #94a3b8 !important;
+            color: #7c7a74 !important;
+        }
+        html.light .btn-electric {
+            background: linear-gradient(135deg, #34373e 0%, #25282e 100%) !important;
+            color: #faf7f0 !important;
+            font-weight: 700 !important;
+            box-shadow: 0 4px 12px rgba(39, 41, 46, 0.18) !important;
+        }
+        html.light .btn-secondary {
+            background: #eae5da !important;
+            border-color: #cfc8ba !important;
+            color: #2b2d33 !important;
+        }
+        html.light .btn-secondary:hover {
+            background: #dfd9cc !important;
         }
         html.light .text-slate-100,
+        html.light .text-zinc-100,
         html.light .text-white {
-            color: #0f172a !important;
+            color: #23252a !important;
         }
-        html.light .text-slate-200 {
-            color: #1e293b !important;
+        html.light .text-slate-200,
+        html.light .text-zinc-200 {
+            color: #363940 !important;
         }
-        html.light .text-slate-300 {
-            color: #334155 !important;
+        html.light .text-slate-300,
+        html.light .text-zinc-300 {
+            color: #4b4e57 !important;
         }
-        html.light .text-slate-400 {
-            color: #64748b !important;
+        html.light .text-slate-400,
+        html.light .text-zinc-400 {
+            color: #6b6e76 !important;
+        }
+        html.light .text-sky-300,
+        html.light .text-sky-400 {
+            color: #0284c7 !important;
+        }
+        html.light .text-emerald-300,
+        html.light .text-emerald-400 {
+            color: #047857 !important;
+        }
+        html.light .text-rose-300,
+        html.light .text-rose-400 {
+            color: #be123c !important;
+        }
+        html.light .text-amber-300,
+        html.light .text-amber-400 {
+            color: #b45309 !important;
         }
         html.light .bg-ocean-950\/65,
+        html.light .bg-ocean-950\/60,
         html.light .bg-ocean-950\/50,
         html.light .bg-ocean-850\/75 {
-            background-color: rgba(241, 245, 249, 0.9) !important;
-            border-color: #cbd5e1 !important;
+            background-color: #ece7dc !important;
+            border-color: #d5cfc1 !important;
         }
         html.light .cargotrace-map {
-            background: #e2e8f0 !important;
+            background: #e8e3d8 !important;
         }
         html.light .cargotrace-zoom-hud,
         html.light .cargotrace-nav-toolbar,
         html.light .cargotrace-basemap-control {
-            background: rgba(255, 255, 255, 0.92) !important;
-            border-color: rgba(203, 213, 225, 0.8) !important;
-            color: #0f172a !important;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+            background: rgba(252, 250, 245, 0.95) !important;
+            border-color: #d5cfc1 !important;
+            color: #23252a !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
         }
         html.light .cargotrace-nav-btn {
-            background: #f1f5f9 !important;
-            color: #0f172a !important;
-            border-color: #cbd5e1 !important;
+            background: #f3efe6 !important;
+            color: #23252a !important;
+            border-color: #d5cfc1 !important;
         }
         html.light .cargotrace-nav-btn:hover {
             background: #e2e8f0 !important;
@@ -236,7 +265,7 @@
             <nav class="flex-1 space-y-5 text-[13px]">
                 <div>
                     <p class="mb-1.5 px-2.5 text-[10px] font-bold uppercase tracking-widest text-slate-400/80">{{ __('cargotrace.section_main') }}</p>
-                    <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 font-medium transition {{ request()->routeIs('dashboard') ? 'bg-zinc-100 text-zinc-950 font-bold shadow-sm' : 'text-zinc-300 hover:bg-zinc-800/70 hover:text-white' }}">
+                    <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 font-medium transition {{ request()->routeIs('dashboard') ? 'bg-[#2f3238] text-[#faf7f0] font-bold shadow-sm' : 'text-zinc-300 hover:bg-zinc-800/70 hover:text-white' }}">
                         <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0v-6a1 1 0 011-1h2a1 1 0 011 1v6" /></svg>
                         <span>{{ __('cargotrace.menu_dashboard') }}</span>
                     </a>
