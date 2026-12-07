@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-set -e
 
 PORT="${PORT:-10000}"
+echo "[FizdTrack] Booting container on PORT=${PORT}..."
 
 # Bind Apache dynamically to Railway / Render $PORT
-sed -ri "s/Listen 80/Listen ${PORT}/g" /etc/apache2/ports.conf
-sed -ri "s/:80>/:${PORT}>/g" /etc/apache2/sites-available/000-default.conf
+sed -ri "s/Listen [0-9]+/Listen ${PORT}/g" /etc/apache2/ports.conf
+sed -ri "s/<VirtualHost \*:[0-9]+>/<VirtualHost *:${PORT}>/g" /etc/apache2/sites-available/000-default.conf
 
 # Sensible production defaults so minimal env setup is required
 export APP_NAME="${APP_NAME:-FizdTrack}"
@@ -40,26 +40,35 @@ fi
 mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache storage/logs bootstrap/cache
 chown -R www-data:www-data storage bootstrap/cache
 
-# Clear stale cached config/views and optimize routes/views for production
+echo "[FizdTrack] Clearing old caches..."
 php artisan config:clear || true
 php artisan route:clear || true
 php artisan view:clear || true
 
-# Run database migrations safely
-php artisan migrate --force
+echo "[FizdTrack] Running migrations..."
+php artisan migrate --force || echo "[FizdTrack] Migration warning (continuing)"
 
-# Auto-seed demo users, shipments, ports, and countries if database is empty
-php -r "
+echo "[FizdTrack] Checking database seed..."
+USER_COUNT=$(php -r "
 require 'vendor/autoload.php';
 \$app = require 'bootstrap/app.php';
 \$app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
-if (\App\Models\User::count() === 0) {
-    exit(10);
-}
-" || php artisan db:seed --force
+echo \App\Models\User::count();
+" 2>/dev/null || echo "0")
 
+if [ "${USER_COUNT}" = "0" ]; then
+    echo "[FizdTrack] Seeding initial demo data..."
+    php artisan db:seed --force || echo "[FizdTrack] Seed warning (continuing)"
+else
+    echo "[FizdTrack] Database already has ${USER_COUNT} users, skipping seed."
+fi
+
+echo "[FizdTrack] Caching config and views..."
 php artisan config:cache || true
 php artisan route:cache || true
 php artisan view:cache || true
 
+chown -R www-data:www-data storage bootstrap/cache
+
+echo "[FizdTrack] Starting Apache on port ${PORT}..."
 exec apache2-foreground
