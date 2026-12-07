@@ -161,21 +161,40 @@
             color: #23252a !important;
         }
         html.light .text-slate-200,
+        html.light .text-slate-200\/90,
         html.light .text-zinc-200 {
             color: #363940 !important;
         }
         html.light .text-slate-300,
-        html.light .text-zinc-300 {
+        html.light .text-slate-300\/85,
+        html.light .text-slate-300\/80,
+        html.light .text-zinc-300,
+        html.light .text-zinc-300\/90 {
             color: #4b4e57 !important;
         }
         html.light .text-slate-400,
+        html.light .text-slate-400\/80,
         html.light .text-zinc-400 {
-            color: #6b6e76 !important;
+            color: #5E5952 !important;
+        }
+        html.light .table-ocean th,
+        html.light .navy-table th {
+            color: #5A554E !important;
+            border-bottom-color: #DFD4C1 !important;
+        }
+        html.light .table-ocean td,
+        html.light .navy-table td {
+            color: #3E3C3A !important;
+            border-bottom-color: #EFE9DC !important;
+        }
+        html.light .table-ocean tbody tr:hover,
+        html.light .navy-table tbody tr:hover {
+            background-color: #FAF7F0 !important;
         }
         html.light .text-sky-200,
         html.light .text-sky-300,
         html.light .text-sky-400 {
-            color: #2f3238 !important;
+            color: #3E3C3A !important;
         }
         html.light .text-emerald-200,
         html.light .text-emerald-300,
@@ -192,19 +211,58 @@
             color: #9a6b2f !important;
         }
         html.light .bg-sky-500,
+        html.light .bg-blue-600 {
+            background: #464340 !important;
+            border-color: #C69E68 !important;
+            color: #ffffff !important;
+        }
         html.light .bg-sky-500 *,
-        html.light .bg-blue-600,
         html.light .bg-blue-600 *,
+        html.light .bg-emerald-500,
+        html.light .bg-emerald-500 *,
         html.light .bg-\[\#2f3238\],
         html.light .bg-\[\#2f3238\] * {
             color: #ffffff !important;
         }
         html.light .bg-ocean-950\/65,
         html.light .bg-ocean-950\/60,
+        html.light .bg-ocean-950\/70,
+        html.light .bg-ocean-950\/80,
         html.light .bg-ocean-950\/50,
-        html.light .bg-ocean-850\/75 {
-            background-color: #ece7dc !important;
-            border-color: #d5cfc1 !important;
+        html.light .bg-ocean-900,
+        html.light .bg-ocean-900\/70,
+        html.light .bg-ocean-850\/75,
+        html.light .bg-slate-800,
+        html.light .bg-slate-800\/70,
+        html.light .bg-zinc-800,
+        html.light .bg-zinc-800\/70,
+        html.light .bg-slate-900,
+        html.light .bg-slate-900\/70 {
+            background-color: #FAF7F0 !important;
+            border-color: #DFD4C1 !important;
+            color: #3E3C3A !important;
+        }
+        html.light .bg-ocean-950\/70:hover,
+        html.light .bg-ocean-900:hover,
+        html.light .bg-slate-800:hover {
+            background-color: #EFE7D8 !important;
+            border-color: #C69E68 !important;
+        }
+        html.light .bg-sky-500\/10,
+        html.light .bg-sky-500\/15,
+        html.light .bg-sky-500\/20 {
+            background-color: #FAF7F0 !important;
+            border-color: #C69E68 !important;
+            color: #3E3C3A !important;
+        }
+        html.light #cargotrace-chat-toggle-btn {
+            background: linear-gradient(135deg, #464340 0%, #3E3C3A 100%) !important;
+            border: 1.5px solid #C69E68 !important;
+            color: #FAF7F0 !important;
+            box-shadow: 0 10px 25px rgba(62, 60, 58, 0.25) !important;
+        }
+        html.light #cargotrace-chat-toggle-btn * {
+            color: #FAF7F0 !important;
         }
         html.light .cargotrace-map {
             background: #e8e3d8 !important;
