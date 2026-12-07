@@ -103,43 +103,15 @@
     </style>
 </head>
 <body class="relative min-h-screen overflow-x-hidden bg-[#F4EEE3] text-[#3E3C3A] antialiased">
-    {{-- Bright Cream, White, Soft Gray & Champagne Gold Architectural Logistics Cover --}}
+    {{-- Exact Bright Cream, White, Soft Gray & Champagne Gold Logistics Cover Artwork --}}
     <div class="fixed inset-0 z-0 overflow-hidden bg-[#F4EEE3]">
         <img
             src="{{ asset('images/hero-port.jpg') }}?v={{ @filemtime(public_path('images/hero-port.jpg')) ?: 1 }}"
             alt="FizdTrack Global Maritime Terminal"
-            class="h-full w-full object-cover object-center"
-            style="filter: grayscale(0.92) brightness(1.32) contrast(0.90); opacity: 0.46;"
+            class="h-full w-full object-cover object-center opacity-100"
         >
-        {{-- Soft Cream-White Sky & Left-side Readability Wash --}}
-        <div class="absolute inset-0 bg-gradient-to-r from-[#F7F3EB]/92 via-[#F5EFE4]/70 to-[#FAF7F0]/45"></div>
-        <div class="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#FAF7F0]/90 to-transparent"></div>
-        <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#F4EEE3]/90 to-transparent"></div>
-
-        {{-- Sweeping Champagne-Gold Architectural Corner Ribbons --}}
-        <svg class="pointer-events-none absolute -left-16 -top-10 h-64 w-[520px] opacity-85" viewBox="0 0 520 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-                <linearGradient id="topGoldRibbon" x1="0" y1="0" x2="500" y2="180" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#D4B282" />
-                    <stop offset="55%" stop-color="#E8D7BC" />
-                    <stop offset="100%" stop-color="#C69E68" stop-opacity="0.15" />
-                </linearGradient>
-            </defs>
-            <path d="M-20 195C95 168 205 110 315 0H218C138 78 65 126 -20 148V195Z" fill="url(#topGoldRibbon)" />
-            <path d="M-20 148C65 126 138 78 218 0H0V148H-20Z" fill="#FAF7F0" fill-opacity="0.72" />
-        </svg>
-
-        <svg class="pointer-events-none absolute -bottom-8 -right-10 h-44 w-[540px] opacity-90" viewBox="0 0 540 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-                <linearGradient id="bottomGoldRibbon" x1="40" y1="170" x2="540" y2="20" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#E6D2B2" stop-opacity="0.2" />
-                    <stop offset="50%" stop-color="#C69E68" />
-                    <stop offset="100%" stop-color="#B0864F" />
-                </linearGradient>
-            </defs>
-            <path d="M40 180C220 145 385 92 540 18V56C392 122 230 165 75 180H40Z" fill="url(#bottomGoldRibbon)" />
-            <path d="M125 180C275 152 415 108 540 56V180H125Z" fill="#FAF7F0" fill-opacity="0.88" />
-        </svg>
+        {{-- Ultra-subtle left sky readability wash only behind hero text, preserving ship, truck, cranes & airplane --}}
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#FAF7F0]/35 via-transparent to-transparent"></div>
     </div>
 
     <div class="relative z-10 mx-auto flex min-h-screen max-w-[1360px] flex-col justify-between px-5 py-4 sm:px-8 lg:px-12">
