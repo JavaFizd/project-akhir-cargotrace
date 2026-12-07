@@ -65,18 +65,18 @@
     </style>
 </head>
 <body class="relative min-h-screen overflow-x-hidden bg-[#0c0d10] text-zinc-100 antialiased">
-    {{-- Full-Bleed Warm Cream & Soft Gray Harmonized Port Cover Backdrop (Zero Generic Blue) --}}
-    <div class="fixed inset-0 z-0 overflow-hidden bg-[#eae0cc]">
+    {{-- Full-Bleed Clean Muted Daylight Port Cover (Natural Colors, Zero Sunset & Zero Neon Blue) --}}
+    <div class="fixed inset-0 z-0 overflow-hidden bg-[#ebe2d0]">
         <img
             src="{{ asset('images/hero-port.jpg') }}?v={{ @filemtime(public_path('images/hero-port.jpg')) ?: 1 }}"
             alt="FizdTrace Global Maritime Terminal"
             class="h-full w-full object-cover object-center opacity-100"
-            style="filter: sepia(0.45) hue-rotate(-14deg) saturate(1.12) contrast(1.02) brightness(0.98);"
+            style="filter: saturate(0.58) contrast(1.03) brightness(1.04);"
         >
-        {{-- Warm Taupe-Gray & Cream gradient overlay --}}
-        <div class="absolute inset-0 bg-gradient-to-r from-[#292622]/78 via-[#443e35]/35 to-[#eae0cc]/30"></div>
-        <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#292622]/75 to-transparent"></div>
-        <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#292622]/55 to-transparent"></div>
+        {{-- Clean Soft Gray & Cream readability gradient --}}
+        <div class="absolute inset-0 bg-gradient-to-r from-[#23262c]/72 via-[#23262c]/22 to-[#ebe2d0]/25"></div>
+        <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#23262c]/65 to-transparent"></div>
+        <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#23262c]/45 to-transparent"></div>
     </div>
 
     <div class="relative z-10 mx-auto flex min-h-screen max-w-[1360px] flex-col justify-between px-5 py-4 sm:px-8 lg:px-12">

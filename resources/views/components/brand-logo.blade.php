@@ -2,7 +2,7 @@
 
 @php
     $iconClass = match ($size) {
-        'lg' => 'h-12 w-12',
+        'lg' => 'h-11 w-11',
         'sm' => 'h-9 w-9',
         default => 'h-10 w-10',
     };
@@ -15,43 +15,35 @@
 @endphp
 
 <div {{ $attributes->merge(['class' => 'inline-flex items-center gap-3']) }}>
-    {{-- Custom Bespoke FizdTrace Monogram: "F" + Anchor-"T" Emblem --}}
-    <svg class="{{ $iconClass }} shrink-0 drop-shadow-sm" width="48" height="48" style="max-width: 48px; max-height: 48px; width: 100%; aspect-ratio: 1/1;" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+    {{-- Sleek Connected "FT" Corporate Monogram with Subtle Maritime Anchor Curve --}}
+    <svg class="{{ $iconClass }} shrink-0 drop-shadow-sm" width="44" height="44" style="max-width: 44px; max-height: 44px; width: 100%; aspect-ratio: 1/1;" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-            <linearGradient id="ftShieldBg-{{ $size }}" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#454A54" />
-                <stop offset="100%" stop-color="#272A30" />
+            <linearGradient id="ftBg-{{ $size }}" x1="2" y1="2" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3A3F48" />
+                <stop offset="100%" stop-color="#22252A" />
             </linearGradient>
-            <linearGradient id="ftCreamGold-{{ $size }}" x1="12" y1="8" x2="38" y2="40" gradientUnits="userSpaceOnUse">
+            <linearGradient id="ftAccent-{{ $size }}" x1="12" y1="10" x2="36" y2="36" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#FAF7F0" />
-                <stop offset="50%" stop-color="#E2CFAF" />
-                <stop offset="100%" stop-color="#B8935A" />
+                <stop offset="100%" stop-color="#D4BC94" />
             </linearGradient>
         </defs>
 
-        {{-- Rounded Executive Shield Frame --}}
-        <rect x="3" y="3" width="42" height="42" rx="12" fill="url(#ftShieldBg-{{ $size }})" stroke="url(#ftCreamGold-{{ $size }})" stroke-width="2" />
+        {{-- Minimalist Rounded Square Badge --}}
+        <rect x="2.5" y="2.5" width="39" height="39" rx="11" fill="url(#ftBg-{{ $size }})" stroke="#D4BC94" stroke-opacity="0.45" stroke-width="1.5" />
 
-        {{-- Letter "F" (Left Crisp White-Cream Pillar) --}}
-        <path d="M12.5 14H23.5M12.5 14V34M12.5 23.2H20.5" stroke="#FAF7F0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        {{-- Connected Elegant "F" Flowing into Top Crossbar of "T" --}}
+        <path d="M12.5 32V14.5C12.5 13.1 13.6 12 15 12H33" stroke="#FAF7F0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+        {{-- Elegant Middle Bar of "F" --}}
+        <path d="M12.5 21.5H21.5" stroke="#FAF7F0" stroke-width="2.6" stroke-linecap="round" />
 
-        {{-- Letter "T" Shaped as Maritime Anchor (Top Ring, T-Crossbar, Shaft & Curved Flukes) --}}
-        {{-- Anchor Shackle Ring at Top of T --}}
-        <circle cx="30.5" cy="10.5" r="2.2" stroke="#E2CFAF" stroke-width="1.8" />
-        {{-- T Crossbar / Anchor Stock --}}
-        <path d="M23.5 14.5H37.5" stroke="url(#ftCreamGold-{{ $size }})" stroke-width="3" stroke-linecap="round" />
-        {{-- T Vertical Shaft --}}
-        <path d="M30.5 14.5V34.5" stroke="url(#ftCreamGold-{{ $size }})" stroke-width="2.8" stroke-linecap="round" />
-        {{-- Anchor Curved Flukes & Hooks at Bottom --}}
-        <path d="M22.5 28.5C22.5 33.2 26 36 30.5 36C35 36 38.5 33.2 38.5 28.5" stroke="#E2CFAF" stroke-width="2.6" stroke-linecap="round" />
-        {{-- Anchor Fluke Arrow Tips --}}
-        <path d="M20.8 29.8L22.5 27.2L24.5 29.5" stroke="#FAF7F0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M36.5 29.5L38.5 27.2L40.2 29.8" stroke="#FAF7F0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        {{-- Vertical "T" Stem Flowing into a Subtle, Minimalist Anchor Curve at Base --}}
+        <path d="M26.5 12V29.5C26.5 32.8 29.2 34.5 32 33.5C33.8 32.8 34.8 31.2 35 29.5" stroke="url(#ftAccent-{{ $size }})" stroke-width="2.8" stroke-linecap="round" />
+        <path d="M26.5 29.5C26.5 32.8 23.8 34.5 21 33.5C19.8 33 19 32 18.6 30.8" stroke="url(#ftAccent-{{ $size }})" stroke-width="2.4" stroke-linecap="round" />
     </svg>
 
     <div class="text-left leading-tight">
         <div class="notranslate {{ $titleClass }} font-extrabold tracking-tight text-white">
-            Fizd<span style="color: #B68D54;">Trace</span>
+            Fizd<span style="color: #A9895B;">Trace</span>
         </div>
         @if ($showTagline && $subText)
             <p class="text-[10.5px] font-semibold tracking-wide text-slate-300/85">{{ $subText }}</p>
