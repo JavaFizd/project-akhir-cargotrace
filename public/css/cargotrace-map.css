@@ -789,6 +789,8 @@ html.light .ct-corner-btn:hover {
     display: flex;
     flex-direction: column;
     width: 100%;
+    isolation: isolate;
+    z-index: 1;
 }
 
 .ct-map-footer-bar {
@@ -999,6 +1001,16 @@ html.light .ct-fs-close-btn {
 
 .cargotrace-map:not(.ct-map-dark-tiles) .leaflet-tile-pane {
     filter: none !important;
+}
+
+html.light .cargotrace-legend-bar {
+    background: #f4efe4 !important;
+    border-top: 1px solid #d5cfc1 !important;
+    color: #363940 !important;
+}
+
+html.light .cargotrace-legend-item {
+    color: #2b2e35 !important;
 }
 
 

@@ -114,6 +114,10 @@
         html.light header {
             background: rgba(255, 255, 255, 0.96) !important;
             border-bottom: 1px solid #cfd3da !important;
+            z-index: 40 !important;
+        }
+        html.light .text-rose-200 {
+            color: #be123c !important;
         }
         html.light .navy-input {
             background-color: #ffffff !important;
