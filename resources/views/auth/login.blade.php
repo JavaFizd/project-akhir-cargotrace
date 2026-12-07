@@ -37,7 +37,7 @@
             box-shadow: 0 14px 30px rgba(181, 141, 86, 0.14);
         }
         .login-cream-card {
-            background: rgba(250, 247, 240, 0.96) !important;
+            background: #FAF7F0 !important;
             border: 1px solid #E5DAC7 !important;
             box-shadow: 0 24px 60px rgba(62, 60, 58, 0.14) !important;
             color: #3E3C3A !important;
@@ -123,14 +123,14 @@
     </div>
 
     <div class="relative z-10 mx-auto flex min-h-screen max-w-[1360px] flex-col justify-between px-5 py-4 sm:px-8 lg:px-12">
-        {{-- Top Header Bar --}}
+        {{-- Top Header Bar (Desktop uses exact untouched image artwork on left; globe switcher stays interactive on top-right) --}}
         <header class="flex flex-wrap items-center justify-between gap-4">
-            <a href="{{ route('login') }}" class="group inline-flex items-center transition hover:opacity-95">
+            <a href="{{ route('login') }}" class="group inline-flex items-center transition hover:opacity-95 lg:opacity-0 lg:pointer-events-none">
                 <x-brand-logo size="md" tone="light" :subtitle="__('cargotrace.app_tagline')" />
             </a>
 
             <div class="flex items-center gap-4 sm:gap-5">
-                <nav class="hidden items-center gap-3 text-[13px] font-semibold text-[#4A4744] sm:flex">
+                <nav class="hidden items-center gap-3 text-[13px] font-semibold text-[#4A4744]">
                     <span>{{ __('cargotrace.nav_track') }}</span>
                     <span class="text-[#C69E68]">•</span>
                     <span>{{ __('cargotrace.nav_monitor') }}</span>
@@ -138,14 +138,16 @@
                     <span>{{ __('cargotrace.nav_optimize') }}</span>
                 </nav>
 
-                <x-globe-language-menu idPrefix="login" align="right" variant="minimal" tone="light" />
+                <div class="rounded-full bg-[#F4EEE3]/90 p-0.5">
+                    <x-globe-language-menu idPrefix="login" align="right" variant="minimal" tone="light" />
+                </div>
             </div>
         </header>
 
         {{-- Main Split Content --}}
         <main class="my-auto grid grid-cols-1 items-center gap-8 py-4 lg:grid-cols-12 lg:gap-10">
-            {{-- Left Hero Showcase (Positioned cleanly in the upper-left sky above the ship) --}}
-            <section class="lg:col-span-7 lg:-mt-24 space-y-3.5">
+            {{-- Left Hero Showcase (Visible on mobile/tablet; on desktop the untouched HD artwork displays this cleanly) --}}
+            <section class="lg:hidden space-y-3.5">
                 <div class="inline-flex items-center gap-2.5 rounded-full border border-[#DFD5C3] bg-white/92 px-3.5 py-1.5 shadow-sm backdrop-blur-md">
                     <span class="relative flex h-2.5 w-2.5">
                         <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#C69E68] opacity-75"></span>
@@ -199,8 +201,8 @@
             </section>
 
             {{-- Right Soft Cream & Soft Gray Login Panel --}}
-            <section class="lg:col-span-5">
-                <div class="login-cream-card mx-auto w-full max-w-[395px] rounded-[24px] px-7 py-7 sm:px-8 sm:py-8 lg:ml-auto lg:mr-0">
+            <section class="lg:col-span-5 lg:col-start-8">
+                <div class="login-cream-card mx-auto w-full max-w-[405px] rounded-[24px] px-7 py-7 sm:px-8 sm:py-8 lg:ml-auto lg:mr-0">
                     <div class="mb-5 flex flex-col items-center text-center">
                         <x-brand-logo size="lg" tone="light" :subtitle="__('cargotrace.app_system')" />
                         <div class="mt-4 h-px w-full bg-gradient-to-r from-transparent via-[#DFC59D]/80 to-transparent"></div>
@@ -405,8 +407,8 @@
 
         {{-- Bottom Copyright Footer --}}
         <footer class="flex flex-wrap items-center justify-between gap-3 pt-2 text-[11px] font-medium text-[#5A554E]">
-            <p>© {{ date('Y') }} FizdTrack. All rights reserved.</p>
-            <p class="notranslate text-[11px] font-medium text-[#5A554E]">UTC <span data-live-tz="UTC">--:--:--</span> • WIB <span data-live-tz="Asia/Jakarta">--:--:--</span></p>
+            <p class="lg:opacity-0">© {{ date('Y') }} FizdTrack. All rights reserved.</p>
+            <p class="notranslate rounded bg-[#EFEAE0]/95 px-2 py-0.5 text-[11px] font-medium text-[#5A554E]">UTC <span data-live-tz="UTC">--:--:--</span> • WIB <span data-live-tz="Asia/Jakarta">--:--:--</span></p>
         </footer>
     </div>
 
