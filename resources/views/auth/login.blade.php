@@ -66,16 +66,17 @@
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
         .login-cream-card .login-glass-input:focus {
-            outline: none;
+            outline: none !important;
             border-color: #C69E68 !important;
-            box-shadow: 0 0 0 3px rgba(198, 158, 104, 0.2) !important;
+            box-shadow: none !important;
         }
         .login-cream-card .login-glass-input::placeholder {
             color: #928B80 !important;
         }
         .login-cream-card .role-card {
             background: #FFFFFF !important;
-            border-color: #E2D9C8 !important;
+            border: 1px solid #E2D9C8 !important;
+            box-shadow: none !important;
         }
         .login-cream-card .role-card:hover {
             border-color: #C69E68 !important;
@@ -83,8 +84,8 @@
         }
         .login-cream-card .role-card.role-active {
             background: #464340 !important;
-            border-color: #3E3C3A !important;
-            box-shadow: 0 8px 18px rgba(62, 60, 58, 0.22) !important;
+            border: 1px solid #C69E68 !important;
+            box-shadow: 0 6px 14px rgba(62, 60, 58, 0.16) !important;
         }
         .login-cream-card .role-card.role-active span,
         .login-cream-card .role-card.role-active svg {

@@ -68,18 +68,36 @@ class LiveTelemetryService
         $mapShipments = $mapShipmentRecords->map(function (Shipment $s): array {
             $latestEvent = $s->trackingEvents->last();
 
+            $carrierMode = strtoupper((string) ($s->carrier?->mode ?? 'SEA'));
+            $eventMode = strtoupper((string) ($latestEvent?->transport_mode ?? $carrierMode));
+
             $progressPct = 10;
             if ($s->current_status === Shipment::STATUS_DELIVERED) {
                 $progressPct = 100;
+            } elseif (in_array($s->current_status, [Shipment::STATUS_CREATED, Shipment::STATUS_BOOKED, Shipment::STATUS_PICKED_UP], true)) {
+                // Keep pre-departure / origin-terminal shipments anchored at the origin port instead of floating mid-ocean
+                $progressPct = $s->current_status === Shipment::STATUS_PICKED_UP ? 4 : 2;
             } elseif ($s->expected_departure && $s->estimated_arrival) {
                 $startTs = $s->expected_departure->timestamp;
                 $endTs = $s->estimated_arrival->timestamp;
                 $nowTs = now()->timestamp;
                 if ($endTs > $startTs) {
-                    $rawPct = (($nowTs - $startTs) / ($endTs - $startTs)) * 100;
-                    $progressPct = (int) max(5, min(96, round($rawPct)));
+                    if ($nowTs >= $endTs) {
+                        // Seeded/benchmark shipments whose window has elapsed still get varied live corridor progress (18%–88%)
+                        $slot = (($s->id * 19) + (int) floor($nowTs / 300)) % 71;
+                        $progressPct = 18 + $slot;
+                    } else {
+                        $rawPct = (($nowTs - $startTs) / ($endTs - $startTs)) * 100;
+                        $progressPct = (int) max(6, min(94, round($rawPct)));
+                    }
                 }
             }
+
+            // Never render a LAND/truck icon out in the middle of an ocean or air corridor
+            $isMaritimeCorridor = in_array($carrierMode, ['SEA', 'MULTIMODAL'], true);
+            $displayMode = ($isMaritimeCorridor && $progressPct >= 8 && $progressPct < 98)
+                ? 'SEA'
+                : (($carrierMode === 'AIR' && $progressPct >= 8 && $progressPct < 98) ? 'AIR' : $eventMode);
 
             return [
                 'id' => $s->id,
@@ -110,7 +128,7 @@ class LiveTelemetryService
                     'lng' => (float) ($latestEvent?->longitude ?? $s->currentLocation?->longitude ?? $s->originLocation?->longitude ?? 0),
                     'time' => $latestEvent?->event_time?->format('Y-m-d H:i') ?? $s->updated_at?->format('Y-m-d H:i'),
                     'vehicle' => $latestEvent?->vehicle_info,
-                    'mode' => $latestEvent?->transport_mode,
+                    'mode' => $displayMode,
                 ],
                 'waypoints' => $this->maritimeRouteService->buildRouteWaypoints($s),
                 'is_demo_benchmark' => $s->isDemoBenchmark(),

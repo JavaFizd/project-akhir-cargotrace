@@ -8,28 +8,71 @@
          DEDICATED CUSTOMER PORTAL VIEW (Strictly Scoped to Customer's Own Cargo)
          ===================================================================== --}}
     <div class="space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-4">
-            <div>
-                <div class="mb-1 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-1 text-[11px] font-bold text-emerald-300">
-                    <span>🏢 PORTAL PELANGGAN</span>
-                    <span>•</span>
-                    <span>{{ auth()->user()->company_name ?? auth()->user()->name }}</span>
+        <div class="glass-panel rounded-3xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#DFD4C1]/60 pb-3.5">
+                <div>
+                    <div class="mb-1 inline-flex items-center gap-2 rounded-full border border-[#C69E68]/60 bg-[#FAF7F0] px-3 py-0.5 text-[11px] font-bold text-[#3E3C3A]">
+                        <span class="h-2 w-2 rounded-full bg-[#C69E68]"></span>
+                        <span>PORTAL PELANGGAN</span>
+                        <span class="text-[#C69E68]">•</span>
+                        <span>{{ auth()->user()->company_name ?? auth()->user()->name }}</span>
+                    </div>
+                    <h1 class="text-xl font-extrabold tracking-tight text-white sm:text-2xl">Ringkasan Pengiriman Saya</h1>
+                    <p class="mt-0.5 text-xs text-slate-300">
+                        Pantau status terbaru, estimasi tiba (ETA), serta peta rute khusus untuk pengiriman milik perusahaan Anda.
+                    </p>
                 </div>
-                <h1 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Ringkasan Pengiriman Saya</h1>
-                <p class="mt-1 text-sm text-slate-300">
-                    Pantau status terbaru, estimasi tiba (ETA), serta peta rute khusus untuk pengiriman milik perusahaan Anda.
-                </p>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="document.getElementById('customer-booking-modal').classList.remove('hidden')" class="btn-electric text-xs">
+                        Pesan Kargo (Web &amp; Email)
+                    </button>
+                    <a href="{{ route('shipments.index') }}" class="btn-secondary text-xs">
+                        Semua Pengiriman Saya →
+                    </a>
+                    <a href="{{ route('tracking.history') }}" class="btn-secondary text-xs">
+                        Riwayat Perjalanan
+                    </a>
+                </div>
             </div>
-            <div class="flex flex-wrap items-center gap-2.5">
-                <button type="button" onclick="document.getElementById('customer-booking-modal').classList.remove('hidden')" class="btn-electric text-xs">
-                    ✉️ Pesan Kargo (Web & Email)
-                </button>
-                <a href="{{ route('shipments.index') }}" class="btn-secondary text-xs">
-                    📦 Semua Pengiriman Saya →
-                </a>
-                <a href="{{ route('tracking.history') }}" class="btn-secondary text-xs">
-                    ⏱️ Riwayat Perjalanan
-                </a>
+
+            {{-- Customer Asymmetric KPI Strip: 1 Charcoal-Gold Card + 3 Compact Cards --}}
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-12">
+                <div class="sm:col-span-5 rounded-2xl border border-[#C69E68]/70 bg-[#3E3C3A] p-4 text-[#FAF7F0] shadow-md">
+                    <p class="text-[10.5px] font-bold uppercase tracking-widest text-[#DFC59D]">Total Pengiriman Saya</p>
+                    <p class="notranslate mt-1 text-3xl font-extrabold text-white" style="color: #FFFFFF !important;">{{ $metrics['total_shipments'] }}</p>
+                    <p class="mt-1 text-[11px] text-[#E6DDD0]">Terpantau aktif untuk {{ auth()->user()->company_name ?? auth()->user()->name }}</p>
+                </div>
+                <div class="sm:col-span-2 glass-card rounded-2xl p-3.5">
+                    <p class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">Dalam Perjalanan</p>
+                    <p class="notranslate mt-1.5 text-2xl font-extrabold text-sky-400">{{ $metrics['in_transit_count'] }}</p>
+                </div>
+                <div class="sm:col-span-2 glass-card rounded-2xl p-3.5">
+                    <p class="text-[10.5px] font-bold uppercase tracking-wider text-emerald-300">Sudah Sampai</p>
+                    <p class="notranslate mt-1.5 text-2xl font-extrabold text-emerald-400">{{ $metrics['delivered_count'] }}</p>
+                </div>
+                <div class="sm:col-span-3 glass-card rounded-2xl p-3.5">
+                    <p class="text-[10.5px] font-bold uppercase tracking-wider text-rose-300">Terlambat / Kendala</p>
+                    <p class="notranslate mt-1.5 text-2xl font-extrabold text-rose-400">{{ $metrics['delayed_count'] }}</p>
+                </div>
+            </div>
+
+            {{-- Customer Live Tracking Map (Map-First) --}}
+            <div class="space-y-3 pt-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-sm font-bold text-white">Peta Pantau Pengiriman Perusahaan Anda</h2>
+                        <p class="text-xs text-slate-400">Menampilkan posisi terkini dan jalur pengiriman khusus milik {{ auth()->user()->company_name ?? auth()->user()->name }}.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" onclick="filterCustomerMapMode('ALL')" data-cust-mode="ALL" class="cust-mode-btn rounded-lg bg-[#464340] border border-[#C69E68] px-3 py-1 text-[11px] font-bold text-white transition" style="color: #FFFFFF !important;">Semua ({{ count($mapShipments) }})</button>
+                        <button type="button" onclick="filterCustomerMapMode('SEA')" data-cust-mode="SEA" class="cust-mode-btn rounded-lg border border-[#DFD4C1] bg-[#FAF7F0] px-3 py-1 text-[11px] font-semibold text-[#3E3C3A] hover:border-[#C69E68] transition">Kapal Laut</button>
+                        <button type="button" onclick="filterCustomerMapMode('AIR')" data-cust-mode="AIR" class="cust-mode-btn rounded-lg border border-[#DFD4C1] bg-[#FAF7F0] px-3 py-1 text-[11px] font-semibold text-[#3E3C3A] hover:border-[#C69E68] transition">Pesawat</button>
+                        <button type="button" onclick="filterCustomerMapMode('LAND')" data-cust-mode="LAND" class="cust-mode-btn rounded-lg border border-[#DFD4C1] bg-[#FAF7F0] px-3 py-1 text-[11px] font-semibold text-[#3E3C3A] hover:border-[#C69E68] transition">Truk Darat</button>
+                    </div>
+                </div>
+                <div class="notranslate overflow-hidden rounded-2xl border border-[#DFD4C1] shadow-xl">
+                    <div id="customer-dashboard-map" class="cargotrace-map h-[440px] w-full"></div>
+                </div>
             </div>
         </div>
 
@@ -54,45 +97,6 @@
                 <pre class="mt-3 whitespace-pre-wrap rounded-xl border border-white/10 bg-black/35 p-3.5 font-sans text-xs leading-relaxed text-zinc-200">{{ $emailPreview['body'] }}</pre>
             </div>
         @endif
-
-        {{-- Customer KPI Summary --}}
-        <div class="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
-            <div class="glass-card rounded-2xl p-4">
-                <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Pengiriman Saya</p>
-                <p class="notranslate mt-1.5 text-2xl font-extrabold text-white">{{ $metrics['total_shipments'] }}</p>
-            </div>
-            <div class="glass-card rounded-2xl border-sky-400/20 p-4">
-                <p class="text-[11px] font-semibold uppercase tracking-wider text-sky-300">Dalam Perjalanan</p>
-                <p class="notranslate mt-1.5 text-2xl font-extrabold text-sky-400">{{ $metrics['in_transit_count'] }}</p>
-            </div>
-            <div class="glass-card rounded-2xl border-emerald-400/20 p-4">
-                <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">Sudah Sampai</p>
-                <p class="notranslate mt-1.5 text-2xl font-extrabold text-emerald-400">{{ $metrics['delivered_count'] }}</p>
-            </div>
-            <div class="glass-card rounded-2xl border-rose-400/20 p-4">
-                <p class="text-[11px] font-semibold uppercase tracking-wider text-rose-300">Terlambat / Kendala</p>
-                <p class="notranslate mt-1.5 text-2xl font-extrabold text-rose-400">{{ $metrics['delayed_count'] }}</p>
-            </div>
-        </div>
-
-        {{-- Customer Live Tracking Map (Strictly Scoped to Customer's Own Shipments) --}}
-        <div class="glass-panel rounded-3xl p-5">
-            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <div>
-                    <h2 class="text-base font-bold text-white">Peta Pantau Pengiriman Perusahaan Anda</h2>
-                    <p class="text-xs text-slate-400">Menampilkan posisi terkini dan jalur pengiriman khusus milik {{ auth()->user()->company_name ?? auth()->user()->name }}.</p>
-                </div>
-                <div class="flex flex-wrap items-center gap-1.5">
-                    <button type="button" onclick="filterCustomerMapMode('ALL')" data-cust-mode="ALL" class="cust-mode-btn rounded-lg bg-zinc-100 px-2.5 py-1 text-[11px] font-bold text-zinc-950 transition">Semua ({{ count($mapShipments) }})</button>
-                    <button type="button" onclick="filterCustomerMapMode('SEA')" data-cust-mode="SEA" class="cust-mode-btn rounded-lg border border-zinc-700 bg-zinc-800/70 px-2.5 py-1 text-[11px] font-semibold text-zinc-300 hover:text-white transition">🚢 Kapal</button>
-                    <button type="button" onclick="filterCustomerMapMode('AIR')" data-cust-mode="AIR" class="cust-mode-btn rounded-lg border border-zinc-700 bg-zinc-800/70 px-2.5 py-1 text-[11px] font-semibold text-zinc-300 hover:text-white transition">✈️ Pesawat</button>
-                    <button type="button" onclick="filterCustomerMapMode('LAND')" data-cust-mode="LAND" class="cust-mode-btn rounded-lg border border-zinc-700 bg-zinc-800/70 px-2.5 py-1 text-[11px] font-semibold text-zinc-300 hover:text-white transition">🚛 Truk</button>
-                </div>
-            </div>
-            <div class="notranslate overflow-hidden rounded-2xl border border-slate-400/20 shadow-xl">
-                <div id="customer-dashboard-map" class="cargotrace-map h-[400px] w-full"></div>
-            </div>
-        </div>
 
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {{-- Customer Own Shipments List --}}
@@ -293,143 +297,172 @@
         </div>
     </div>
 
-    {{-- Header + Live FX Mini Ticker + Manual Force Sync --}}
-    <div class="flex flex-wrap items-center justify-between gap-4">
-        <div>
-            <h1 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">{{ __('cargotrace.menu_dashboard') }}</h1>
-            <p class="mt-1 text-sm text-slate-300">
-                Real-time multimodal visibility & supply chain risk intelligence across {{ $countries->count() }} countries & {{ $mapPorts->count() }} global ports.
-            </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3">
-            <div id="live-fx-strip" class="notranslate hidden items-center gap-3 rounded-xl border border-slate-400/15 bg-ocean-950/65 px-3.5 py-2 text-xs xl:flex">
-                @foreach (['IDR', 'EUR', 'CNY', 'JPY'] as $fxCode)
-                    @if ($fxRate = $rates->get($fxCode))
-                        <div class="flex items-center gap-1.5">
-                            <span class="font-semibold text-slate-400">USD/{{ $fxCode }}</span>
-                            <span class="font-mono font-bold text-slate-100">{{ number_format((float) $fxRate->rate, $fxCode === 'IDR' ? 0 : 2) }}</span>
-                            <span class="text-[10px] {{ $fxRate->change_pct >= 0 ? 'text-amber-300' : 'text-emerald-400' }}">
-                                {{ $fxRate->change_pct >= 0 ? '+' : '' }}{{ number_format((float) $fxRate->change_pct, 2) }}%
-                            </span>
-                        </div>
-                        @if (!$loop->last)
-                            <span class="text-slate-700">•</span>
-                        @endif
-                    @endif
-                @endforeach
+    {{-- =====================================================================
+         MAP-FIRST WORKSPACE: Asymmetric Charcoal-Gold Command Strip + Full-Width Live Map
+         ===================================================================== --}}
+    <div class="glass-panel rounded-3xl p-4 sm:p-5 space-y-4">
+        {{-- Top Command Header + Live FX + Actions --}}
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#DFD4C1]/60 pb-3.5">
+            <div>
+                <div class="flex items-center gap-2.5">
+                    <span class="inline-flex h-2.5 w-2.5 rounded-full bg-[#C69E68]"></span>
+                    <h1 class="text-xl font-extrabold tracking-tight text-white sm:text-2xl">{{ __('cargotrace.menu_dashboard') }}</h1>
+                </div>
+                <p class="mt-0.5 text-xs text-slate-300">
+                    Global Map-First Command across {{ $countries->count() }} countries &amp; {{ $mapPorts->count() }} ports
+                </p>
             </div>
 
-            <button type="button" id="force-sync-btn" onclick="triggerManualLiveSync()" class="btn-secondary py-2 text-xs">
-                <svg id="force-sync-icon" class="h-3.5 w-3.5 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
-                <span>{{ __('cargotrace.sync_live_now') }}</span>
-            </button>
+            <div class="flex flex-wrap items-center gap-2.5">
+                <div id="live-fx-strip" class="notranslate hidden items-center gap-3 rounded-xl border border-[#DFD4C1]/60 bg-ocean-950/65 px-3 py-1.5 text-xs xl:flex">
+                    @foreach (['IDR', 'EUR', 'CNY', 'JPY'] as $fxCode)
+                        @if ($fxRate = $rates->get($fxCode))
+                            <div class="flex items-center gap-1.5">
+                                <span class="font-semibold text-slate-400">USD/{{ $fxCode }}</span>
+                                <span class="font-mono font-bold text-slate-100">{{ number_format((float) $fxRate->rate, $fxCode === 'IDR' ? 0 : 2) }}</span>
+                                <span class="text-[10px] {{ $fxRate->change_pct >= 0 ? 'text-amber-300' : 'text-emerald-400' }}">
+                                    {{ $fxRate->change_pct >= 0 ? '+' : '' }}{{ number_format((float) $fxRate->change_pct, 2) }}%
+                                </span>
+                            </div>
+                            @if (!$loop->last)
+                                <span class="text-[#C69E68]/50">•</span>
+                            @endif
+                        @endif
+                    @endforeach
+                </div>
 
-            @if (auth()->user()->isAdmin() || auth()->user()->isOperator())
-                <a href="{{ route('shipments.create') }}" class="btn-electric">
-                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
-                    <span>{{ __('cargotrace.new_shipment') }}</span>
-                </a>
-            @endif
-        </div>
-    </div>
+                <button type="button" id="force-sync-btn" onclick="triggerManualLiveSync()" class="btn-secondary py-1.5 text-xs">
+                    <svg id="force-sync-icon" class="h-3.5 w-3.5 text-[#B58D56]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                    <span>{{ __('cargotrace.sync_live_now') }}</span>
+                </button>
 
-    {{-- Live MySQL KPI Cards --}}
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-        <div class="glass-card rounded-2xl p-4">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">{{ __('cargotrace.total_shipments') }}</p>
-            <p id="kpi-total-shipments" class="notranslate mt-2 text-3xl font-extrabold text-white">{{ $metrics['total_shipments'] }}</p>
-            <p class="mt-1 text-[11px] text-slate-400">Created: <span id="kpi-created-count" class="notranslate font-semibold text-slate-200">{{ $metrics['created_count'] }}</span> • Booked: <span id="kpi-booked-count" class="notranslate font-semibold text-slate-200">{{ $metrics['booked_count'] }}</span></p>
-        </div>
-
-        <div class="glass-card rounded-2xl p-4">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-sky-300">{{ __('cargotrace.in_transit') }}</p>
-            <p id="kpi-in-transit" class="notranslate mt-2 text-3xl font-extrabold text-sky-400">{{ $metrics['in_transit_count'] }}</p>
-            <p class="mt-1 text-[11px] text-slate-400">Picked Up: <span id="kpi-picked-up" class="notranslate font-semibold text-slate-200">{{ $metrics['picked_up_count'] }}</span> legs active</p>
-        </div>
-
-        <div class="glass-card rounded-2xl p-4">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">{{ __('cargotrace.delivered') }}</p>
-            <p id="kpi-delivered" class="notranslate mt-2 text-3xl font-extrabold text-emerald-400">{{ $metrics['delivered_count'] }}</p>
-            <p class="mt-1 text-[11px] text-slate-400">Terminal completed</p>
+                @if (auth()->user()->isAdmin() || auth()->user()->isOperator())
+                    <a href="{{ route('shipments.create') }}" class="btn-electric py-1.5 text-xs">
+                        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
+                        <span>{{ __('cargotrace.new_shipment') }}</span>
+                    </a>
+                @endif
+            </div>
         </div>
 
-        <div class="glass-card rounded-2xl p-4">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-300">{{ __('cargotrace.delayed_shipments') }}</p>
-            <p id="kpi-delayed" class="notranslate mt-2 text-3xl font-extrabold {{ $metrics['delayed_count'] > 0 ? 'text-amber-400' : 'text-emerald-400' }}">{{ $metrics['delayed_count'] }}</p>
-            <p class="mt-1 text-[11px] text-slate-400">Avg Delay: <span id="kpi-avg-delay" class="notranslate font-semibold text-amber-200">{{ $metrics['avg_delay_hours'] }}h</span></p>
+        {{-- Asymmetric KPI Strip: 1 Featured Charcoal-Gold Hero Card + 5 Compact Translucent Metrics --}}
+        <div class="grid grid-cols-2 gap-3 lg:grid-cols-12">
+            {{-- Featured Executive Hero Card (Charcoal Gray + Champagne Gold Accent) --}}
+            <div class="col-span-2 lg:col-span-4 rounded-2xl border border-[#C69E68]/70 bg-[#3E3C3A] p-4 text-[#FAF7F0] shadow-md">
+                <div class="flex items-start justify-between gap-2">
+                    <div>
+                        <p class="text-[10.5px] font-bold uppercase tracking-widest text-[#DFC59D]">{{ __('cargotrace.total_shipments') }}</p>
+                        <div class="mt-1 flex items-baseline gap-3">
+                            <span id="kpi-total-shipments" class="notranslate text-3xl font-extrabold text-white" style="color: #FFFFFF !important;">{{ $metrics['total_shipments'] }}</span>
+                            <span class="text-xs font-semibold text-[#DFC59D]">On-Time <b id="kpi-on-time-rate" class="notranslate">{{ $metrics['on_time_rate'] }}%</b></span>
+                        </div>
+                    </div>
+                    <div class="rounded-xl border border-[#C69E68]/40 bg-[#4A4744] px-2.5 py-1.5 text-right">
+                        <p class="text-[9.5px] uppercase tracking-wider text-[#DFC59D]">{{ __('cargotrace.global_avg_risk') }}</p>
+                        <p class="notranslate text-sm font-extrabold text-white" style="color: #FFFFFF !important;"><span id="kpi-global-risk">{{ $metrics['global_avg_risk'] }}</span>/100</p>
+                    </div>
+                </div>
+                <p class="mt-2 text-[11px] text-[#E6DDD0]">
+                    Created: <span id="kpi-created-count" class="notranslate font-semibold text-white" style="color: #FFFFFF !important;">{{ $metrics['created_count'] }}</span>
+                    <span class="mx-1.5 text-[#C69E68]">•</span>
+                    Booked: <span id="kpi-booked-count" class="notranslate font-semibold text-white" style="color: #FFFFFF !important;">{{ $metrics['booked_count'] }}</span>
+                </p>
+            </div>
+
+            {{-- Compact Metric Cards --}}
+            <div class="lg:col-span-2 glass-card rounded-2xl p-3.5">
+                <p class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">{{ __('cargotrace.in_transit') }}</p>
+                <p id="kpi-in-transit" class="notranslate mt-1.5 text-2xl font-extrabold text-sky-400">{{ $metrics['in_transit_count'] }}</p>
+                <p class="mt-1 text-[11px] text-slate-400">Picked Up: <span id="kpi-picked-up" class="notranslate font-semibold text-slate-200">{{ $metrics['picked_up_count'] }}</span></p>
+            </div>
+
+            <div class="lg:col-span-2 glass-card rounded-2xl p-3.5">
+                <p class="text-[10.5px] font-bold uppercase tracking-wider text-emerald-300">{{ __('cargotrace.delivered') }}</p>
+                <p id="kpi-delivered" class="notranslate mt-1.5 text-2xl font-extrabold text-emerald-400">{{ $metrics['delivered_count'] }}</p>
+                <p class="mt-1 text-[11px] text-slate-400">Terminal completed</p>
+            </div>
+
+            <div class="lg:col-span-2 glass-card rounded-2xl p-3.5">
+                <p class="text-[10.5px] font-bold uppercase tracking-wider text-amber-300">{{ __('cargotrace.delayed_shipments') }}</p>
+                <p id="kpi-delayed" class="notranslate mt-1.5 text-2xl font-extrabold {{ $metrics['delayed_count'] > 0 ? 'text-amber-400' : 'text-emerald-400' }}">{{ $metrics['delayed_count'] }}</p>
+                <p class="mt-1 text-[11px] text-slate-400">Avg Delay: <span id="kpi-avg-delay" class="notranslate font-semibold text-amber-200">{{ $metrics['avg_delay_hours'] }}h</span></p>
+            </div>
+
+            <div class="lg:col-span-2 glass-card rounded-2xl p-3.5">
+                <p class="text-[10.5px] font-bold uppercase tracking-wider text-rose-300">{{ __('cargotrace.open_exceptions') }}</p>
+                <p id="kpi-open-exceptions" class="notranslate mt-1.5 text-2xl font-extrabold {{ $metrics['open_exceptions_count'] > 0 ? 'text-rose-400' : 'text-emerald-400' }}">{{ $metrics['open_exceptions_count'] }}</p>
+                <p class="mt-1 text-[11px] text-slate-400">Rate: <span id="kpi-exception-rate" class="notranslate font-semibold text-slate-200">{{ $metrics['exception_rate'] }}%</span></p>
+            </div>
         </div>
 
-        <div class="glass-card rounded-2xl p-4">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-rose-300">{{ __('cargotrace.open_exceptions') }}</p>
-            <p id="kpi-open-exceptions" class="notranslate mt-2 text-3xl font-extrabold {{ $metrics['open_exceptions_count'] > 0 ? 'text-rose-400' : 'text-emerald-400' }}">{{ $metrics['open_exceptions_count'] }}</p>
-            <p class="mt-1 text-[11px] text-slate-400">Exception rate: <span id="kpi-exception-rate" class="notranslate font-semibold text-slate-200">{{ $metrics['exception_rate'] }}%</span></p>
-        </div>
-
-        <div class="glass-card rounded-2xl p-4">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">{{ __('cargotrace.on_time_rate') }}</p>
-            <p id="kpi-on-time-rate" class="notranslate mt-2 text-3xl font-extrabold text-white">{{ $metrics['on_time_rate'] }}%</p>
-            <p class="mt-1 text-[11px] text-slate-400">{{ __('cargotrace.global_avg_risk') }}: <span id="kpi-global-risk" class="notranslate font-semibold text-sky-300">{{ $metrics['global_avg_risk'] }}</span>/100</p>
-        </div>
-    </div>
-
-    {{-- Interactive 3-Mode Global Map + Country Search Side Panel --}}
-    <div class="glass-panel rounded-3xl p-5 sm:p-6">
-        <div class="mb-4 flex flex-wrap items-center justify-between gap-4">
-            <div>
-                <h2 class="text-lg font-bold text-white">{{ __('cargotrace.map_title') }}</h2>
-                <p id="map-mode-subtitle" class="text-xs text-slate-300">{{ __('cargotrace.map_subtitle') }}</p>
+        {{-- Map Controls & Thin-Stroke SVG Mode Toolbar --}}
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-sm font-bold text-white">{{ __('cargotrace.map_title') }}</h2>
+                <span class="text-xs text-slate-400 hidden md:inline">—</span>
+                <p id="map-mode-subtitle" class="text-xs text-slate-300 hidden md:inline">{{ __('cargotrace.map_subtitle') }}</p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-                {{-- 2D Flat Map vs 3D Interactive Earth Globe Switcher --}}
-                <div class="inline-flex rounded-xl border border-sky-400/30 bg-ocean-950/90 p-1 shadow-lg">
+                {{-- 2D Flat Map vs 3D Interactive Earth Globe Switcher (Clean Thin-Stroke SVG Icons) --}}
+                <div class="inline-flex rounded-xl border border-[#DFD4C1] bg-ocean-950/90 p-1 shadow-sm">
                     <button type="button" onclick="setDashboardViewType('2D')" id="view-toggle-2d" class="rounded-lg px-3 py-1.5 text-xs font-bold transition bg-sky-500 text-white shadow-sm flex items-center gap-1.5">
-                        <span>🗺️</span> <span>Peta 2D</span>
+                        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
+                        <span>Peta 2D</span>
                     </button>
                     <button type="button" onclick="setDashboardViewType('3D')" id="view-toggle-3d" class="rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-300 transition hover:text-white flex items-center gap-1.5">
-                        <span>🌐</span> <span>Globe 3D</span>
+                        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 010 18M12 3a14.5 14.5 0 000 18" /></svg>
+                        <span>Globe 3D</span>
                     </button>
                 </div>
 
-                <div class="h-5 w-px bg-slate-700/60 hidden sm:block"></div>
+                <div class="h-5 w-px bg-[#DFD4C1] hidden sm:block"></div>
 
-                <button type="button" onclick="switchDashboardMapMode('monitor')" id="mode-btn-monitor" class="rounded-xl border border-sky-400 bg-electric-500 px-3.5 py-2 text-xs font-semibold text-white shadow shadow-blue-600/30 transition">
+                <button type="button" onclick="switchDashboardMapMode('monitor')" id="mode-btn-monitor" class="rounded-xl border border-sky-400 bg-electric-500 px-3 py-1.5 text-xs font-semibold text-white transition">
                     {{ __('cargotrace.mode_monitor') }}
                 </button>
-                <button type="button" onclick="switchDashboardMapMode('weather')" id="mode-btn-weather" class="rounded-xl border border-slate-400/20 bg-ocean-850/80 px-3.5 py-2 text-xs font-semibold text-slate-300 hover:border-sky-400/45 hover:text-white transition">
+                <button type="button" onclick="switchDashboardMapMode('weather')" id="mode-btn-weather" class="rounded-xl border border-slate-400/20 bg-ocean-850/80 px-3 py-1.5 text-xs font-semibold text-slate-300 transition">
                     {{ __('cargotrace.mode_weather') }}
                 </button>
-                <button type="button" onclick="switchDashboardMapMode('ports')" id="mode-btn-ports" class="rounded-xl border border-slate-400/20 bg-ocean-850/80 px-3.5 py-2 text-xs font-semibold text-slate-300 hover:border-sky-400/45 hover:text-white transition">
+                <button type="button" onclick="switchDashboardMapMode('ports')" id="mode-btn-ports" class="rounded-xl border border-slate-400/20 bg-ocean-850/80 px-3 py-1.5 text-xs font-semibold text-slate-300 transition">
                     {{ __('cargotrace.mode_ports') }}
                 </button>
-                <button type="button" onclick="resetDashboardMapView()" class="btn-secondary px-3 py-2 text-xs">
+                <button type="button" onclick="resetDashboardMapView()" class="btn-secondary px-3 py-1.5 text-xs">
                     Reset View
                 </button>
             </div>
         </div>
 
-        {{-- Admin / Staff Transport Mode Filter Strip --}}
-        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+        {{-- Admin / Staff Transport Mode Filter Strip (Clean Thin-Stroke SVG Icons) --}}
+        <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5">
                 <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mr-1">Filter Armada:</span>
-                <button type="button" onclick="filterDashTransportMode('ALL')" data-dash-mode="ALL" class="dash-mode-btn rounded-lg bg-zinc-100 px-3 py-1 text-xs font-bold text-zinc-950 transition">Semua</button>
-                <button type="button" onclick="filterDashTransportMode('SEA')" data-dash-mode="SEA" class="dash-mode-btn rounded-lg border border-zinc-700 bg-zinc-800/70 px-3 py-1 text-xs font-semibold text-zinc-300 hover:text-white transition">🚢 Kapal Laut</button>
-                <button type="button" onclick="filterDashTransportMode('AIR')" data-dash-mode="AIR" class="dash-mode-btn rounded-lg border border-zinc-700 bg-zinc-800/70 px-3 py-1 text-xs font-semibold text-zinc-300 hover:text-white transition">✈️ Pesawat Kargo</button>
-                <button type="button" onclick="filterDashTransportMode('LAND')" data-dash-mode="LAND" class="dash-mode-btn rounded-lg border border-zinc-700 bg-zinc-800/70 px-3 py-1 text-xs font-semibold text-zinc-300 hover:text-white transition">🚛 Truk Darat</button>
+                <button type="button" onclick="filterDashTransportMode('ALL')" data-dash-mode="ALL" class="dash-mode-btn rounded-lg bg-[#464340] border border-[#C69E68] px-3 py-1 text-xs font-bold text-white transition" style="color: #FFFFFF !important;">Semua</button>
+                <button type="button" onclick="filterDashTransportMode('SEA')" data-dash-mode="SEA" class="dash-mode-btn inline-flex items-center gap-1.5 rounded-lg border border-[#DFD4C1] bg-[#FAF7F0] px-3 py-1 text-xs font-semibold text-[#3E3C3A] hover:border-[#C69E68] transition">
+                    <svg class="h-3.5 w-3.5 text-[#B58D56]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l1.8-6.3A2 2 0 016.7 9.3h10.6a2 2 0 011.9 1.4L21 17M4 17h16M7 9.3V5h10v4.3" /></svg>
+                    <span>Kapal Laut</span>
+                </button>
+                <button type="button" onclick="filterDashTransportMode('AIR')" data-dash-mode="AIR" class="dash-mode-btn inline-flex items-center gap-1.5 rounded-lg border border-[#DFD4C1] bg-[#FAF7F0] px-3 py-1 text-xs font-semibold text-[#3E3C3A] hover:border-[#C69E68] transition">
+                    <svg class="h-3.5 w-3.5 text-[#B58D56]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
+                    <span>Pesawat Kargo</span>
+                </button>
+                <button type="button" onclick="filterDashTransportMode('LAND')" data-dash-mode="LAND" class="dash-mode-btn inline-flex items-center gap-1.5 rounded-lg border border-[#DFD4C1] bg-[#FAF7F0] px-3 py-1 text-xs font-semibold text-[#3E3C3A] hover:border-[#C69E68] transition">
+                    <svg class="h-3.5 w-3.5 text-[#B58D56]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0zM13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1" /></svg>
+                    <span>Truk Darat</span>
+                </button>
             </div>
             <span id="dash-active-route-count" class="text-[11px] font-semibold text-slate-400">Menampilkan semua rute aktif</span>
         </div>
 
         <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
-            {{-- Map & 3D Globe Container with Luminous Map Canvas & Visual Legend --}}
+            {{-- Map & 3D Globe Container (Expanded Map-First Height) --}}
             <div class="lg:col-span-8 xl:col-span-9">
-                <div class="notranslate relative overflow-hidden rounded-2xl border border-slate-400/20 shadow-2xl">
+                <div class="notranslate relative overflow-hidden rounded-2xl border border-[#DFD4C1] shadow-xl">
                     {{-- 2D Leaflet World Map Container --}}
-                    <div id="dashboard-map" class="cargotrace-map h-[500px] w-full"></div>
+                    <div id="dashboard-map" class="cargotrace-map h-[540px] w-full"></div>
 
                     {{-- 3D Interactive World Globe WebGL Container --}}
-                    <div id="dashboard-globe-wrapper" class="cargotrace-globe-wrapper h-[500px] w-full hidden">
+                    <div id="dashboard-globe-wrapper" class="cargotrace-globe-wrapper h-[540px] w-full hidden">
                         {{-- Floating Telemetry Stats Strip (Top-Left) --}}
                         <div class="cargotrace-globe-hud-pill">
                             <span class="globe-hud-live-tag">

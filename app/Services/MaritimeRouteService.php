@@ -33,21 +33,37 @@ class MaritimeRouteService
         'SELAT_MAKASSAR' => ['lat' => -1.55, 'lng' => 117.90, 'label' => 'Selat Makassar'],
         'LAUT_FLORES' => ['lat' => -6.30, 'lng' => 117.50, 'label' => 'Laut Flores'],
         'SOUTH_CHINA_SEA' => ['lat' => 14.50, 'lng' => 114.20, 'label' => 'South China Sea Lane'],
+        'NATUNA_EAST' => ['lat' => 4.80, 'lng' => 107.80, 'label' => 'Natuna Sea International Lane'],
+        'LUZON_WEST' => ['lat' => 20.50, 'lng' => 117.50, 'label' => 'South China Sea North Approach'],
         'TAIWAN_STRAIT' => ['lat' => 24.10, 'lng' => 119.50, 'label' => 'Taiwan Strait'],
         'EAST_CHINA_SEA' => ['lat' => 29.80, 'lng' => 124.40, 'label' => 'East China Sea'],
+        'OSUMI_STRAIT' => ['lat' => 30.75, 'lng' => 130.90, 'label' => 'Osumi Strait (South Kyushu)'],
+        'SHIONOMISAKI_OFFSHORE' => ['lat' => 33.10, 'lng' => 135.75, 'label' => 'Kii Channel Offshore'],
+        'TOKYO_BAY_OUT' => ['lat' => 34.70, 'lng' => 139.85, 'label' => 'Uraga Channel / Tokyo Bay'],
         'HORMUZ_STRAIT' => ['lat' => 26.55, 'lng' => 56.25, 'label' => 'Strait of Hormuz'],
+        'GULF_OF_OMAN' => ['lat' => 24.40, 'lng' => 58.80, 'label' => 'Gulf of Oman'],
+        'MALABAR_OFFSHORE' => ['lat' => 10.50, 'lng' => 75.20, 'label' => 'Malabar Coast Offshore'],
         'SRI_LANKA_SOUTH' => ['lat' => 5.60, 'lng' => 80.50, 'label' => 'Southern Sri Lanka Lane'],
-        'ARABIAN_SEA' => ['lat' => 12.20, 'lng' => 60.00, 'label' => 'Arabian Sea Lane'],
+        'ARABIAN_SEA' => ['lat' => 12.80, 'lng' => 60.50, 'label' => 'Arabian Sea Lane'],
+        'GULF_OF_ADEN' => ['lat' => 12.30, 'lng' => 47.50, 'label' => 'Gulf of Aden'],
         'BAB_EL_MANDEB' => ['lat' => 12.60, 'lng' => 43.35, 'label' => 'Bab-el-Mandeb Strait'],
         'RED_SEA_MID' => ['lat' => 21.50, 'lng' => 38.10, 'label' => 'Red Sea Shipping Corridor'],
         'SUEZ_SOUTH' => ['lat' => 29.93, 'lng' => 32.56, 'label' => 'Suez Canal South Entrance'],
         'SUEZ_NORTH' => ['lat' => 31.26, 'lng' => 32.31, 'label' => 'Port Said / Suez North'],
+        'CRETE_SOUTH' => ['lat' => 34.20, 'lng' => 25.00, 'label' => 'South of Crete Sea Lane'],
         'MEDITERRANEAN_CENTRAL' => ['lat' => 35.80, 'lng' => 15.20, 'label' => 'Central Mediterranean'],
+        'SICILY_CHANNEL' => ['lat' => 37.35, 'lng' => 11.40, 'label' => 'Strait of Sicily'],
+        'ALGIERS_OFFSHORE' => ['lat' => 37.45, 'lng' => 4.80, 'label' => 'Western Mediterranean Offshore'],
+        'ALBORAN_SEA' => ['lat' => 36.35, 'lng' => -1.50, 'label' => 'Alboran Sea'],
         'GIBRALTAR' => ['lat' => 35.95, 'lng' => -5.60, 'label' => 'Strait of Gibraltar'],
+        'CAPE_ST_VINCENT' => ['lat' => 36.85, 'lng' => -9.60, 'label' => 'Cape St. Vincent Atlantic'],
+        'CAPE_FINISTERRE' => ['lat' => 43.20, 'lng' => -10.30, 'label' => 'Cape Finisterre Atlantic'],
         'BAY_OF_BISCAY' => ['lat' => 46.20, 'lng' => -7.80, 'label' => 'Atlantic Bay of Biscay'],
         'ENGLISH_CHANNEL' => ['lat' => 50.10, 'lng' => -2.50, 'label' => 'English Channel'],
         'NORTH_SEA' => ['lat' => 53.50, 'lng' => 4.80, 'label' => 'North Sea Approach'],
         'ELBE_MOUTH' => ['lat' => 53.95, 'lng' => 8.55, 'label' => 'Elbe Estuary North Sea'],
+        'BALIKPAPAN_APPROACH' => ['lat' => -1.45, 'lng' => 117.10, 'label' => 'Balikpapan Channel'],
+        'SYDNEY_OFFSHORE' => ['lat' => -33.90, 'lng' => 152.20, 'label' => 'Tasman Sea Offshore'],
         'TORRES_CORAL' => ['lat' => -11.50, 'lng' => 144.20, 'label' => 'Coral Sea Lane'],
         'TORRES_STRAIT' => ['lat' => -10.55, 'lng' => 142.20, 'label' => 'Torres Strait Passage'],
         'ARAFURA_SEA' => ['lat' => -9.80, 'lng' => 136.00, 'label' => 'Arafura Sea Lane'],
@@ -56,6 +72,7 @@ class MaritimeRouteService
         'LOMBOK_NORTH' => ['lat' => -8.05, 'lng' => 115.75, 'label' => 'North Lombok Sea'],
         'BALI_NORTH' => ['lat' => -7.50, 'lng' => 114.80, 'label' => 'Bali Sea North'],
         'TASMAN_APPROACH' => ['lat' => -26.50, 'lng' => 154.20, 'label' => 'Coral / Tasman Sea Lane'],
+        'CORAL_SEA_NORTH' => ['lat' => -16.50, 'lng' => 148.50, 'label' => 'Outer Great Barrier Reef Lane'],
         'BASS_STRAIT' => ['lat' => -39.20, 'lng' => 148.50, 'label' => 'Bass Strait'],
     ];
 
@@ -237,9 +254,9 @@ class MaritimeRouteService
             }
             if (str_contains($destCode, 'BPN') || str_contains($originCode, 'BPN')) {
                 if (str_contains($originCode, 'SUB') || str_contains($destCode, 'SUB')) {
-                    return ['MADURA_STRAIT', 'MADURA_WEST_GATE', 'MADURA_WEST_OUT', 'JAVA_SEA_EAST', 'SELAT_MAKASSAR'];
+                    return ['MADURA_STRAIT', 'MADURA_WEST_GATE', 'MADURA_WEST_OUT', 'JAVA_SEA_EAST', 'SELAT_MAKASSAR', 'BALIKPAPAN_APPROACH'];
                 }
-                return ['JAVA_SEA_WEST', 'JAVA_SEA_CENTRAL', 'SELAT_MAKASSAR'];
+                return ['JAVA_SEA_WEST', 'JAVA_SEA_CENTRAL', 'SELAT_MAKASSAR', 'BALIKPAPAN_APPROACH'];
             }
             if ($isEastJava || str_contains($originCode, 'SUB')) {
                 return ['JAVA_SEA_WEST', 'JAVA_SEA_CENTRAL', 'JAVA_SEA_EAST', 'MADURA_WEST_OUT', 'MADURA_WEST_GATE', 'MADURA_STRAIT'];
@@ -268,12 +285,19 @@ class MaritimeRouteService
                 'NORTH_SEA',
                 'ENGLISH_CHANNEL',
                 'BAY_OF_BISCAY',
+                'CAPE_FINISTERRE',
+                'CAPE_ST_VINCENT',
                 'GIBRALTAR',
+                'ALBORAN_SEA',
+                'ALGIERS_OFFSHORE',
+                'SICILY_CHANNEL',
                 'MEDITERRANEAN_CENTRAL',
+                'CRETE_SOUTH',
                 'SUEZ_NORTH',
                 'SUEZ_SOUTH',
                 'RED_SEA_MID',
                 'BAB_EL_MANDEB',
+                'GULF_OF_ADEN',
                 'ARABIAN_SEA',
                 'SRI_LANKA_SOUTH',
                 'MALACCA_WEST',
@@ -291,7 +315,11 @@ class MaritimeRouteService
 
         // East Asia (China / Japan / South Korea) -> Southeast Asia
         if (in_array($originCountry, ['CN', 'JP', 'KR', 'TW'], true) && $isJavaDest) {
-            $nodes = ['EAST_CHINA_SEA', 'TAIWAN_STRAIT', 'SOUTH_CHINA_SEA'];
+            $nodes = [];
+            if ($originCountry === 'JP') {
+                $nodes = ['TOKYO_BAY_OUT', 'SHIONOMISAKI_OFFSHORE', 'OSUMI_STRAIT'];
+            }
+            $nodes = array_merge($nodes, ['EAST_CHINA_SEA', 'TAIWAN_STRAIT', 'LUZON_WEST', 'SOUTH_CHINA_SEA', 'NATUNA_EAST']);
             if ($isBelawan) {
                 return array_merge($nodes, ['RIAU_EAST', 'SINGAPORE_STRAIT', 'SINGAPORE_WEST', 'MALACCA_SOUTH', 'MALACCA_CENTRAL', 'MALACCA_WEST']);
             }
@@ -303,8 +331,12 @@ class MaritimeRouteService
             $nodes = [];
             if (in_array($originCountry, ['AE', 'SA'], true)) {
                 $nodes[] = 'HORMUZ_STRAIT';
+                $nodes[] = 'GULF_OF_OMAN';
+                $nodes[] = 'ARABIAN_SEA';
+            } else {
+                $nodes[] = 'MALABAR_OFFSHORE';
             }
-            $nodes = array_merge($nodes, ['ARABIAN_SEA', 'SRI_LANKA_SOUTH', 'MALACCA_WEST', 'MALACCA_CENTRAL']);
+            $nodes = array_merge($nodes, ['SRI_LANKA_SOUTH', 'MALACCA_WEST', 'MALACCA_CENTRAL']);
 
             if (! $isBelawan) {
                 $nodes[] = 'MALACCA_SOUTH';
@@ -322,7 +354,9 @@ class MaritimeRouteService
                 $nodes[] = 'BASS_STRAIT';
             }
             $nodes = array_merge($nodes, [
+                'SYDNEY_OFFSHORE',
                 'TASMAN_APPROACH',
+                'CORAL_SEA_NORTH',
                 'TORRES_CORAL',
                 'TORRES_STRAIT',
                 'ARAFURA_SEA',
@@ -350,12 +384,19 @@ class MaritimeRouteService
                 'MALACCA_WEST',
                 'SRI_LANKA_SOUTH',
                 'ARABIAN_SEA',
+                'GULF_OF_ADEN',
                 'BAB_EL_MANDEB',
                 'RED_SEA_MID',
                 'SUEZ_SOUTH',
                 'SUEZ_NORTH',
+                'CRETE_SOUTH',
                 'MEDITERRANEAN_CENTRAL',
+                'SICILY_CHANNEL',
+                'ALGIERS_OFFSHORE',
+                'ALBORAN_SEA',
                 'GIBRALTAR',
+                'CAPE_ST_VINCENT',
+                'CAPE_FINISTERRE',
                 'BAY_OF_BISCAY',
                 'ENGLISH_CHANNEL',
                 'NORTH_SEA',

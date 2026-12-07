@@ -211,13 +211,15 @@
             color: #9a6b2f !important;
         }
         html.light .bg-sky-500,
-        html.light .bg-blue-600 {
+        html.light .bg-blue-600,
+        html.light .bg-electric-500 {
             background: #464340 !important;
             border-color: #C69E68 !important;
             color: #ffffff !important;
         }
         html.light .bg-sky-500 *,
         html.light .bg-blue-600 *,
+        html.light .bg-electric-500 *,
         html.light .bg-emerald-500,
         html.light .bg-emerald-500 *,
         html.light .bg-\[\#2f3238\],
@@ -228,10 +230,12 @@
         html.light .bg-ocean-950\/60,
         html.light .bg-ocean-950\/70,
         html.light .bg-ocean-950\/80,
+        html.light .bg-ocean-950\/90,
         html.light .bg-ocean-950\/50,
         html.light .bg-ocean-900,
         html.light .bg-ocean-900\/70,
         html.light .bg-ocean-850\/75,
+        html.light .bg-ocean-850\/80,
         html.light .bg-slate-800,
         html.light .bg-slate-800\/70,
         html.light .bg-zinc-800,
@@ -263,6 +267,22 @@
         }
         html.light #cargotrace-chat-toggle-btn * {
             color: #FAF7F0 !important;
+        }
+        html.light .leaflet-popup-content-wrapper {
+            background: #FAF7F0 !important;
+            color: #3E3C3A !important;
+            border: 1px solid #C69E68 !important;
+            box-shadow: 0 14px 32px rgba(62, 60, 58, 0.22) !important;
+        }
+        html.light .leaflet-popup-tip {
+            background: #FAF7F0 !important;
+        }
+        html.light .leaflet-popup-content-wrapper * {
+            color: #3E3C3A !important;
+        }
+        html.light .leaflet-popup-content-wrapper a {
+            color: #9A6F32 !important;
+            font-weight: 700 !important;
         }
         html.light .cargotrace-map {
             background: #e8e3d8 !important;

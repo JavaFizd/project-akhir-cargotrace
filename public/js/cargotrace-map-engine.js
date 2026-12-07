@@ -116,37 +116,34 @@
         let svgIcon = '';
 
         if (mode === 'LAND' || mode === 'TRUCK' || mode === 'SORTING') {
-            bgColor = '#d97706'; // Amber Truck
+            bgColor = 'linear-gradient(135deg, #D97706 0%, #B45309 100%)'; // Warm Amber Freight Truck
             svgIcon = `
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M10 17h4V5H2v12h3"/>
-                    <path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5"/>
-                    <path d="M14 17h1"/>
-                    <circle cx="7.5" cy="17.5" r="2.5"/>
-                    <circle cx="17.5" cy="17.5" r="2.5"/>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="5" width="12" height="10" rx="1.5" fill="#FEF3C7" fill-opacity="0.28" stroke="#FFFFFF" stroke-width="1.8"/>
+                    <path d="M14 9h4.2l2.3 2.8V15H14V9z" fill="#FDE68A" fill-opacity="0.45" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+                    <circle cx="7" cy="17.5" r="2.2" fill="#FFFFFF"/>
+                    <circle cx="17.5" cy="17.5" r="2.2" fill="#FFFFFF"/>
                 </svg>`;
         } else if (mode === 'AIR' || mode === 'PLANE' || mode === 'FLIGHT') {
-            bgColor = '#7c3aed'; // Violet Plane
+            bgColor = 'linear-gradient(135deg, #7C3AED 0%, #5B21B6 100%)'; // Royal Violet Cargo Jet
             svgIcon = `
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="#FFFFFF" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0v5l-8 5v2l8-2.5v5.5l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
                 </svg>`;
         } else {
-            bgColor = '#0284c7'; // Ocean Ship
+            bgColor = 'linear-gradient(135deg, #0284C7 0%, #0369A1 100%)'; // Maritime Container Vessel
             svgIcon = `
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
-                    <path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/>
-                    <path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/>
-                    <path d="M12 10v4"/>
-                    <path d="M12 2v3"/>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 12V6.5A1.5 1.5 0 0 1 6.5 5h11A1.5 1.5 0 0 1 19 6.5V12" fill="#BAE6FD" fill-opacity="0.32" stroke="#FFFFFF" stroke-width="1.75"/>
+                    <path d="M9 5V2.5h6V5M3 13l9-3 9 3-1.8 6.2A2 2 0 0 1 17.3 20.5H6.7a2 2 0 0 1-1.9-1.3L3 13z" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="1.75" stroke-linejoin="round"/>
+                    <path d="M12 10v7" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
                 </svg>`;
         }
 
         if (isDelayed) {
-            bgColor = '#e11d48'; // Alert Rose
+            bgColor = 'linear-gradient(135deg, #E11D48 0%, #9F1239 100%)'; // Alert Crimson
         } else if (status === 'DELIVERED') {
-            bgColor = '#059669'; // Delivered Emerald
+            bgColor = 'linear-gradient(135deg, #059669 0%, #047857 100%)'; // Delivered Emerald
         }
 
         const pctHtml = progressPct !== null
@@ -156,7 +153,7 @@
         const html = `
             <div class="ct-pin-wrap notranslate" title="${escapeHtml(shipmentNumber)}">
                 ${pctHtml}
-                <div class="ct-clean-pin" style="background: ${bgColor};">
+                <div class="ct-clean-pin" style="background: ${bgColor}; border: 2px solid #E6D2B2; box-shadow: 0 4px 12px rgba(35,37,42,0.34);">
                     ${svgIcon}
                     ${isDelayed ? '<span class="ct-pin-alert-dot"></span>' : ''}
                 </div>
