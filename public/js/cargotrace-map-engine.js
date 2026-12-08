@@ -290,6 +290,8 @@
             zoom: zoom,
             minZoom: minZoom,
             maxZoom: maxZoom,
+            maxBounds: [[-85, -180], [85, 180]],
+            maxBoundsViscosity: 1.0,
             worldCopyJump: false,
             zoomControl: false,
             scrollWheelZoom: true,
