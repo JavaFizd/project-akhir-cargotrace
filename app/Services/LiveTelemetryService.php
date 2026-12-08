@@ -93,11 +93,11 @@ class LiveTelemetryService
                 }
             }
 
-            // Never render a LAND/truck icon out in the middle of an ocean or air corridor
+            // Never render a LAND/truck icon on a maritime (SEA / MULTIMODAL) or AIR corridor
             $isMaritimeCorridor = in_array($carrierMode, ['SEA', 'MULTIMODAL'], true);
-            $displayMode = ($isMaritimeCorridor && $progressPct >= 8 && $progressPct < 98)
+            $displayMode = $isMaritimeCorridor
                 ? 'SEA'
-                : (($carrierMode === 'AIR' && $progressPct >= 8 && $progressPct < 98) ? 'AIR' : $eventMode);
+                : ($carrierMode === 'AIR' ? 'AIR' : $eventMode);
 
             return [
                 'id' => $s->id,
