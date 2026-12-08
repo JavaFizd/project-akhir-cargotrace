@@ -60,7 +60,9 @@ class MaritimeRouteService
         'CAPE_FINISTERRE' => ['lat' => 43.20, 'lng' => -10.30, 'label' => 'Cape Finisterre Atlantic'],
         'BAY_OF_BISCAY' => ['lat' => 46.20, 'lng' => -7.80, 'label' => 'Atlantic Bay of Biscay'],
         'ENGLISH_CHANNEL' => ['lat' => 50.10, 'lng' => -2.50, 'label' => 'English Channel'],
-        'NORTH_SEA' => ['lat' => 53.50, 'lng' => 4.80, 'label' => 'North Sea Approach'],
+        'CHANNEL_EAST' => ['lat' => 50.65, 'lng' => 0.20, 'label' => 'Eastern English Channel'],
+        'DOVER_STRAIT' => ['lat' => 51.05, 'lng' => 1.50, 'label' => 'Strait of Dover'],
+        'NORTH_SEA' => ['lat' => 52.35, 'lng' => 3.30, 'label' => 'North Sea Approach'],
         'ELBE_MOUTH' => ['lat' => 53.95, 'lng' => 8.55, 'label' => 'Elbe Estuary North Sea'],
         'BALIKPAPAN_APPROACH' => ['lat' => -1.45, 'lng' => 117.10, 'label' => 'Balikpapan Channel'],
         'SYDNEY_OFFSHORE' => ['lat' => -33.90, 'lng' => 152.20, 'label' => 'Tasman Sea Offshore'],
@@ -283,6 +285,8 @@ class MaritimeRouteService
             }
             $nodes = array_merge($nodes, [
                 'NORTH_SEA',
+                'DOVER_STRAIT',
+                'CHANNEL_EAST',
                 'ENGLISH_CHANNEL',
                 'BAY_OF_BISCAY',
                 'CAPE_FINISTERRE',
@@ -399,6 +403,8 @@ class MaritimeRouteService
                 'CAPE_FINISTERRE',
                 'BAY_OF_BISCAY',
                 'ENGLISH_CHANNEL',
+                'CHANNEL_EAST',
+                'DOVER_STRAIT',
                 'NORTH_SEA',
             ]);
             if (str_contains($destCode, 'DEHAM')) {
