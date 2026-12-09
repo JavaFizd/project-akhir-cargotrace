@@ -112,51 +112,6 @@
             transform: translateY(-1px);
             box-shadow: 0 12px 28px rgba(179, 137, 82, 0.42);
         }
-
-        /* Cinematic Multimodal Entrance Choreography */
-        .login-stage-hidden {
-            opacity: 0;
-            transform: translateY(20px) scale(0.985);
-            pointer-events: none;
-        }
-        .login-stage-reveal {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-            pointer-events: auto;
-            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        @keyframes planeFlyIn {
-            0% { transform: translate(-18vw, 18vh) rotate(-14deg) scale(0.82); opacity: 0; }
-            15% { opacity: 1; }
-            85% { opacity: 1; }
-            100% { transform: translate(112vw, -22vh) rotate(-14deg) scale(1.08); opacity: 0; }
-        }
-        @keyframes shipSailIn {
-            0% { transform: translateX(-22vw) translateY(0px); opacity: 0; }
-            15% { opacity: 0.95; }
-            50% { transform: translateX(42vw) translateY(-3px); }
-            85% { opacity: 0.95; }
-            100% { transform: translateX(110vw) translateY(0px); opacity: 0; }
-        }
-        @keyframes truckDriveIn {
-            0% { transform: translateX(108vw); opacity: 0; }
-            15% { opacity: 0.95; }
-            85% { opacity: 0.95; }
-            100% { transform: translateX(-22vw); opacity: 0; }
-        }
-        .intro-plane {
-            animation: planeFlyIn 1.75s cubic-bezier(0.25, 0.8, 0.3, 1) forwards;
-        }
-        .intro-ship {
-            animation: shipSailIn 1.85s cubic-bezier(0.25, 0.8, 0.3, 1) 0.1s forwards;
-        }
-        .intro-truck {
-            animation: truckDriveIn 1.8s cubic-bezier(0.25, 0.8, 0.3, 1) 0.18s forwards;
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .intro-plane, .intro-ship, .intro-truck { animation: none !important; display: none !important; }
-            .login-stage-hidden { opacity: 1 !important; transform: none !important; pointer-events: auto !important; }
-        }
     </style>
 </head>
 <body class="relative min-h-screen overflow-x-hidden bg-[#F4EEE3] text-[#3E3C3A] antialiased">
@@ -169,60 +124,7 @@
         >
     </div>
 
-    @if (!$errors->any())
-        {{-- Multimodal Intro Layer: Plane, Container Ship & Freight Truck --}}
-        <div id="login-intro-fleet" class="pointer-events-none fixed inset-0 z-20 overflow-hidden transition-opacity duration-500">
-            {{-- Cargo Jet (Upper Sky) --}}
-            <div class="intro-plane absolute left-0 top-[26%] flex items-center gap-2 opacity-0">
-                <div class="h-[2px] w-28 rounded-full bg-gradient-to-r from-transparent via-[#C69E68]/70 to-[#FFFFFF]"></div>
-                <div class="flex h-12 w-12 items-center justify-center rounded-full border border-white/60 bg-[#464340]/90 text-[#DFC59D] shadow-xl backdrop-blur-md">
-                    <svg class="h-6 w-6 rotate-45" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0v5l-8 5v2l8-2.5v5.5l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
-                    </svg>
-                </div>
-            </div>
-
-            {{-- Container Ship (Sea Horizon) --}}
-            <div class="intro-ship absolute left-0 top-[54%] flex flex-col items-center opacity-0">
-                <div class="flex items-center gap-2.5 rounded-2xl border border-white/70 bg-white/90 px-4 py-2 text-[#3E3C3A] shadow-xl backdrop-blur-md">
-                    <svg class="h-7 w-7 text-[#0284C7]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12V6.5A1.5 1.5 0 016.5 5h11A1.5 1.5 0 0119 6.5V12M9 5V2.5h6V5M3 13l9-3 9 3-1.8 6.2A2 2 0 0117.3 20.5H6.7a2 2 0 01-1.9-1.3L3 13z"/>
-                    </svg>
-                    <div class="text-left">
-                        <span class="block text-[11px] font-extrabold tracking-wide text-[#3E3C3A]">MARITIME VESSEL</span>
-                        <span class="block text-[10px] font-semibold text-[#B58D56]">Sea-Lane Corridor</span>
-                    </div>
-                </div>
-            </div>
-
-            {{-- Freight Truck (Lower Highway Lane) --}}
-            <div class="intro-truck absolute left-0 bottom-[16%] flex items-center opacity-0">
-                <div class="flex items-center gap-2.5 rounded-2xl border border-[#DFC59D] bg-[#464340]/95 px-4 py-2 text-white shadow-xl backdrop-blur-md">
-                    <svg class="h-6 w-6 text-[#DFC59D]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                        <rect x="2" y="5" width="12" height="10" rx="1.5"/>
-                        <path stroke-linejoin="round" d="M14 9h4.2l2.3 2.8V15H14V9z"/>
-                        <circle cx="7" cy="17.5" r="2"/>
-                        <circle cx="17.5" cy="17.5" r="2"/>
-                    </svg>
-                    <div class="text-left">
-                        <span class="block text-[11px] font-extrabold tracking-wide text-white">INLAND FREIGHT</span>
-                        <span class="block text-[10px] font-semibold text-[#DFC59D]">Express Logistics</span>
-                    </div>
-                </div>
-            </div>
-
-            <button
-                type="button"
-                id="skip-intro-btn"
-                onclick="revealLoginStage()"
-                class="pointer-events-auto fixed bottom-5 right-5 rounded-full border border-[#DFC59D] bg-white/90 px-3.5 py-1.5 text-[11px] font-bold text-[#3E3C3A] shadow-md backdrop-blur transition hover:bg-[#FAF7F0]"
-            >
-                Lewati Animasi →
-            </button>
-        </div>
-    @endif
-
-    <div id="login-stage-content" class="{{ $errors->any() ? 'login-stage-reveal' : 'login-stage-hidden' }} relative z-10 mx-auto flex min-h-screen max-w-[1360px] flex-col justify-between px-5 py-4 sm:px-8 lg:px-12">
+    <div class="relative z-10 mx-auto flex min-h-screen max-w-[1360px] flex-col justify-between px-5 py-4 sm:px-8 lg:px-12">
         {{-- Top Header Bar --}}
         <header class="flex flex-wrap items-center justify-between gap-4">
             <a href="{{ route('login') }}" class="group inline-flex items-center transition hover:opacity-95">
@@ -528,26 +430,6 @@
     </div>
 
     <script>
-        function revealLoginStage() {
-            const stage = document.getElementById('login-stage-content');
-            const fleet = document.getElementById('login-intro-fleet');
-            if (stage) {
-                stage.classList.remove('login-stage-hidden');
-                stage.classList.add('login-stage-reveal');
-            }
-            if (fleet) {
-                fleet.style.opacity = '0';
-                setTimeout(() => fleet.classList.add('hidden'), 500);
-            }
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            const fleet = document.getElementById('login-intro-fleet');
-            if (fleet) {
-                setTimeout(revealLoginStage, 1250);
-            }
-        });
-
         function selectLoginRole(role, fillIfEmptyOrDemo = false) {
             const cards = document.querySelectorAll('.role-card');
             let targetCard = null;
