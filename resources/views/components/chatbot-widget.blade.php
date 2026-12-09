@@ -1,5 +1,25 @@
 {{-- FizdTrack AI Logistics Copilot - Floating Chat Widget --}}
-<div id="cargotrace-chatbot-root" class="notranslate fixed bottom-6 right-6 z-50 font-sans">
+<style>
+    #cargotrace-chat-window {
+        background: #0f172a !important;
+        color: #f1f5f9 !important;
+    }
+    #cargotrace-chat-window .text-white { color: #ffffff !important; }
+    #cargotrace-chat-window .text-slate-200 { color: #e2e8f0 !important; }
+    #cargotrace-chat-window .text-slate-300 { color: #cbd5e1 !important; }
+    #cargotrace-chat-window .text-slate-400 { color: #94a3b8 !important; }
+    #cargotrace-chat-window .text-sky-200 { color: #bae6fd !important; }
+    #cargotrace-chat-window .text-sky-300 { color: #7dd3fc !important; }
+    #cargotrace-chat-window .text-sky-400 { color: #38bdf8 !important; }
+    #cargotrace-chat-window .text-emerald-300 { color: #6ee7b7 !important; }
+    #cargotrace-chat-window .text-emerald-400 { color: #34d399 !important; }
+    #cargotrace-chat-window .text-amber-300 { color: #fcd34d !important; }
+    #cargotrace-chat-window .text-amber-400 { color: #fbbf24 !important; }
+    #cargotrace-chat-window .text-rose-200 { color: #fecdd3 !important; }
+    #cargotrace-chat-window .text-rose-300 { color: #fda4af !important; }
+    #cargotrace-chat-window .text-rose-400 { color: #fb7185 !important; }
+</style>
+<div id="cargotrace-chatbot-root" class="notranslate pointer-events-auto fixed bottom-6 right-6 z-[9990] font-sans">
     {{-- Trigger Floating Button --}}
     <button
         id="cargotrace-chat-toggle-btn"
@@ -133,7 +153,19 @@
 
 <script>
     const CHATBOT_ENDPOINT = '{{ route("chatbot.message") }}';
-    const CSRF_TOKEN = '{{ csrf_token() }}';
+
+    function escapeChatHtml(str) {
+        return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function getChatCsrfToken() {
+        return document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '{{ csrf_token() }}';
+    }
 
     function toggleFizdTrackChat() {
         const win = document.getElementById('cargotrace-chat-window');
@@ -165,7 +197,7 @@
         div.className = 'flex justify-end';
         div.innerHTML = `
             <div class="max-w-[85%] rounded-2xl rounded-tr-none bg-gradient-to-r from-sky-600 to-blue-600 p-3 text-white shadow-md text-xs leading-relaxed">
-                ${escapeHtml(text)}
+                ${escapeChatHtml(text)}
             </div>
         `;
         container.appendChild(div);
@@ -184,7 +216,7 @@
             innerContent = data.html;
         } else {
             // Simple markdown formatting
-            let text = escapeHtml(data.text || '');
+            let text = escapeChatHtml(data.text || '');
             text = text.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
             text = text.replace(/`(.*?)`/g, '<code class="bg-slate-800 px-1 py-0.5 rounded text-sky-300 font-mono text-[11px]">$1</code>');
             text = text.replace(/\n/g, '<br/>');
@@ -244,10 +276,10 @@
             return `
                 <button
                     type="button"
-                    onclick="sendQuickPrompt('${escapeHtml(s)}')"
+                    onclick="sendQuickPrompt('${escapeChatHtml(s)}')"
                     class="shrink-0 rounded-full border border-sky-500/30 bg-sky-500/10 px-2.5 py-1 text-[11px] font-semibold text-sky-300 hover:bg-sky-500/20 transition"
                 >
-                    ${escapeHtml(s)}
+                    ${escapeChatHtml(s)}
                 </button>
             `;
         }).join('');
@@ -271,7 +303,7 @@
                 headers: {
                     'Content-Type': 'application/json',
                     'Accept': 'application/json',
-                    'X-CSRF-TOKEN': CSRF_TOKEN,
+                    'X-CSRF-TOKEN': getChatCsrfToken(),
                 },
                 body: JSON.stringify({ message: text }),
             });
