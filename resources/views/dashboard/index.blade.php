@@ -891,7 +891,7 @@
 
             if (!globeManager && window.CargoTraceGlobeEngine) {
                 globeManager = window.CargoTraceGlobeEngine.init('dashboard-globe', {
-                    height: 500,
+                    height: 540,
                     onShipmentClick: function(s) {
                         if (s.id) window.location.href = `${SHIPMENT_BASE_URL}/${s.id}`;
                     }

@@ -26,8 +26,8 @@
             const container = document.getElementById(containerId);
             if (!container) return null;
 
-            const height = options.height || container.clientHeight || 520;
-            const width = options.width || container.clientWidth || container.parentElement?.clientWidth || 920;
+            const height = options.height || container.clientHeight || 540;
+            const width = options.width || container.clientWidth || container.parentElement?.clientWidth || container.closest('.glass-panel')?.clientWidth || 920;
             const onShipmentClick = options.onShipmentClick || null;
 
             let globeInstance = null;
