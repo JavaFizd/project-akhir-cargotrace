@@ -968,12 +968,27 @@
         // Non-blocking background live API + MySQL telemetry sync immediately after initial paint
         setTimeout(() => pollDashboardLivePulse(true, false), 600);
 
-        // Lightweight auto-polling every 45s while tab is visible (InfinityFree friendly)
+        // Fast real-time polling every 10s while tab is visible (syncs FX, News RSS & Weather)
         setInterval(() => {
             if (!document.hidden) {
-                pollDashboardLivePulse(false, false);
+                pollDashboardLivePulse(true, false);
             }
-        }, 45000);
+        }, 10000);
+
+        // 1-second live WIB clock tick on sync status badge
+        setInterval(() => {
+            const syncEl = document.getElementById('live-sync-status');
+            if (syncEl && !document.hidden) {
+                const nowWib = new Intl.DateTimeFormat('en-GB', {
+                    timeZone: 'Asia/Jakarta',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: false,
+                }).format(new Date());
+                syncEl.textContent = `LIVE • ${nowWib} WIB`;
+            }
+        }, 1000);
 
         // Initialize Clean 10-Day Trend Chart (Zero Overlapping Date Labels)
         const trendCanvas = document.getElementById('dailyTrendChart');

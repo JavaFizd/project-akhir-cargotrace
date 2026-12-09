@@ -34,7 +34,7 @@ class CurrencyService
 
         if (! Cache::has($cacheKey)) {
             $this->syncFromExternalApis();
-            Cache::put($cacheKey, true, 3600);
+            Cache::put($cacheKey, true, 60);
         }
 
         return CurrencyRate::query()

@@ -43,7 +43,7 @@ class NewsIntelligenceService
             if (! $rssSynced) {
                 $apiMode = 'curated-lexicon-cache';
             }
-            Cache::put($cacheKey, true, 1800);
+            Cache::put($cacheKey, true, 120);
         }
 
         $query = NewsCache::query()->latest('published_at');
