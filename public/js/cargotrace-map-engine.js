@@ -304,8 +304,6 @@
     window.initCargoTraceMap = function (containerId, options) {
         options = options || {};
         const center = options.center || [15, 70];
-        const zoom = options.zoom || 2;
-        const minZoom = options.minZoom || 2;
         const maxZoom = options.maxZoom || 19;
 
         const isLightTheme = document.documentElement.classList.contains('light');
@@ -318,6 +316,11 @@
 
         const mapEl = document.getElementById(containerId);
         if (!mapEl) return null;
+
+        const containerWidth = mapEl.clientWidth || mapEl.parentElement?.clientWidth || 1024;
+        const fitMinZoom = Math.max(2, Math.ceil(Math.log2(Math.max(containerWidth, 512) / 256) * 4) / 4);
+        const minZoom = Math.max(options.minZoom || 2, fitMinZoom);
+        const zoom = Math.max(options.zoom || 2, minZoom);
 
         // Wrap map container cleanly so Fullscreen + Footer Bar work everywhere
         const originalParent = mapEl.parentElement;
