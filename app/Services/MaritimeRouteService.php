@@ -124,8 +124,6 @@ class MaritimeRouteService
 
         $points = [];
         $steps = 12;
-        $prevLon = null;
-        $lonOffset = 0.0;
 
         for ($i = 0; $i <= $steps; $i++) {
             $f = $i / $steps;
@@ -142,22 +140,10 @@ class MaritimeRouteService
                 $lon = rad2deg(atan2($y, $x));
             }
 
-            if ($prevLon !== null) {
-                $adjustedLon = $lon + $lonOffset;
-                if ($adjustedLon - $prevLon > 180) {
-                    $lonOffset -= 360;
-                } elseif ($prevLon - $adjustedLon > 180) {
-                    $lonOffset += 360;
-                }
-            }
-
-            $finalLon = $lon + $lonOffset;
-            $prevLon = $finalLon;
-
             $label = $i === 0 ? $origin->name : ($i === $steps ? $destination->name : "Flight Waypoint {$i}");
             $points[] = [
                 'lat' => round($lat, 4),
-                'lng' => round($finalLon, 4),
+                'lng' => round($lon, 4),
                 'label' => $label,
             ];
         }

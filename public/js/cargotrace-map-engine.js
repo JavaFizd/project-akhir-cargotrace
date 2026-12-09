@@ -187,6 +187,43 @@
         });
     };
 
+    const WORLD_BOUNDS = [[-85.0511, -180], [85.0511, 180]];
+
+    function normalizeLng(lng) {
+        let n = Number(lng);
+        if (!Number.isFinite(n)) return 0;
+        while (n > 180) n -= 360;
+        while (n < -180) n += 360;
+        return n;
+    }
+
+    function splitAntimeridianSegments(waypoints) {
+        if (!Array.isArray(waypoints) || waypoints.length === 0) return [];
+        const pts = waypoints.map((w) => {
+            const lat = Array.isArray(w) ? Number(w[0]) : Number(w.lat);
+            const lng = normalizeLng(Array.isArray(w) ? w[1] : w.lng);
+            return [lat, lng];
+        });
+        const segments = [[pts[0]]];
+        for (let i = 1; i < pts.length; i++) {
+            const prev = pts[i - 1];
+            const curr = pts[i];
+            const diff = curr[1] - prev[1];
+            if (Math.abs(diff) > 180) {
+                const edgePrev = diff > 0 ? -180 : 180;
+                const edgeCurr = diff > 0 ? 180 : -180;
+                const span = diff > 0 ? (prev[1] + 180) + (180 - curr[1]) : (180 - prev[1]) + (curr[1] + 180);
+                const t = span > 0 ? Math.abs(edgePrev - prev[1]) / span : 0.5;
+                const crossLat = prev[0] + (curr[0] - prev[0]) * t;
+                segments[segments.length - 1].push([crossLat, edgePrev]);
+                segments.push([[crossLat, edgeCurr], curr]);
+            } else {
+                segments[segments.length - 1].push(curr);
+            }
+        }
+        return segments;
+    }
+
     /**
      * Clean Dual-Layer Route Polyline (Subtle outer line + crisp core path)
      */
@@ -211,7 +248,9 @@
             coreColor = '#a855f7';
         }
 
-        const glowLine = L.polyline(waypoints, {
+        const routeSegments = splitAntimeridianSegments(waypoints);
+
+        const glowLine = L.polyline(routeSegments, {
             color: coreColor,
             weight: isDelayed ? 4 : 3,
             opacity: isDelayed ? 0.14 : 0.08,
@@ -220,7 +259,7 @@
             interactive: false,
         });
 
-        const coreLine = L.polyline(waypoints, {
+        const coreLine = L.polyline(routeSegments, {
             color: coreColor,
             weight: isDelayed ? 2.0 : 1.6,
             opacity: isDelayed ? 0.78 : 0.55,
@@ -243,11 +282,13 @@
 
     function createBasemapLayer(key) {
         const bm = window.CargoTraceBasemaps[key] || window.CargoTraceBasemaps.esriDark;
-        const baseLayer = L.tileLayer(bm.url, bm.options);
+        const baseOpts = Object.assign({}, bm.options, { noWrap: true, bounds: WORLD_BOUNDS });
+        const baseLayer = L.tileLayer(bm.url, baseOpts);
         if (Array.isArray(bm.overlays) && bm.overlays.length > 0) {
             const layers = [baseLayer];
             bm.overlays.forEach((ov) => {
-                layers.push(L.tileLayer(ov.url, ov.options));
+                const ovOpts = Object.assign({}, ov.options, { noWrap: true, bounds: WORLD_BOUNDS });
+                layers.push(L.tileLayer(ov.url, ovOpts));
             });
             return L.layerGroup(layers);
         }
@@ -545,13 +586,15 @@
         const isDelayed = Boolean(options.isDelayed);
         const seed = Number(options.seed || 1);
 
-        // Precompute cumulative segment lengths for constant-speed interpolation
-        const pts = waypoints.map((w) => [Number(w.lat), Number(w.lng)]);
+        // Precompute cumulative segment lengths for constant-speed interpolation (respecting antimeridian)
+        const pts = waypoints.map((w) => [Number(w.lat), normalizeLng(w.lng)]);
         const segLens = [];
         let totalLen = 0;
         for (let i = 0; i < pts.length - 1; i++) {
             const dLat = pts[i + 1][0] - pts[i][0];
-            const dLng = pts[i + 1][1] - pts[i][1];
+            let dLng = pts[i + 1][1] - pts[i][1];
+            if (dLng > 180) dLng -= 360;
+            if (dLng < -180) dLng += 360;
             const len = Math.sqrt(dLat * dLat + dLng * dLng);
             segLens.push(len);
             totalLen += len;
@@ -584,7 +627,10 @@
                 if (acc + seg >= targetDist || i === segLens.length - 1) {
                     const localT = seg > 0 ? Math.max(0, Math.min(1, (targetDist - acc) / seg)) : 0;
                     const lat = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * localT;
-                    const lng = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * localT;
+                    let dLng = pts[i + 1][1] - pts[i][1];
+                    if (dLng > 180) dLng -= 360;
+                    if (dLng < -180) dLng += 360;
+                    const lng = normalizeLng(pts[i][1] + dLng * localT);
                     marker.setLatLng([lat, lng]);
                     break;
                 }
