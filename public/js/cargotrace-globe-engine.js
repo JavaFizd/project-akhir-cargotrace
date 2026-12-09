@@ -36,8 +36,17 @@
 
             if (typeof window.Globe === 'function') {
                 try {
-                    globeInstance = window.Globe()
-                        (container)
+                    let factory = null;
+                    try {
+                        factory = window.Globe();
+                    } catch (ctorErr) {
+                        factory = null;
+                    }
+                    globeInstance = (typeof factory === 'function')
+                        ? factory(container)
+                        : new window.Globe(container);
+
+                    globeInstance
                         .width(width)
                         .height(height)
                         .globeImageUrl(TEXTURES.earthNight)
@@ -96,7 +105,18 @@
                     resizeObserver.observe(container);
                 } catch (e) {
                     console.warn('WebGL Globe initialization fallback:', e);
+                    globeInstance = null;
                 }
+            }
+
+            if (!globeInstance) {
+                container.innerHTML = `
+                    <div class="flex h-full w-full flex-col items-center justify-center p-6 text-center text-slate-300">
+                        <div class="mb-2 text-3xl">🌐</div>
+                        <p class="text-sm font-bold text-white">Mode Globe 3D tidak dapat dimuat</p>
+                        <p class="mt-1 max-w-md text-xs text-slate-400">Pastikan koneksi internet aktif untuk memuat library WebGL 3D Globe dan akselerasi perangkat keras browser aktif.</p>
+                    </div>
+                `;
             }
 
             const manager = {
@@ -130,57 +150,57 @@
                         else if (mode === 'LAND' || mode === 'TRUCK') landCount++;
                         else seaCount++;
 
-                        // Hyper-Luminescent Futuristic Gradient Arc Palettes
-                        let arcColors = ['#00f2fe', '#38bdf8', '#0284c7'];
+                        // Hyper-Luminescent Futuristic Gradient Arc Palettes (crisp 2-stop corridors)
+                        let arcColors = ['#00f2fe', '#0284c7'];
                         let themeColor = '#0ea5e9';
                         let gradientStyle = 'background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);';
                         let speedText = '19.4 kn';
-                        let altitude = 0.15;
-                        let stroke = 1.9;
+                        let altitude = 0.14;
+                        let stroke = 1.05;
                         let animTime = 2600;
 
                         if (mode === 'AIR') {
-                            arcColors = ['#c084fc', '#818cf8', '#38bdf8'];
+                            arcColors = ['#c084fc', '#38bdf8'];
                             themeColor = '#a855f7';
                             gradientStyle = 'background: linear-gradient(135deg, #c084fc 0%, #7e22ce 100%);';
                             speedText = isDelayed ? '410 kts' : (status === 'DELIVERED' ? '0 kts' : '485 kts');
-                            altitude = 0.32;
-                            stroke = 2.2;
-                            animTime = 1500;
+                            altitude = 0.28;
+                            stroke = 1.15;
+                            animTime = 1600;
                         } else if (mode === 'LAND' || mode === 'TRUCK') {
-                            arcColors = ['#fde047', '#fbbf24', '#f97316'];
+                            arcColors = ['#fde047', '#f97316'];
                             themeColor = '#f59e0b';
                             gradientStyle = 'background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);';
                             speedText = isDelayed ? '45 km/h' : (status === 'DELIVERED' ? '0 km/h' : '72 km/h');
-                            altitude = 0.08;
-                            stroke = 1.7;
-                            animTime = 2000;
+                            altitude = 0.06;
+                            stroke = 0.95;
+                            animTime = 2100;
                         } else {
                             speedText = isDelayed ? '14.2 kn' : (status === 'DELIVERED' ? '0.0 kn' : '19.4 kn');
-                            altitude = 0.15;
-                            stroke = 1.9;
+                            altitude = 0.14;
+                            stroke = 1.05;
                             animTime = 2600;
                         }
 
                         if (isDelayed) {
-                            arcColors = ['#ff0844', '#ff758c', '#ff0844'];
+                            arcColors = ['#ff0844', '#ff758c'];
                             themeColor = '#f43f5e';
                             gradientStyle = 'background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);';
-                            stroke = 2.5;
-                            animTime = 1200;
+                            stroke = 1.35;
+                            animTime = 1300;
                         } else if (status === 'DELIVERED') {
-                            arcColors = ['#10b981', '#34d399', '#059669'];
+                            arcColors = ['#10b981', '#059669'];
                             themeColor = '#10b981';
                             gradientStyle = 'background: linear-gradient(135deg, #34d399 0%, #059669 100%);';
                         }
 
                         // Coordinates for 3D Arcs
-                        const originLat = Number(s.origin?.lat || (Array.isArray(s.waypoints) && s.waypoints[0]?.[0]) || 0);
-                        const originLng = Number(s.origin?.lng || (Array.isArray(s.waypoints) && s.waypoints[0]?.[1]) || 0);
-                        const destLat = Number(s.destination?.lat || (Array.isArray(s.waypoints) && s.waypoints[s.waypoints.length - 1]?.[0]) || 0);
-                        const destLng = Number(s.destination?.lng || (Array.isArray(s.waypoints) && s.waypoints[s.waypoints.length - 1]?.[1]) || 0);
+                        const originLat = Number(s.origin?.lat ?? (Array.isArray(s.waypoints) && s.waypoints[0]?.[0]));
+                        const originLng = Number(s.origin?.lng ?? (Array.isArray(s.waypoints) && s.waypoints[0]?.[1]));
+                        const destLat = Number(s.destination?.lat ?? (Array.isArray(s.waypoints) && s.waypoints[s.waypoints.length - 1]?.[0]));
+                        const destLng = Number(s.destination?.lng ?? (Array.isArray(s.waypoints) && s.waypoints[s.waypoints.length - 1]?.[1]));
 
-                        if (originLat && originLng && destLat && destLng) {
+                        if (Number.isFinite(originLat) && Number.isFinite(originLng) && Number.isFinite(destLat) && Number.isFinite(destLng) && (originLat !== destLat || originLng !== destLng)) {
                             arcs.push({
                                 startLat: originLat,
                                 startLng: originLng,
@@ -291,8 +311,8 @@
                         .arcColor((d) => d.color)
                         .arcAltitude((d) => d.altitude)
                         .arcStroke((d) => d.stroke)
-                        .arcDashLength(0.52)
-                        .arcDashGap(0.15)
+                        .arcDashLength(0.55)
+                        .arcDashGap(0.25)
                         .arcDashAnimateTime((d) => d.animTime || 2200);
 
                     // Refresh Combined Rings (Strategic Hubs + Corridor Beacons)

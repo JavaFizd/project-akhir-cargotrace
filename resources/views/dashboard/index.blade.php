@@ -517,7 +517,7 @@
                                 <span class="font-medium text-purple-300">🟣 Ungu: Pesawat Kargo (Udara)</span>
                             </span>
                         </div>
-                        <div class="text-[10px] text-slate-400">
+                        <div id="map-legend-text" class="text-[10px] text-slate-400">
                             Pilih tampilan benua / maritim di tombol sudut kanan atas peta.
                         </div>
                     </div>
@@ -900,8 +900,15 @@
             if (globeManager) {
                 globeManager.updateShipments(mapShipments);
                 globeManager.updatePorts(mapPorts);
+                requestAnimationFrame(() => {
+                    const globeEl = document.getElementById('dashboard-globe');
+                    if (globeManager.rawGlobe && globeEl) {
+                        globeManager.rawGlobe.width(globeEl.clientWidth || 920).height(globeEl.clientHeight || 540);
+                    }
+                });
             }
-            document.getElementById('map-legend-text').textContent = 'Mode: 3D Interactive Earth Globe — Bola Dunia 3D Real-time Multi-Modal Tracking';
+            const legendEl = document.getElementById('map-legend-text');
+            if (legendEl) legendEl.textContent = 'Mode: 3D Interactive Earth Globe — Bola Dunia 3D Real-time Multi-Modal Tracking';
         } else {
             btn2d.className = 'rounded-lg px-3 py-1.5 text-xs font-bold transition bg-sky-500 text-white shadow-sm flex items-center gap-1.5';
             btn3d.className = 'rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-300 transition hover:text-white flex items-center gap-1.5';
@@ -1322,7 +1329,8 @@
     }
 
     function renderWeatherMode() {
-        document.getElementById('map-legend-text').textContent = 'Mode: Live Weather — Open-Meteo marine & port weather risk evaluation across tracked countries';
+        const legendEl = document.getElementById('map-legend-text');
+        if (legendEl) legendEl.textContent = 'Mode: Live Weather — Open-Meteo marine & port weather risk evaluation across tracked countries';
         mapWeatherCountries.forEach((c) => {
             if (!c.lat && !c.lng) return;
             const color = c.risk_level === 'HIGH' ? '#f43f5e' : (c.risk_level === 'MEDIUM' ? '#f59e0b' : '#10b981');
@@ -1350,7 +1358,8 @@
     }
 
     function renderPortsMode() {
-        document.getElementById('map-legend-text').textContent = `Mode: Port Distribution — ${mapPorts.length} Global World Port Index hubs across all continents`;
+        const legendEl = document.getElementById('map-legend-text');
+        if (legendEl) legendEl.textContent = `Mode: Port Distribution — ${mapPorts.length} Global World Port Index hubs across all continents`;
         mapPorts.forEach((p) => {
             const marker = L.marker([p.latitude, p.longitude], {
                 icon: window.createStrategicPortMarker ? window.createStrategicPortMarker(p, { isHub: Boolean(p.is_strategic_hub) }) : window.cargoMarkerIcon('#38bdf8', false, 12),

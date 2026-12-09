@@ -32,7 +32,7 @@
     <link rel="stylesheet" href="{{ asset('build/assets/app-BhuO937d.css') }}">
     <link rel="stylesheet" href="{{ asset('css/cargotrace-map.css') }}?v={{ @filemtime(public_path('css/cargotrace-map.css')) ?: time() }}">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/globe.gl"></script>
+    <script src="https://unpkg.com/globe.gl@2.35.1/dist/globe.gl.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/globe.gl@2.35.1/dist/globe.gl.min.js';"></script>
     <script src="{{ asset('js/cargotrace-map-engine.js') }}?v={{ @filemtime(public_path('js/cargotrace-map-engine.js')) ?: time() }}"></script>
     <script src="{{ asset('js/cargotrace-globe-engine.js') }}?v={{ @filemtime(public_path('js/cargotrace-globe-engine.js')) ?: time() }}"></script>
     <style>
