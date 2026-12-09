@@ -152,9 +152,9 @@ class PortBerthingService
         $dbShipments = Shipment::query()
             ->with(['originLocation', 'destinationLocation', 'currentLocation', 'carrier'])
             ->where(function ($q) use ($port): void {
-                $q->whereHas('currentLocation', fn ($l) => $l->where('unlocode', $port->unlocode)->orWhere('name', 'like', "%{$port->name}%"))
-                    ->orWhereHas('originLocation', fn ($l) => $l->where('unlocode', $port->unlocode))
-                    ->orWhereHas('destinationLocation', fn ($l) => $l->where('unlocode', $port->unlocode));
+                $q->whereHas('currentLocation', fn ($l) => $l->where('code', $port->unlocode)->orWhere('name', 'like', "%{$port->name}%"))
+                    ->orWhereHas('originLocation', fn ($l) => $l->where('code', $port->unlocode))
+                    ->orWhereHas('destinationLocation', fn ($l) => $l->where('code', $port->unlocode));
             })
             ->take(5)
             ->get();
