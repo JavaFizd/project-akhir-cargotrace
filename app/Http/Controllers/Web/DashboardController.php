@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
-use App\Models\Location;
 use App\Models\Port;
 use App\Services\LiveTelemetryService;
 use Illuminate\Http\JsonResponse;
@@ -36,7 +35,6 @@ class DashboardController extends Controller
             'countries' => $payload['countries'],
             'mapWeatherCountries' => $payload['map_weather_countries'],
             'mapPorts' => $mapPorts,
-            'bookingLocations' => Location::query()->orderBy('country_code')->orderBy('name')->get(['id', 'code', 'name', 'city', 'country_name', 'type']),
             'openExceptions' => $payload['open_exceptions'],
             'rates' => $payload['rates'],
             'tickerItems' => $payload['ticker_items'],
