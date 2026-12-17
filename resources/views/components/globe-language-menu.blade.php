@@ -111,6 +111,6 @@
             </p>
         </div>
 
-        <div id="google_translate_element" class="hidden"></div>
+        <div id="google_translate_element" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;"></div>
     </div>
 </div>

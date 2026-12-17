@@ -23,7 +23,7 @@ return [
     'password_placeholder' => 'Kata Sandi',
     'remember_me' => 'Ingat Saya',
     'forgot_password' => 'Lupa Kata Sandi?',
-    'sign_in' => 'Sign In',
+    'sign_in' => 'Masuk',
     'no_account' => 'Belum memiliki akun?',
     'contact_admin' => 'Hubungi administrator Anda',
     'nav_track' => 'Lacak',
