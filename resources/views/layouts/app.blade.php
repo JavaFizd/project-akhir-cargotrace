@@ -35,54 +35,65 @@
     <script src="https://unpkg.com/globe.gl@2.35.1/dist/globe.gl.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/globe.gl@2.35.1/dist/globe.gl.min.js';"></script>
     <script src="{{ asset('js/cargotrace-map-engine.js') }}?v={{ @filemtime(public_path('js/cargotrace-map-engine.js')) ?: time() }}"></script>
     <script src="{{ asset('js/cargotrace-globe-engine.js') }}?v={{ @filemtime(public_path('js/cargotrace-globe-engine.js')) ?: time() }}"></script>
+    <script src="{{ asset('js/cargotrace-i18n.js') }}?v={{ @filemtime(public_path('js/cargotrace-i18n.js')) ?: time() }}"></script>
     <style>
         /* ==========================================================================
            Soft Cream & Soft Gray Professional Theme (Default) + Soft Gray Dark Mode
            ========================================================================== */
         html.dark body {
-            background-color: #1f2126 !important;
+            background-color: #12161f !important;
             color: #f3ede0 !important;
         }
         html.dark .ocean-backdrop {
-            background: linear-gradient(165deg, #1b1d22 0%, #22252b 55%, #282b32 100%) !important;
+            background-color: #0e131d !important;
+            background-image:
+                radial-gradient(circle at 12% 14%, rgba(198, 158, 104, 0.12) 0%, transparent 38%),
+                radial-gradient(circle at 88% 82%, rgba(56, 189, 248, 0.10) 0%, transparent 42%),
+                radial-gradient(circle at 52% 45%, rgba(30, 58, 95, 0.24) 0%, transparent 60%),
+                linear-gradient(rgba(223, 197, 157, 0.032) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(223, 197, 157, 0.032) 1px, transparent 1px),
+                linear-gradient(165deg, #0d121c 0%, #141a26 52%, #18202e 100%) !important;
+            background-size: auto, auto, auto, 44px 44px, 44px 44px, auto !important;
         }
         html.dark .glass-panel {
-            background: rgba(34, 37, 43, 0.94) !important;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(235, 227, 210, 0.12) !important;
-            box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.65) !important;
+            background: linear-gradient(155deg, rgba(27, 33, 46, 0.92) 0%, rgba(20, 25, 36, 0.95) 100%) !important;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(223, 197, 157, 0.16) !important;
+            box-shadow: inset 0 1px 0 rgba(223, 197, 157, 0.14), 0 18px 36px -14px rgba(0, 0, 0, 0.72) !important;
         }
         html.dark .glass-card {
-            background: rgba(42, 45, 52, 0.90) !important;
-            border: 1px solid rgba(235, 227, 210, 0.10) !important;
-            box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.45) !important;
+            background: linear-gradient(160deg, rgba(32, 39, 54, 0.90) 0%, rgba(23, 28, 40, 0.94) 100%) !important;
+            border: 1px solid rgba(223, 197, 157, 0.13) !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 22px -8px rgba(0, 0, 0, 0.55) !important;
         }
         html.dark aside#app-sidebar {
-            background: #1a1c21 !important;
-            border-right: 1px solid rgba(235, 227, 210, 0.10) !important;
+            background: linear-gradient(180deg, #10151f 0%, #151b28 100%) !important;
+            border-right: 1px solid rgba(223, 197, 157, 0.14) !important;
         }
         html.dark header {
-            background: rgba(28, 30, 35, 0.94) !important;
-            border-bottom: 1px solid rgba(235, 227, 210, 0.10) !important;
+            background: rgba(16, 21, 31, 0.90) !important;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(223, 197, 157, 0.14) !important;
+            box-shadow: inset 0 1px 0 rgba(223, 197, 157, 0.12) !important;
         }
         html.dark .navy-input {
-            background-color: #282b32 !important;
-            border-color: rgba(235, 227, 210, 0.16) !important;
+            background-color: rgba(18, 24, 35, 0.92) !important;
+            border-color: rgba(223, 197, 157, 0.20) !important;
             color: #f5f0e6 !important;
         }
         html.dark .btn-electric {
-            background: linear-gradient(135deg, #f3ede0 0%, #e4dac6 100%) !important;
-            color: #1f2126 !important;
+            background: linear-gradient(135deg, #DFC59D 0%, #C69E68 100%) !important;
+            color: #161a23 !important;
             font-weight: 700 !important;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3) !important;
+            box-shadow: 0 6px 18px rgba(198, 158, 104, 0.28) !important;
         }
         html.dark .bg-ocean-950\/65,
         html.dark .bg-ocean-950\/60,
         html.dark .bg-ocean-950\/50,
         html.dark .bg-ocean-850\/75 {
-            background-color: rgba(38, 41, 48, 0.92) !important;
-            border-color: rgba(235, 227, 210, 0.12) !important;
+            background-color: rgba(24, 30, 42, 0.90) !important;
+            border-color: rgba(223, 197, 157, 0.14) !important;
         }
 
         /* ==========================================================================
@@ -310,6 +321,48 @@
             background: #464340 !important;
             border: 1px solid #C69E68 !important;
             color: #ffffff !important;
+        }
+
+        /* ==========================================================================
+           Smooth Page, Button, Card, Map & Modal Micro-Animations
+           ========================================================================== */
+        @keyframes ctPageEnter {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes ctModalPop {
+            from { opacity: 0; transform: translateY(12px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes ctMapFade {
+            from { opacity: 0.25; transform: scale(0.992); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        main {
+            animation: ctPageEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .glass-card {
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease !important;
+        }
+        .glass-card:hover {
+            transform: translateY(-2px);
+        }
+        button, .btn-electric, .btn-secondary {
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+        }
+        button:active:not(:disabled), .btn-electric:active, .btn-secondary:active {
+            transform: scale(0.97);
+        }
+        #dashboard-map:not(.hidden), #dashboard-globe-wrapper:not(.hidden) {
+            animation: ctMapFade 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #berthing-modal:not(.hidden) > div,
+        #cargotrace-chat-window:not(.hidden) {
+            animation: ctModalPop 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            main, #dashboard-map, #dashboard-globe-wrapper, #berthing-modal > div, #cargotrace-chat-window { animation: none !important; }
+            .glass-card:hover, button:active { transform: none !important; }
         }
     </style>
     <script>

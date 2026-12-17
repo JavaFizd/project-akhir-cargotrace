@@ -49,12 +49,29 @@
                     globeInstance
                         .width(width)
                         .height(height)
-                        .globeImageUrl(TEXTURES.earthNight)
+                        .globeImageUrl(TEXTURES.earthDay)
                         .bumpImageUrl(TEXTURES.topology)
                         .backgroundImageUrl(TEXTURES.space)
+                        .showGraticules(true)
                         .atmosphereColor('#38bdf8')
-                        .atmosphereAltitude(0.24)
+                        .atmosphereAltitude(0.22)
                         .showAtmosphere(true);
+
+                    isDayMode = true;
+
+                    // Configure Ultra-HD Ocean Specular Reflection & Terrain Relief
+                    if (window.THREE && typeof globeInstance.globeMaterial === 'function') {
+                        const globeMat = globeInstance.globeMaterial();
+                        if (globeMat) {
+                            globeMat.bumpScale = 8;
+                            globeMat.shininess = 16;
+                            globeMat.specular = new window.THREE.Color('#475569');
+                            new window.THREE.TextureLoader().load(TEXTURES.water, (waterTex) => {
+                                globeMat.specularMap = waterTex;
+                                globeMat.needsUpdate = true;
+                            });
+                        }
+                    }
 
                     // Configure Retina High-DPI & Film-Grade Tone Mapping
                     const renderer = globeInstance.renderer();
@@ -63,19 +80,22 @@
                         renderer.antialias = true;
                         if (window.THREE) {
                             renderer.toneMapping = window.THREE.ACESFilmicToneMapping;
-                            renderer.toneMappingExposure = 1.35;
+                            renderer.toneMappingExposure = 1.25;
                         }
                     }
 
-                    // Enhance Celestial & Horizon Rim Lighting
+                    // Enhance Celestial, Ambient & Horizon Rim Lighting
                     const scene = globeInstance.scene();
                     if (scene && window.THREE) {
-                        const rimLight = new window.THREE.DirectionalLight(0x38bdf8, 0.85);
+                        const ambient = new window.THREE.AmbientLight(0xdbeafe, 0.75);
+                        scene.add(ambient);
+
+                        const rimLight = new window.THREE.DirectionalLight(0x38bdf8, 0.95);
                         rimLight.position.set(-1.5, 0.8, -1.2);
                         scene.add(rimLight);
 
-                        const sunLight = new window.THREE.DirectionalLight(0xfff8ee, 1.4);
-                        sunLight.position.set(1.6, 0.6, 1.2);
+                        const sunLight = new window.THREE.DirectionalLight(0xfff8ee, 1.55);
+                        sunLight.position.set(1.6, 0.8, 1.3);
                         scene.add(sunLight);
                     }
 

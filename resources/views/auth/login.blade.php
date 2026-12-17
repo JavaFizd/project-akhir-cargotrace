@@ -1,16 +1,29 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="light">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Sign In — FizdTrack | {{ __('cargotrace.app_tagline') }}</title>
+    <script>
+        (function() {
+            var savedTheme = localStorage.getItem('cargotrace_theme_v3');
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.documentElement.classList.remove('light');
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.documentElement.classList.add('light');
+            }
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="{{ asset('build/assets/app-BhuO937d.css') }}">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="{{ asset('js/cargotrace-i18n.js') }}?v={{ @filemtime(public_path('js/cargotrace-i18n.js')) ?: time() }}"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -112,6 +125,80 @@
             transform: translateY(-1px);
             box-shadow: 0 12px 28px rgba(179, 137, 82, 0.42);
         }
+
+        /* Rich Textured Midnight Maritime Dark Mode on Login */
+        html.dark body {
+            background-color: #0d121c !important;
+            color: #f3ede0 !important;
+        }
+        html.dark .login-dark-overlay {
+            opacity: 1 !important;
+        }
+        html.dark .login-hero-title {
+            color: #f8fafc !important;
+        }
+        html.dark .login-hero-sub {
+            color: #cbd5e1 !important;
+        }
+        html.dark .login-nav-links {
+            color: #e2e8f0 !important;
+        }
+        html.dark .login-hero-pill {
+            background: rgba(17, 24, 39, 0.80) !important;
+            border-color: rgba(223, 197, 157, 0.28) !important;
+            color: #f3ede0 !important;
+        }
+        html.dark .login-feature-tile {
+            background: linear-gradient(155deg, rgba(24, 31, 46, 0.84) 0%, rgba(15, 21, 33, 0.90) 100%) !important;
+            border: 1px solid rgba(223, 197, 157, 0.18) !important;
+            box-shadow: inset 0 1px 0 rgba(223, 197, 157, 0.10), 0 12px 28px rgba(0, 0, 0, 0.45) !important;
+        }
+        html.dark .login-feature-tile span {
+            color: #e2e8f0 !important;
+        }
+        html.dark .login-cream-card {
+            background: linear-gradient(160deg, rgba(20, 26, 38, 0.94) 0%, rgba(14, 19, 29, 0.97) 100%) !important;
+            border: 1px solid rgba(223, 197, 157, 0.22) !important;
+            box-shadow: inset 0 1px 0 rgba(223, 197, 157, 0.14), 0 28px 64px rgba(0, 0, 0, 0.65) !important;
+            color: #f3ede0 !important;
+        }
+        html.dark .login-cream-card h2,
+        html.dark .login-cream-card .text-white,
+        html.dark .login-cream-card .text-\[\#3E3C3A\] {
+            color: #f8fafc !important;
+        }
+        html.dark .login-cream-card .text-\[\#635E57\],
+        html.dark .login-cream-card .text-\[\#4F4B45\],
+        html.dark .login-cream-card .text-slate-300\/85 {
+            color: #cbd5e1 !important;
+        }
+        html.dark .login-cream-card .login-glass-input {
+            background: rgba(12, 17, 27, 0.90) !important;
+            border-color: rgba(223, 197, 157, 0.22) !important;
+            color: #f8fafc !important;
+        }
+        html.dark .login-cream-card .login-glass-input::placeholder {
+            color: #94a3b8 !important;
+        }
+        html.dark .login-cream-card .role-card {
+            background: rgba(28, 36, 52, 0.85) !important;
+            border-color: rgba(223, 197, 157, 0.16) !important;
+        }
+        html.dark .login-cream-card .role-card span,
+        html.dark .login-cream-card .role-card svg {
+            color: #e2e8f0 !important;
+        }
+        html.dark .login-cream-card .role-card.role-active {
+            background: linear-gradient(135deg, #C69E68 0%, #98713C 100%) !important;
+            border-color: #DFC59D !important;
+        }
+        html.dark .login-cream-card .role-card.role-active span,
+        html.dark .login-cream-card .role-card.role-active svg {
+            color: #111827 !important;
+        }
+        html.dark .login-footer-text {
+            color: #94a3b8 !important;
+        }
     </style>
 </head>
 <body class="relative min-h-screen overflow-x-hidden bg-[#F4EEE3] text-[#3E3C3A] antialiased">
@@ -122,6 +209,17 @@
             alt="FizdTrack Global Maritime Terminal"
             class="h-full w-full object-cover object-center opacity-100"
         >
+        {{-- Textured Midnight Navy & Gold Blueprint Overlay for Dark Mode --}}
+        <div
+            class="login-dark-overlay pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300"
+            style="background:
+                radial-gradient(circle at 18% 24%, rgba(198, 158, 104, 0.16) 0%, transparent 42%),
+                radial-gradient(circle at 82% 76%, rgba(56, 189, 248, 0.14) 0%, transparent 45%),
+                linear-gradient(rgba(223, 197, 157, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(223, 197, 157, 0.045) 1px, transparent 1px),
+                linear-gradient(135deg, rgba(10, 15, 26, 0.86) 0%, rgba(15, 23, 42, 0.80) 55%, rgba(11, 17, 30, 0.90) 100%);
+                background-size: auto, auto, 40px 40px, 40px 40px, auto;"
+        ></div>
     </div>
 
     <div class="relative z-10 mx-auto flex min-h-screen max-w-[1360px] flex-col justify-between px-5 py-4 sm:px-8 lg:px-12">
@@ -131,14 +229,26 @@
                 <x-brand-logo size="md" tone="light" :subtitle="__('cargotrace.app_tagline')" />
             </a>
 
-            <div class="flex items-center gap-4 sm:gap-5">
-                <nav class="hidden items-center gap-3 text-[13px] font-semibold text-[#4A4744] sm:flex">
+            <div class="flex items-center gap-3 sm:gap-4">
+                <nav class="login-nav-links hidden items-center gap-3 text-[13px] font-semibold text-[#4A4744] sm:flex">
                     <span>{{ __('cargotrace.nav_track') }}</span>
                     <span class="text-[#C69E68]">•</span>
                     <span>{{ __('cargotrace.nav_monitor') }}</span>
                     <span class="text-[#C69E68]">•</span>
                     <span>{{ __('cargotrace.nav_optimize') }}</span>
                 </nav>
+
+                {{-- Light / Dark Mode Toggle --}}
+                <button
+                    type="button"
+                    id="login-theme-toggle"
+                    onclick="toggleLoginTheme()"
+                    title="Ganti Mode Terang / Gelap"
+                    class="inline-flex items-center gap-1.5 rounded-full border border-[#DFD5C3] bg-white/85 px-3 py-1.5 text-xs font-semibold text-[#3E3C3A] shadow-sm backdrop-blur transition hover:border-[#C69E68] dark:border-[#DFC59D]/30 dark:bg-[#141a26]/85 dark:text-[#f3ede0]"
+                >
+                    <span id="login-theme-icon">🌙</span>
+                    <span id="login-theme-label" class="hidden sm:inline">Gelap</span>
+                </button>
 
                 <x-globe-language-menu idPrefix="login" align="right" variant="minimal" tone="light" />
             </div>
@@ -148,15 +258,15 @@
         <main class="my-auto grid grid-cols-1 items-center gap-8 py-4 lg:grid-cols-12 lg:gap-10">
             {{-- Left Hero Showcase --}}
             <section class="lg:col-span-7 lg:-mt-20 space-y-3.5">
-                <div class="inline-flex items-center gap-2.5 rounded-full border border-[#DFD5C3] bg-white/92 px-3.5 py-1.5 shadow-sm backdrop-blur-md">
+                <div class="login-hero-pill inline-flex items-center gap-2.5 rounded-full border border-[#DFD5C3] bg-white/92 px-3.5 py-1.5 shadow-sm backdrop-blur-md">
                     <span class="relative flex h-2.5 w-2.5">
                         <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#C69E68] opacity-75"></span>
                         <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#B58D56]"></span>
                     </span>
-                    <span class="text-xs font-semibold tracking-wide text-[#3E3C3A]">{{ __('cargotrace.hero_badge') }}</span>
+                    <span class="text-xs font-semibold tracking-wide text-[#3E3C3A] dark:text-[#f3ede0]">{{ __('cargotrace.hero_badge') }}</span>
                 </div>
 
-                <h1 class="text-4xl font-extrabold leading-[1.10] tracking-tight text-[#3E3C3A] sm:text-[44px] xl:text-[48px]">
+                <h1 class="login-hero-title text-4xl font-extrabold leading-[1.10] tracking-tight text-[#3E3C3A] sm:text-[44px] xl:text-[48px]">
                     {{ __('cargotrace.hero_title_1') }}<br>
                     {{ __('cargotrace.hero_title_2_pre') }}
                     <span class="bg-gradient-to-r from-[#C69E68] via-[#B58D56] to-[#98713C] bg-clip-text text-transparent font-extrabold">
@@ -165,7 +275,7 @@
                     {{ __('cargotrace.hero_title_2_post') }}
                 </h1>
 
-                <p class="max-w-[420px] text-[14.5px] leading-relaxed text-[#4F4B45] sm:text-[15.5px]">
+                <p class="login-hero-sub max-w-[420px] text-[14.5px] leading-relaxed text-[#4F4B45] sm:text-[15.5px]">
                     {{ __('cargotrace.hero_subtitle') }}
                 </p>
 
@@ -430,6 +540,25 @@
     </div>
 
     <script>
+        function syncLoginThemeButton() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const icon = document.getElementById('login-theme-icon');
+            const label = document.getElementById('login-theme-label');
+            if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+            if (label) label.textContent = isDark ? 'Terang' : 'Gelap';
+        }
+
+        function toggleLoginTheme() {
+            const html = document.documentElement;
+            const toDark = !html.classList.contains('dark');
+            html.classList.toggle('dark', toDark);
+            html.classList.toggle('light', !toDark);
+            localStorage.setItem('cargotrace_theme_v3', toDark ? 'dark' : 'light');
+            syncLoginThemeButton();
+        }
+
+        document.addEventListener('DOMContentLoaded', syncLoginThemeButton);
+
         function selectLoginRole(role, fillIfEmptyOrDemo = false) {
             const cards = document.querySelectorAll('.role-card');
             let targetCard = null;
