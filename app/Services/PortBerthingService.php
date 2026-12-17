@@ -5,6 +5,9 @@ namespace App\Services;
 use App\Models\Port;
 use App\Models\Shipment;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
+use Throwable;
 
 class PortBerthingService
 {
@@ -315,8 +318,63 @@ class PortBerthingService
             'active_vessels' => $activeVessels,
             'empty_berths' => $emptyBerths,
             'anchorage_queue' => $anchorageQueue,
+            'marine_weather' => $this->fetchPortMarineWeather($port),
+            'ais_configured' => trim((string) config('services.aisstream.key', '')) !== '',
             'generated_at' => Carbon::now()->toIso8601String(),
         ];
+    }
+
+    /**
+     * Fetch live maritime weather & wave height for the port from free Open-Meteo APIs (no API key required).
+     *
+     * @return array{temperature_c: float|null, wind_speed_kmh: float|null, wave_height_m: float|null, source: string}
+     */
+    private function fetchPortMarineWeather(Port $port): array
+    {
+        return Cache::remember("port_marine_weather_{$port->id}", 300, static function () use ($port): array {
+            $temp = null;
+            $wind = null;
+            $wave = null;
+            $source = 'cached-baseline';
+
+            try {
+                $weatherRes = Http::timeout(4)->acceptJson()->get('https://api.open-meteo.com/v1/forecast', [
+                    'latitude' => $port->latitude,
+                    'longitude' => $port->longitude,
+                    'current' => 'temperature_2m,wind_speed_10m',
+                ]);
+
+                if ($weatherRes->successful()) {
+                    $temp = $weatherRes->json('current.temperature_2m');
+                    $wind = $weatherRes->json('current.wind_speed_10m');
+                    $source = 'open-meteo-live';
+                }
+            } catch (Throwable) {
+                // Keep null fallback cleanly
+            }
+
+            try {
+                $marineRes = Http::timeout(4)->acceptJson()->get('https://marine-api.open-meteo.com/v1/marine', [
+                    'latitude' => $port->latitude,
+                    'longitude' => $port->longitude,
+                    'current' => 'wave_height',
+                ]);
+
+                if ($marineRes->successful()) {
+                    $wave = $marineRes->json('current.wave_height');
+                    $source = 'open-meteo-marine-live';
+                }
+            } catch (Throwable) {
+                // Inland/river ports may not return marine wave height
+            }
+
+            return [
+                'temperature_c' => $temp !== null ? round((float) $temp, 1) : null,
+                'wind_speed_kmh' => $wind !== null ? round((float) $wind, 1) : null,
+                'wave_height_m' => $wave !== null ? round((float) $wave, 2) : null,
+                'source' => $source,
+            ];
+        });
     }
 
     /**

@@ -11,6 +11,8 @@ use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Http;
+use Throwable;
 
 class ChatbotController extends Controller
 {
@@ -75,8 +77,88 @@ class ChatbotController extends Controller
             return $this->handleGreeting($user);
         }
 
-        // 8. Fallback
+        // 8. Free Google Gemini AI Synthesis (with live MySQL context when GEMINI_API_KEY is configured)
+        if ($geminiReply = $this->askGeminiCopilot($raw, $user)) {
+            return $geminiReply;
+        }
+
+        // 9. Local Rule-Based Fallback
         return $this->handleFallback();
+    }
+
+    /**
+     * Query Google Gemini Free Tier API with live MySQL logistics context.
+     */
+    private function askGeminiCopilot(string $question, ?User $user): ?array
+    {
+        $apiKey = trim((string) config('services.gemini.key', ''));
+        if ($apiKey === '') {
+            return null;
+        }
+
+        $model = (string) config('services.gemini.model', 'gemini-2.5-flash');
+        $timeout = (int) config('services.gemini.timeout', 12);
+
+        $shipmentQuery = Shipment::query();
+        if ($user && $user->isCustomer()) {
+            $shipmentQuery->where('customer_id', $user->id);
+        }
+
+        $totalShipments = (clone $shipmentQuery)->count();
+        $delayedCount = (clone $shipmentQuery)->where('is_delayed', true)->count();
+        $inTransitCount = (clone $shipmentQuery)->where('current_status', 'IN_TRANSIT')->count();
+        $deliveredCount = (clone $shipmentQuery)->where('current_status', 'DELIVERED')->count();
+
+        $topPorts = Port::query()
+            ->where('is_strategic_hub', true)
+            ->orderBy('name')
+            ->limit(6)
+            ->get(['unlocode', 'name', 'congestion_level'])
+            ->map(static fn (Port $p): string => "{$p->unlocode} ({$p->name}: {$p->congestion_level})")
+            ->implode(', ');
+
+        $role = $user?->role ?? 'GUEST';
+        $userName = $user?->name ?? 'Pengguna';
+
+        $systemPrompt = "Anda adalah FizdTrack AI Copilot, asisten logistik global yang ringkas, ramah, dan menjawab dalam bahasa pengguna (Indonesia/Inggris).\n"
+            ."Konteks Pengguna: {$userName} (Role: {$role}).\n"
+            ."Data Live MySQL: Total Pengiriman={$totalShipments}, Dalam Perjalanan={$inTransitCount}, Terlambat/Delay={$delayedCount}, Terkirim={$deliveredCount}.\n"
+            ."Hub Pelabuhan Strategis: {$topPorts}.\n"
+            ."Aturan: Jawab singkat (maksimal 4 kalimat), akurat sesuai konteks di atas, jangan mengarang nomor resi fiktif.";
+
+        try {
+            $response = Http::timeout($timeout)
+                ->acceptJson()
+                ->post("https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent?key={$apiKey}", [
+                    'systemInstruction' => [
+                        'parts' => [['text' => $systemPrompt]],
+                    ],
+                    'contents' => [
+                        ['role' => 'user', 'parts' => [['text' => $question]]],
+                    ],
+                    'generationConfig' => [
+                        'temperature' => 0.4,
+                        'maxOutputTokens' => 300,
+                    ],
+                ]);
+
+            if (! $response->successful()) {
+                return null;
+            }
+
+            $text = trim((string) data_get($response->json(), 'candidates.0.content.parts.0.text', ''));
+            if ($text === '') {
+                return null;
+            }
+
+            return [
+                'type' => 'text',
+                'text' => $text,
+                'suggestions' => ['Cek Kargo Terkendala', 'Cuaca Tanjung Priok', 'Risiko Indonesia', 'Daftar Kargo Saya'],
+            ];
+        } catch (Throwable) {
+            return null;
+        }
     }
 
     /**

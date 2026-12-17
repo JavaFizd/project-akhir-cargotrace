@@ -349,7 +349,13 @@
         const content = document.getElementById('bm-content');
 
         document.getElementById('bm-port-name').textContent = `${data.port.name}`;
-        document.getElementById('bm-port-meta').textContent = `${data.port.unlocode} • ${data.port.country_name} • Max Draft: ${data.port.max_draft_m}m • Timezone: ${data.port.timezone}`;
+        const mw = data.marine_weather || {};
+        const marineParts = [];
+        if (mw.temperature_c !== null && mw.temperature_c !== undefined) marineParts.push(`🌡️ ${mw.temperature_c}°C`);
+        if (mw.wind_speed_kmh !== null && mw.wind_speed_kmh !== undefined) marineParts.push(`💨 ${mw.wind_speed_kmh} km/h`);
+        if (mw.wave_height_m !== null && mw.wave_height_m !== undefined) marineParts.push(`🌊 Ombak ${mw.wave_height_m}m`);
+        const marineInfo = marineParts.length ? ` • ${marineParts.join(' · ')} (Open-Meteo Live)` : '';
+        document.getElementById('bm-port-meta').textContent = `${data.port.unlocode} • ${data.port.country_name} • Max Draft: ${data.port.max_draft_m}m • Timezone: ${data.port.timezone}${marineInfo}`;
 
         document.getElementById('bm-kpi-occupancy').textContent = `${data.kpis.occupancy_percent}%`;
         document.getElementById('bm-kpi-berths').textContent = `${data.kpis.occupied_berths} / ${data.kpis.total_berths} Dermaga Terisi`;

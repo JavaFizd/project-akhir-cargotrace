@@ -62,4 +62,15 @@ return [
         'timeout' => (int) env('GNEWS_TIMEOUT', 6),
     ],
 
+    'gemini' => [
+        'key' => env('GEMINI_API_KEY'),
+        'model' => env('GEMINI_MODEL', 'gemini-2.5-flash'),
+        'timeout' => (int) env('GEMINI_TIMEOUT', 12),
+    ],
+
+    'aisstream' => [
+        'key' => env('AISSTREAM_API_KEY'),
+        'timeout' => (int) env('AISSTREAM_TIMEOUT', 4),
+    ],
+
 ];
